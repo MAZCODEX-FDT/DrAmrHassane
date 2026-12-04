@@ -185,7 +185,7 @@ export function StickyCTA() {
   return (
     <button
       onClick={() => scrollToId('booking')}
-      className={`fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[linear-gradient(110deg,#c4644f,#f7d9cf_45%,#D97F6C)] px-6 py-3.5 text-sm font-bold text-[#0a1d1f] shadow-[0_14px_40px_-10px_rgba(217,127,108,0.8)] transition-all duration-500 md:hidden ${
+      className={`fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(110deg,#c4644f,#f7d9cf_45%,#D97F6C)] px-6 py-3.5 text-sm font-bold text-[#0a1d1f] shadow-[0_14px_40px_-10px_rgba(217,127,108,0.8)] transition-all duration-500 md:hidden ${
         show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-24 opacity-0'
       }`}
     >

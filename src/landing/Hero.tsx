@@ -149,7 +149,7 @@ export default function Hero({ ready }: { ready: boolean }) {
         </div>
 
         {/* ---------- doctor ---------- */}
-        <div className="relative mx-auto aspect-[4/5] w-full max-w-[520px] lg:mt-10">
+        <div className="relative order-first mx-auto aspect-[4/5] w-full max-w-[340px] sm:max-w-[420px] lg:order-none lg:mt-10 lg:max-w-[520px]">
           {/* arch */}
           <div className="h-arch absolute inset-x-[6%] bottom-0 top-[12%] overflow-hidden rounded-t-[999px] rounded-b-[40px] bg-[linear-gradient(170deg,#1d6a70_0%,#195A5F_45%,#0f3e42_100%)] shadow-[0_40px_80px_-30px_rgba(25,90,95,0.6)]">
             <div className="absolute inset-0 opacity-70 mix-blend-screen">
