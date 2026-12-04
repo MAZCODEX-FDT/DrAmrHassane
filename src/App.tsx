@@ -36,7 +36,7 @@ function Admin() {
 export default function App() {
   return (
     <LangProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "")}>
         <Suspense fallback={<div className="min-h-screen bg-ink" />}>
           <Routes>
             <Route path="/" element={<Landing />} />

@@ -48,3 +48,8 @@ Arabic copy is reused from the WE5 landing page draft. Brand palette: Deep Teal 
 3. Replace placeholders in `[brackets]` from the dashboard Content page: WhatsApp number, doctor title, hours, map, photos, Reels.
 4. The logo mark (`Monogram` in `src/landing/Chrome.tsx`, `public/favicon.svg`) is redrawn from the brand board; swap in the official SVG when available.
 5. Clear the demo leads from Settings.
+
+## Deploy (GitHub Pages)
+
+`.github/workflows/deploy.yml` builds the site on every push to `main` and publishes it to GitHub Pages
+(`https://mazcodex-fdt.github.io/DrAmrHassane/`). In the repo's **Settings → Pages**, the source must be **GitHub Actions**.
