@@ -128,6 +128,36 @@ export default function ContentPage() {
           </div>
         </Card>
 
+        <Card title={L('عن الدكتور', 'About the doctor')}>
+          <div className="grid gap-4">
+            <BiField area label={L('الجملة الافتتاحية', 'Lead statement')} value={draft.about.lead} onChange={(v) => up({ about: { ...draft.about, lead: v } })} />
+            <BiField area label={L('الاقتباس', 'Quote')} value={draft.about.quote} onChange={(v) => up({ about: { ...draft.about, quote: v } })} />
+            <BiField label={L('اللغات', 'Languages')} value={draft.about.languages} onChange={(v) => up({ about: { ...draft.about, languages: v } })} />
+            {draft.about.credentials.map((cr, i) => {
+              const set = (patch: Partial<typeof cr>) => up({ about: { ...draft.about, credentials: draft.about.credentials.map((x, j) => (j === i ? { ...x, ...patch } : x)) } })
+              return (
+                <div key={cr.id} className="grid gap-3 rounded-xl border border-white/10 p-4">
+                  <BiField label={`${L('مؤهل', 'Credential')} ${i + 1}`} value={cr.title} onChange={(v) => set({ title: v })} />
+                  <BiField label={L('التفاصيل', 'Detail')} value={cr.detail} onChange={(v) => set({ detail: v })} />
+                </div>
+              )
+            })}
+            {draft.about.timeline.map((m, i) => {
+              const set = (patch: Partial<typeof m>) => up({ about: { ...draft.about, timeline: draft.about.timeline.map((x, j) => (j === i ? { ...x, ...patch } : x)) } })
+              return (
+                <div key={m.id} className="grid gap-3 rounded-xl border border-white/10 p-4">
+                  <label className="grid gap-2">
+                    <span className="text-xs text-mist">{L('السنة', 'Year')}</span>
+                    <input dir="ltr" className={input} value={m.year} onChange={(e) => set({ year: e.target.value })} />
+                  </label>
+                  <BiField label={`${L('محطة', 'Milestone')} ${i + 1}`} value={m.title} onChange={(v) => set({ title: v })} />
+                  <BiField label={L('التفاصيل', 'Detail')} value={m.detail} onChange={(v) => set({ detail: v })} />
+                </div>
+              )
+            })}
+          </div>
+        </Card>
+
         <Card title={L('العلاجات', 'Treatments')}>
           <div className="grid gap-4">
             {draft.treatments.map((tr, i) => {

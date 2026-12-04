@@ -26,7 +26,7 @@ export default function ContainerScroll({ header, children }: { header: ReactNod
     <div ref={root} className="relative flex flex-col items-center py-16 md:py-28" style={{ perspective: '1100px' }}>
       <div className="cs-header mx-auto max-w-3xl text-center">{header}</div>
       <div
-        className="cs-card relative mx-auto -mt-4 w-full max-w-5xl rounded-[30px] border border-white/10 bg-gradient-to-b from-white/[0.08] to-white/[0.02] p-2 shadow-[0_0_#0000004d,0_9px_20px_#0000004a,0_37px_37px_#00000042,0_84px_50px_#00000026,0_149px_60px_#0000000a] md:p-4"
+        className="cs-card relative mx-auto -mt-4 w-full max-w-5xl rounded-[30px] border border-fg/10 bg-gradient-to-b from-fg/[0.08] to-fg/[0.02] p-2 shadow-[0_0_#0000004d,0_9px_20px_#0000004a,0_37px_37px_#00000042,0_84px_50px_#00000026,0_149px_60px_#0000000a] md:p-4"
         style={{ transformStyle: 'preserve-3d', transformOrigin: 'center top' }}
       >
         <div className="h-full w-full overflow-hidden rounded-[22px] bg-ink-2">{children}</div>

@@ -20,7 +20,7 @@ export default function ImageAccordion({ items, cta }: { items: AccordionItem[];
             onClick={() => setActive(i)}
             aria-expanded={on}
             className={`group relative cursor-pointer overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-coral rounded-[26px] border text-start transition-[flex,border-color] duration-700 ease-[cubic-bezier(.2,.8,.2,1)] ${
-              on ? 'flex-[5] border-coral/40' : 'flex-[1] border-white/10 hover:border-white/20'
+              on ? 'flex-[5] border-coral/40' : 'flex-[1] border-fg/10 hover:border-fg/20'
             }`}
           >
             <div className="absolute inset-0 bg-ink-2" />

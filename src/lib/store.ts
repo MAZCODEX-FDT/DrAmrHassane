@@ -5,11 +5,11 @@ import { seedLeads } from './demo'
 // Tiny persisted store. Data lives in this browser's localStorage only.
 // Swap these functions for API calls (Supabase, Firebase, own backend) before going live.
 
-function createStore<T>(key: string, initial: () => T) {
+function createStore<T>(key: string, initial: () => T, merge?: (saved: T, fresh: T) => T) {
   let state: T
   try {
     const raw = localStorage.getItem(key)
-    state = raw ? (JSON.parse(raw) as T) : initial()
+    state = raw ? (merge ? merge(JSON.parse(raw) as T, initial()) : (JSON.parse(raw) as T)) : initial()
   } catch {
     state = initial()
   }
@@ -64,7 +64,8 @@ export type Lead = {
   demo?: boolean
 }
 
-export const contentStore = createStore<SiteContent>('clinic.content.v1', () => structuredClone(defaultContent))
+// Merge saved content over defaults so fields added in later versions still exist.
+export const contentStore = createStore<SiteContent>('clinic.content.v1', () => structuredClone(defaultContent), (saved, fresh) => ({ ...fresh, ...saved }))
 export const leadStore = createStore<Lead[]>('clinic.leads.v1', seedLeads)
 
 export function useContent() {
