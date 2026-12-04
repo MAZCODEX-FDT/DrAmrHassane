@@ -68,7 +68,7 @@ export default function Leads() {
           <button
             key={s}
             onClick={() => setStatus(s)}
-            className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs transition ${status === s ? 'border-gold/40 bg-gold/10 text-gold-2' : 'border-white/10 text-mist hover:text-ivory'}`}
+            className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs transition ${status === s ? 'border-coral/40 bg-coral/10 text-coral-2' : 'border-white/10 text-mist hover:text-ivory'}`}
           >
             {s === 'all' ? L('الكل', 'All') : L(statusMeta[s].ar, statusMeta[s].en)} <span className="opacity-60">{counts[s] ?? 0}</span>
           </button>

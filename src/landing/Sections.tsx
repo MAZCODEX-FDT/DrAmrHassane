@@ -13,12 +13,12 @@ import { useLang } from '../lib/i18n'
 import { useContent } from '../lib/store'
 import type { Bi } from '../lib/content'
 
-const spot = { '--spotlight-card-surface': '#0c1626' } as React.CSSProperties
+const spot = { '--spotlight-card-surface': '#0f2729' } as React.CSSProperties
 
 export function Eyebrow({ children, center }: { children: ReactNode; center?: boolean }) {
   return (
-    <div className={`mb-5 flex items-center gap-3 text-[13px] tracking-[0.18em] text-gold ${center ? 'justify-center' : ''}`}>
-      <span className="h-px w-8 bg-gold/60" />
+    <div className={`mb-5 flex items-center gap-3 text-[13px] tracking-[0.18em] text-coral ${center ? 'justify-center' : ''}`}>
+      <span className="h-px w-8 bg-coral/60" />
       <span className="uppercase">{children}</span>
     </div>
   )
@@ -42,7 +42,7 @@ export function Marquee() {
         {row.map((x, i) => (
           <span key={i} className="flex items-center gap-12 whitespace-nowrap font-display text-xl text-ivory/50">
             {x}
-            <span className="text-gold/60">✦</span>
+            <span className="text-coral/60">✦</span>
           </span>
         ))}
       </div>
@@ -88,10 +88,10 @@ export function Concern() {
           { ar: 'وريد ناشف وبيوجع أو تورم مفاجئ', en: 'A hard, painful vein or sudden swelling' },
         ].map((x, i) => (
           <FadeContent key={i} blur duration={0.9} delay={i * 0.1}>
-            <div className="flex items-start gap-3 rounded-2xl border border-[#e07a6a]/25 bg-[#e07a6a]/[0.05] p-5">
-              <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#e07a6a]" />
+            <div className="flex items-start gap-3 rounded-2xl border border-[#f2b46b]/25 bg-[#f2b46b]/[0.05] p-5">
+              <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#f2b46b]" />
               <p className="text-[15px] leading-7 text-ivory/90">
-                <span className="block text-xs text-[#e9a497]">{lang === 'ar' ? 'لازم تتشاف لو:' : 'See a specialist if:'}</span>
+                <span className="block text-xs text-[#f6cc94]">{lang === 'ar' ? 'لازم تتشاف لو:' : 'See a specialist if:'}</span>
                 {t(x)}
               </p>
             </div>
@@ -114,7 +114,7 @@ export function Treatments() {
           <Eyebrow>{lang === 'ar' ? 'العلاجات' : 'Treatments'}</Eyebrow>
           <H2>
             {lang === 'ar' ? 'علاج على مقاس ' : 'Care tailored to '}
-            <GradientText colors={['#c9a96e', '#f1e2bf', '#5ed1c1', '#c9a96e']} animationSpeed={6} className="inline">
+            <GradientText colors={['#D97F6C', '#f7d9cf', '#5fd6cf', '#D97F6C']} animationSpeed={6} className="inline">
               {lang === 'ar' ? 'وريدك أنت' : 'your veins'}
             </GradientText>
           </H2>
@@ -133,7 +133,7 @@ export function Treatments() {
               e.stopPropagation()
               scrollToId('booking')
             }}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-ivory px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-gold-2"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-ivory px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-coral-2"
           >
             {lang === 'ar' ? 'احجز استشارة' : 'Book a consultation'}
           </span>
@@ -163,7 +163,7 @@ export function Journey() {
         tl.fromTo('.jr-bar', { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: 4 }, 0)
         gsap.utils.toArray<HTMLElement>('.jr-step').forEach((el, i) => {
           tl.fromTo(el, { opacity: 0.25, y: 30 }, { opacity: 1, y: 0, duration: 0.6 }, i * 1)
-          tl.fromTo(el.querySelector('.jr-dot'), { scale: 0.6, backgroundColor: '#13203a' }, { scale: 1, backgroundColor: '#c9a96e', duration: 0.4 }, i * 1)
+          tl.fromTo(el.querySelector('.jr-dot'), { scale: 0.6, backgroundColor: '#163a3d' }, { scale: 1, backgroundColor: '#D97F6C', duration: 0.4 }, i * 1)
         })
       })
     },
@@ -176,12 +176,12 @@ export function Journey() {
         <H2 className="max-w-3xl">{lang === 'ar' ? 'الكشف في ٤ خطوات، وتخرج بخطة واضحة' : 'Four steps, and you leave with a clear plan'}</H2>
         <div className="relative mt-20">
           <div className="absolute inset-x-0 top-[22px] hidden h-px bg-white/10 md:block" />
-          <div className="jr-bar absolute inset-x-0 top-[22px] hidden h-px origin-[var(--o)] bg-gradient-to-l from-gold to-teal-2 md:block" style={{ ['--o' as string]: lang === 'ar' ? 'right' : 'left' }} />
+          <div className="jr-bar absolute inset-x-0 top-[22px] hidden h-px origin-[var(--o)] bg-gradient-to-l from-coral to-teal-2 md:block" style={{ ['--o' as string]: lang === 'ar' ? 'right' : 'left' }} />
           <ol className="grid gap-10 md:grid-cols-4 md:gap-6">
             {steps.map((s, i) => (
               <li key={i} className="jr-step relative">
-                <div className="jr-dot relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 bg-ink-3 text-ivory">{s.icon}</div>
-                <div className="mt-6 font-serif text-sm text-gold/80">0{i + 1}</div>
+                <div className="jr-dot relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-coral/40 bg-ink-3 text-ivory">{s.icon}</div>
+                <div className="mt-6 font-serif text-sm text-coral/80">0{i + 1}</div>
                 <h3 className="mt-1 font-display text-2xl text-ivory">{t(s.title)}</h3>
                 <p className="mt-2 text-[15px] leading-7 text-mist">{t(s.body)}</p>
               </li>
@@ -207,7 +207,7 @@ export function PlanShowcase() {
             <H2>
               {ar ? 'مفيش مفاجآت.' : 'No surprises.'}
               <br />
-              <span className="text-gold-grad">{ar ? 'كل حاجة مكتوبة قدامك.' : 'Everything in writing.'}</span>
+              <span className="text-coral-grad">{ar ? 'كل حاجة مكتوبة قدامك.' : 'Everything in writing.'}</span>
             </H2>
           </>
         }
@@ -238,8 +238,8 @@ export function PlanShowcase() {
                 </div>
               ))}
             </dl>
-            <div className="mt-8 rounded-2xl border border-gold/20 bg-gold/[0.06] p-5">
-              <div className="text-xs text-gold-2">{ar ? 'الاختيار المقترح' : 'Recommended option'}</div>
+            <div className="mt-8 rounded-2xl border border-coral/20 bg-coral/[0.06] p-5">
+              <div className="text-xs text-coral-2">{ar ? 'الاختيار المقترح' : 'Recommended option'}</div>
               <div className="mt-1 font-display text-2xl text-ivory">{ar ? 'ليزر للوريد الرئيسي + رغوة للفروع' : 'Laser for the main vein + foam for branches'}</div>
             </div>
           </div>
@@ -289,13 +289,13 @@ export function Compare() {
       title: ar ? 'الليزر' : 'Laser',
       for: ar ? 'للوريد الرئيسي' : 'For the main vein',
       rows: ar ? ['بنج موضعي', 'من غير جرح جراحي', 'المرواح في نفس اليوم', 'جلسة واحدة غالباً'] : ['Local anaesthetic', 'No surgical incision', 'Home the same day', 'Usually one session'],
-      accent: '#c9a96e',
+      accent: '#D97F6C',
     },
     {
       title: ar ? 'الحقن بالرغوة' : 'Foam injection',
       for: ar ? 'للأوردة الأصغر والشعيرات' : 'For smaller veins & threads',
       rows: ar ? ['من غير بنج', 'تحت توجيه الأشعة', 'جلسات قصيرة', 'نشاط طبيعي بعدها'] : ['No anaesthetic', 'Ultrasound guided', 'Short sessions', 'Normal activity after'],
-      accent: '#5ed1c1',
+      accent: '#5fd6cf',
     },
   ]
   return (
@@ -344,8 +344,8 @@ export function Experience() {
       <H2 className="mb-12 max-w-3xl">{ar ? 'رعاية بمستوى يليق بحضرتك' : 'Care at the standard you expect'}</H2>
       <div className="grid gap-4 md:grid-cols-3">
         {items.map((it) => (
-          <SpotlightCard key={it.t} spotlightColor="rgba(201,169,110,0.22)" className={`rounded-[24px] p-7 ${it.span}`} style={spot}>
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-gold/25 bg-gold/10 text-gold-2">{it.icon}</div>
+          <SpotlightCard key={it.t} spotlightColor="rgba(217,127,108,0.22)" className={`rounded-[24px] p-7 ${it.span}`} style={spot}>
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-coral/25 bg-coral/10 text-coral-2">{it.icon}</div>
             <h3 className="mt-6 font-display text-2xl text-ivory">{it.t}</h3>
             <p className="mt-2 text-mist">{it.d}</p>
           </SpotlightCard>
@@ -373,10 +373,10 @@ export function Doctor() {
   return (
     <section id="doctor" ref={root} className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 md:grid-cols-[1fr_1.1fr] md:px-8 md:py-32">
       <div className="dr-photo relative aspect-[4/5] overflow-hidden rounded-[32px] border border-white/10 bg-gradient-to-br from-navy via-ink-3 to-ink">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(201,169,110,0.25),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(217,127,108,0.25),transparent_60%)]" />
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-center">
           <Monogram className="h-24 w-24 opacity-80" />
-          <span className="rounded-full border border-dashed border-gold/40 px-4 py-1.5 text-xs text-gold-2/80">
+          <span className="rounded-full border border-dashed border-coral/40 px-4 py-1.5 text-xs text-coral-2/80">
             {lang === 'ar' ? '[صورة الدكتور بعد جلسة التصوير]' : '[Doctor portrait after the photo shoot]'}
           </span>
         </div>
@@ -384,9 +384,9 @@ export function Doctor() {
       <div>
         <Eyebrow>{lang === 'ar' ? 'الدكتور' : 'The doctor'}</Eyebrow>
         <H2>{t(c.doctorName)}</H2>
-        <div className="mt-3 text-gold-2">{t(c.doctorTitle)}</div>
+        <div className="mt-3 text-coral-2">{t(c.doctorTitle)}</div>
         <p className="mt-6 text-lg leading-8 text-mist">{t(c.doctorBio)}</p>
-        <blockquote className="mt-10 border-s-2 border-gold/50 ps-6 font-display text-2xl leading-relaxed text-ivory/90">
+        <blockquote className="mt-10 border-s-2 border-coral/50 ps-6 font-display text-2xl leading-relaxed text-ivory/90">
           {lang === 'ar' ? '«مفيش إجراء قبل ما حضرتك تفهم كل حاجة.»' : '“No procedure before you understand everything.”'}
         </blockquote>
       </div>
@@ -417,7 +417,7 @@ export function Reels() {
               </span>
             </div>
             <div className="absolute inset-x-0 bottom-0 p-6">
-              <div className="font-serif text-sm text-gold/80">Reel 0{i + 1}</div>
+              <div className="font-serif text-sm text-coral/80">Reel 0{i + 1}</div>
               <div className="mt-1 font-display text-xl text-ivory">{r}</div>
               <div className="mt-2 text-xs text-mist/70">{ar ? '(يتحط الفيديو بعد المونتاج)' : '(video added after editing)'}</div>
             </div>
@@ -447,7 +447,7 @@ export function Faq() {
             <div key={f.id}>
               <button onClick={() => setOpen(on ? null : f.id)} className="flex w-full items-center justify-between gap-6 py-6 text-start" aria-expanded={on}>
                 <span className="font-display text-xl text-ivory md:text-2xl">{t(f.q)}</span>
-                <Plus className={`h-5 w-5 shrink-0 text-gold transition-transform duration-500 ${on ? 'rotate-45' : ''}`} />
+                <Plus className={`h-5 w-5 shrink-0 text-coral transition-transform duration-500 ${on ? 'rotate-45' : ''}`} />
               </button>
               <AnimatePresence initial={false}>
                 {on && (
@@ -475,34 +475,34 @@ export function Location() {
           <Eyebrow>{lang === 'ar' ? 'العنوان والمواعيد' : 'Location & hours'}</Eyebrow>
           <div className="space-y-6">
             <div className="flex gap-4">
-              <MapPin className="mt-1 h-5 w-5 shrink-0 text-gold" />
+              <MapPin className="mt-1 h-5 w-5 shrink-0 text-coral" />
               <p className="text-lg text-ivory">{t(c.address)}</p>
             </div>
             <div className="flex gap-4">
-              <Clock className="mt-1 h-5 w-5 shrink-0 text-gold" />
+              <Clock className="mt-1 h-5 w-5 shrink-0 text-coral" />
               <p className="text-lg text-ivory">{t(c.hours)}</p>
             </div>
             <div className="flex gap-4">
-              <MessageCircle className="mt-1 h-5 w-5 shrink-0 text-gold" />
+              <MessageCircle className="mt-1 h-5 w-5 shrink-0 text-coral" />
               <p className="text-lg text-ivory" dir="ltr">{c.phoneDisplay}</p>
             </div>
           </div>
         </div>
-        <div className="relative min-h-[300px] bg-[linear-gradient(135deg,#0c1626,#13203a)]">
+        <div className="relative min-h-[300px] bg-[linear-gradient(135deg,#0f2729,#163a3d)]">
           <svg className="absolute inset-0 h-full w-full opacity-30" aria-hidden="true">
             <defs>
               <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-                <path d="M32 0H0V32" fill="none" stroke="#a9b6c6" strokeWidth="0.4" />
+                <path d="M32 0H0V32" fill="none" stroke="#a9c0be" strokeWidth="0.4" />
               </pattern>
             </defs>
             <rect width="100%" height="100%" fill="url(#grid)" />
-            <path d="M0 200 C 150 160, 250 260, 600 180" stroke="#c9a96e" strokeWidth="2" fill="none" opacity="0.6" />
-            <path d="M200 0 C 220 150, 180 300, 260 600" stroke="#5ed1c1" strokeWidth="1.5" fill="none" opacity="0.5" />
+            <path d="M0 200 C 150 160, 250 260, 600 180" stroke="#D97F6C" strokeWidth="2" fill="none" opacity="0.6" />
+            <path d="M200 0 C 220 150, 180 300, 260 600" stroke="#5fd6cf" strokeWidth="1.5" fill="none" opacity="0.5" />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center">
             <span className="relative flex h-5 w-5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-50" />
-              <span className="relative inline-flex h-5 w-5 rounded-full border-2 border-ink bg-gold" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-coral opacity-50" />
+              <span className="relative inline-flex h-5 w-5 rounded-full border-2 border-ink bg-coral" />
             </span>
             <span className="text-sm text-mist">{lang === 'ar' ? '[خريطة Google بعد توثيق الصفحة]' : '[Google Map embed after verification]'}</span>
           </div>

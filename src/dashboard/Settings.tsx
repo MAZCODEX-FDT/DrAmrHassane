@@ -26,15 +26,15 @@ export default function Settings() {
         <Card title={L('قبل الإطلاق', 'Before launch')}>
           <ul className="space-y-3 text-sm text-mist">
             <li className="flex gap-3">
-              <Database className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+              <Database className="mt-0.5 h-4 w-4 shrink-0 text-coral" />
               {L('ربط قاعدة بيانات (Supabase أو Firebase) بدل تخزين المتصفح.', 'Connect a database (Supabase or Firebase) instead of browser storage.')}
             </li>
             <li className="flex gap-3">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-coral" />
               {L('تسجيل دخول حقيقي للوحة التحكم بدل الرمز التجريبي.', 'Real sign-in for the dashboard instead of the demo passcode.')}
             </li>
             <li className="flex gap-3">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-coral" />
               {L('تأكيد الألقاب والمواعيد ورقم الحجز من الدكتور.', "Confirm the doctor's titles, hours and booking number.")}
             </li>
           </ul>

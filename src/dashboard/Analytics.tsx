@@ -27,7 +27,7 @@ export default function Analytics() {
   const totals = traffic.reduce((a, w) => ({ visits: a.visits + w.visits, leads: a.leads + w.leads, spend: a.spend + w.spend }), { visits: 0, leads: 0, spend: 0 })
   const cpl = Math.round(totals.spend / Math.max(1, totals.leads))
 
-  const axis = { tick: { fill: '#a9b6c6', fontSize: 11 }, tickLine: false, axisLine: false }
+  const axis = { tick: { fill: '#a9c0be', fontSize: 11 }, tickLine: false, axisLine: false }
 
   return (
     <div>
@@ -57,9 +57,9 @@ export default function Analytics() {
                 <YAxis yAxisId="v" {...axis} />
                 <YAxis yAxisId="l" orientation="right" {...axis} />
                 <Tooltip {...tooltipStyle} />
-                <Legend wrapperStyle={{ fontSize: 12, color: '#a9b6c6' }} />
-                <Line yAxisId="v" type="monotone" dataKey="visits" name={L('زيارات', 'Visits')} stroke="#5ed1c1" strokeWidth={2} dot={false} />
-                <Line yAxisId="l" type="monotone" dataKey="leads" name={L('طلبات', 'Leads')} stroke="#c9a96e" strokeWidth={2} dot={false} />
+                <Legend wrapperStyle={{ fontSize: 12, color: '#a9c0be' }} />
+                <Line yAxisId="v" type="monotone" dataKey="visits" name={L('زيارات', 'Visits')} stroke="#5fd6cf" strokeWidth={2} dot={false} />
+                <Line yAxisId="l" type="monotone" dataKey="leads" name={L('طلبات', 'Leads')} stroke="#D97F6C" strokeWidth={2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -74,8 +74,8 @@ export default function Analytics() {
                 <YAxis {...axis} allowDecimals={false} />
                 <Tooltip {...tooltipStyle} cursor={{ fill: 'rgba(255,255,255,0.03)' }} />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="leads" name={L('طلبات', 'Leads')} fill="#5ed1c1" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="booked" name={L('حجز', 'Booked')} fill="#c9a96e" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="leads" name={L('طلبات', 'Leads')} fill="#5fd6cf" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="booked" name={L('حجز', 'Booked')} fill="#D97F6C" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -104,7 +104,7 @@ export default function Analytics() {
               <li key={c.name} className="flex items-center gap-3 text-sm">
                 <span className="w-24 shrink-0 text-mist">{c.name}</span>
                 <div className="h-6 flex-1 rounded-md bg-white/[0.03]">
-                  <div className="flex h-full items-center rounded-md bg-gradient-to-r from-teal/50 to-gold/50 px-2 text-xs text-ivory" style={{ width: `${(c.v / maxConcern) * 100}%` }}>
+                  <div className="flex h-full items-center rounded-md bg-gradient-to-r from-teal/50 to-coral/50 px-2 text-xs text-ivory" style={{ width: `${(c.v / maxConcern) * 100}%` }}>
                     {c.v}
                   </div>
                 </div>

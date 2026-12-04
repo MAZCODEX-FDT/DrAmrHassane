@@ -15,7 +15,7 @@ export default function Login({ onLogin }: { onLogin: () => void }) {
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-ink px-5">
       <div className="absolute inset-0 opacity-50">
-        <Aurora colorStops={['#1f3a5f', '#2a9d8f', '#c9a96e']} amplitude={0.7} speed={0.4} brightness={0.7} />
+        <Aurora colorStops={['#195A5F', '#12B8B0', '#D97F6C']} amplitude={0.7} speed={0.4} brightness={0.7} />
       </div>
       <form
         onSubmit={(e) => {
@@ -33,7 +33,7 @@ export default function Login({ onLogin }: { onLogin: () => void }) {
           <input type="password" value={code} onChange={(e) => { setCode(e.target.value); setErr(false) }} className={input} dir="ltr" autoFocus />
         </label>
         {err && <p className="mt-2 text-xs text-red-300">{L('الرمز مش صحيح', 'Incorrect passcode')}</p>}
-        <button className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-gold py-3 font-semibold text-ink">
+        <button className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-coral py-3 font-semibold text-ink">
           <Lock className="h-4 w-4" /> {L('دخول', 'Sign in')}
         </button>
         <p className="mt-4 text-center text-[11px] text-mist/60">{L('نسخة تجريبية. الرمز في ملف README.', 'Demo build. Passcode is in the README.')}</p>

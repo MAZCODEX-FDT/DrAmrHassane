@@ -30,7 +30,7 @@ Preloader · Hero (Aurora, rotating headline, count-up figures) · Treatments ma
 Treatments accordion · Pinned 4-step visit journey · Written-plan 3D scroll showcase · Laser vs foam · The experience bento ·
 Doctor · Reels · FAQ · Booking form (saves a lead and opens WhatsApp) · Location & hours.
 
-Arabic copy is reused from the WE5 landing page draft. Brand colours: navy `#1f3a5f`, teal `#2a9d8f`, plus champagne gold for the premium layer.
+Arabic copy is reused from the WE5 landing page draft. Brand palette: Deep Teal `#195A5F`, Care Teal `#12B8B0`, Coral `#D97F6C`, Warm White `#F3EDE6`, with the teal cross logo mark.
 
 ## Dashboard
 
@@ -46,5 +46,5 @@ Arabic copy is reused from the WE5 landing page draft. Brand colours: navy `#1f3
 1. **Data is stored in the browser only (localStorage).** Connect a real database (e.g. Supabase or Firebase) before taking real patient requests.
 2. **The dashboard passcode is a demo gate, not security.** Replace with real authentication.
 3. Replace placeholders in `[brackets]` from the dashboard Content page: WhatsApp number, doctor title, hours, map, photos, Reels.
-4. Replace the monogram (`Monogram` in `src/landing/Chrome.tsx` and `public/favicon.svg`) with the clinic's real logo.
+4. The logo mark (`Monogram` in `src/landing/Chrome.tsx`, `public/favicon.svg`) is redrawn from the brand board; swap in the official SVG when available.
 5. Clear the demo leads from Settings.

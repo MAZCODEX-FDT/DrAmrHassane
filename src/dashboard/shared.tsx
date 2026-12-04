@@ -10,8 +10,8 @@ export function useL() {
 export const statusMeta: Record<LeadStatus, { ar: string; en: string; cls: string; color: string }> = {
   new: { ar: 'جديد', en: 'New', cls: 'bg-sky-400/10 text-sky-300 border-sky-400/20', color: '#7dd3fc' },
   contacted: { ar: 'تم التواصل', en: 'Contacted', cls: 'bg-violet-400/10 text-violet-300 border-violet-400/20', color: '#c4b5fd' },
-  booked: { ar: 'محجوز', en: 'Booked', cls: 'bg-gold/10 text-gold-2 border-gold/25', color: '#c9a96e' },
-  attended: { ar: 'حضر', en: 'Attended', cls: 'bg-teal/15 text-teal-2 border-teal/30', color: '#5ed1c1' },
+  booked: { ar: 'محجوز', en: 'Booked', cls: 'bg-coral/10 text-coral-2 border-coral/25', color: '#D97F6C' },
+  attended: { ar: 'حضر', en: 'Attended', cls: 'bg-teal/15 text-teal-2 border-teal/30', color: '#5fd6cf' },
   no_show: { ar: 'لم يحضر', en: 'No-show', cls: 'bg-orange-400/10 text-orange-300 border-orange-400/20', color: '#fdba74' },
   lost: { ar: 'مغلق', en: 'Closed', cls: 'bg-white/5 text-mist border-white/10', color: '#64748b' },
 }
@@ -21,8 +21,8 @@ export const sourceMeta: Record<LeadSource, { ar: string; en: string; color: str
   instagram: { ar: 'إنستجرام', en: 'Instagram', color: '#e07aa8' },
   whatsapp: { ar: 'واتساب', en: 'WhatsApp', color: '#4ad08a' },
   google: { ar: 'جوجل', en: 'Google', color: '#f2c14e' },
-  website: { ar: 'الموقع', en: 'Website', color: '#5ed1c1' },
-  referral: { ar: 'تحويل طبيب', en: 'Referral', color: '#c9a96e' },
+  website: { ar: 'الموقع', en: 'Website', color: '#5fd6cf' },
+  referral: { ar: 'تحويل طبيب', en: 'Referral', color: '#D97F6C' },
 }
 
 export const concernLabel: Record<string, { ar: string; en: string }> = {
@@ -73,15 +73,15 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
 }
 
 export const btn = 'inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-sm text-ivory transition hover:bg-white/[0.08]'
-export const btnPrimary = 'inline-flex items-center gap-2 rounded-xl bg-gold px-3.5 py-2 text-sm font-semibold text-ink transition hover:bg-gold-2'
-export const input = 'w-full rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-ivory outline-none placeholder:text-mist/50 focus:border-gold/50'
+export const btnPrimary = 'inline-flex items-center gap-2 rounded-xl bg-coral px-3.5 py-2 text-sm font-semibold text-ink transition hover:bg-coral-2'
+export const input = 'w-full rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-ivory outline-none placeholder:text-mist/50 focus:border-coral/50'
 
 export function fmtDate(iso: string, lang: string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' }) {
   return new Date(iso).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', opts)
 }
 
 export const tooltipStyle = {
-  contentStyle: { background: '#0c1626', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, color: '#f6f1e7', fontSize: 12 },
-  labelStyle: { color: '#a9b6c6' },
-  itemStyle: { color: '#f6f1e7' },
+  contentStyle: { background: '#0f2729', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, color: '#F3EDE6', fontSize: 12 },
+  labelStyle: { color: '#a9c0be' },
+  itemStyle: { color: '#F3EDE6' },
 }

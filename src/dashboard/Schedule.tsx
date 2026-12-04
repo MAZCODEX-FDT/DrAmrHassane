@@ -63,7 +63,7 @@ export default function Schedule() {
           const total = HOURS.reduce((n, h) => n + at(d, h).length, 0)
           const today = d.toDateString() === new Date().toDateString()
           return (
-            <Card key={d.toISOString()} className={today ? 'border-gold/30' : ''}>
+            <Card key={d.toISOString()} className={today ? 'border-coral/30' : ''}>
               <div className="mb-4 flex items-baseline justify-between">
                 <div>
                   <div className="font-display text-xl text-ivory">{fmt(d, { weekday: 'long' })}</div>

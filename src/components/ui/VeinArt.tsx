@@ -1,10 +1,10 @@
 // Abstract line art used in place of photography until real clinic photos arrive.
 const palettes = {
-  laser: ['#c9a96e', '#5ed1c1'],
-  foam: ['#5ed1c1', '#9fe8dc'],
-  spider: ['#d68a8a', '#c9a96e'],
-  diabetic: ['#7fb3ff', '#5ed1c1'],
-  arterial: ['#e07a6a', '#c9a96e'],
+  laser: ['#D97F6C', '#5fd6cf'],
+  foam: ['#5fd6cf', '#9fe8dc'],
+  spider: ['#d68a8a', '#D97F6C'],
+  diabetic: ['#7fb3ff', '#5fd6cf'],
+  arterial: ['#f2b46b', '#D97F6C'],
 } as const
 
 export default function VeinArt({ variant, className = '' }: { variant: keyof typeof palettes | string; className?: string }) {
@@ -28,7 +28,7 @@ export default function VeinArt({ variant, className = '' }: { variant: keyof ty
         </linearGradient>
         <radialGradient id={`${id}-r`} cx="0.5" cy="0.45" r="0.6">
           <stop offset="0" stopColor={a} stopOpacity="0.28" />
-          <stop offset="1" stopColor="#070d18" stopOpacity="0" />
+          <stop offset="1" stopColor="#0a1d1f" stopOpacity="0" />
         </radialGradient>
         <filter id={`${id}-f`}>
           <feGaussianBlur stdDeviation="6" />

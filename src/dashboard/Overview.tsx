@@ -81,7 +81,7 @@ export default function Overview() {
         title={L('صباح الخير 👋', 'Good morning 👋')}
         subtitle={L(`عندك ${stats.newCount} طلب جديد مستني رد.`, `You have ${stats.newCount} new leads waiting for a reply.`)}
         actions={
-          <Link to="/admin/leads" className="inline-flex items-center gap-2 rounded-xl bg-gold px-4 py-2 text-sm font-semibold text-ink">
+          <Link to="/admin/leads" className="inline-flex items-center gap-2 rounded-xl bg-coral px-4 py-2 text-sm font-semibold text-ink">
             {L('رد على الطلبات', 'Reply to leads')}
             <ArrowUpRight className="h-4 w-4" />
           </Link>
@@ -93,7 +93,7 @@ export default function Overview() {
           <Card key={k.label}>
             <div className="flex items-center justify-between">
               <span className="text-xs text-mist">{k.label}</span>
-              <k.icon className="h-4 w-4 text-gold" />
+              <k.icon className="h-4 w-4 text-coral" />
             </div>
             <div className="mt-3 font-serif text-4xl text-ivory">
               <CountUp to={k.value} duration={1.4} trigger="load" />
@@ -111,20 +111,20 @@ export default function Overview() {
               <AreaChart data={daily} margin={{ left: -20, right: 8, top: 8 }}>
                 <defs>
                   <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#5ed1c1" stopOpacity={0.35} />
-                    <stop offset="1" stopColor="#5ed1c1" stopOpacity={0} />
+                    <stop offset="0" stopColor="#5fd6cf" stopOpacity={0.35} />
+                    <stop offset="1" stopColor="#5fd6cf" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#c9a96e" stopOpacity={0.4} />
-                    <stop offset="1" stopColor="#c9a96e" stopOpacity={0} />
+                    <stop offset="0" stopColor="#D97F6C" stopOpacity={0.4} />
+                    <stop offset="1" stopColor="#D97F6C" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid stroke="rgba(255,255,255,0.05)" vertical={false} />
-                <XAxis dataKey="d" tick={{ fill: '#a9b6c6', fontSize: 11 }} tickLine={false} axisLine={false} interval={4} />
-                <YAxis tick={{ fill: '#a9b6c6', fontSize: 11 }} tickLine={false} axisLine={false} allowDecimals={false} />
+                <XAxis dataKey="d" tick={{ fill: '#a9c0be', fontSize: 11 }} tickLine={false} axisLine={false} interval={4} />
+                <YAxis tick={{ fill: '#a9c0be', fontSize: 11 }} tickLine={false} axisLine={false} allowDecimals={false} />
                 <Tooltip {...tooltipStyle} />
-                <Area type="monotone" dataKey="leads" name={L('طلبات', 'Leads')} stroke="#5ed1c1" strokeWidth={2} fill="url(#gl)" />
-                <Area type="monotone" dataKey="booked" name={L('حجز', 'Booked')} stroke="#c9a96e" strokeWidth={2} fill="url(#gb)" />
+                <Area type="monotone" dataKey="leads" name={L('طلبات', 'Leads')} stroke="#5fd6cf" strokeWidth={2} fill="url(#gl)" />
+                <Area type="monotone" dataKey="booked" name={L('حجز', 'Booked')} stroke="#D97F6C" strokeWidth={2} fill="url(#gb)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -167,20 +167,20 @@ export default function Overview() {
                   <span className="text-ivory">{f.v}</span>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-white/5">
-                  <div className="h-full rounded-full" style={{ width: `${f.p}%`, background: ['#5ed1c1', '#7fb8c9', '#c9a96e', '#e7d3a8'][i] }} />
+                  <div className="h-full rounded-full" style={{ width: `${f.p}%`, background: ['#5fd6cf', '#7fb8c9', '#D97F6C', '#f0c2b6'][i] }} />
                 </div>
               </div>
             ))}
           </div>
         </Card>
 
-        <Card className="lg:col-span-2" title={L('المواعيد الجاية', 'Upcoming appointments')} action={<Link to="/admin/schedule" className="text-xs text-gold">{L('الجدول', 'Schedule')}</Link>}>
+        <Card className="lg:col-span-2" title={L('المواعيد الجاية', 'Upcoming appointments')} action={<Link to="/admin/schedule" className="text-xs text-coral">{L('الجدول', 'Schedule')}</Link>}>
           <ul className="divide-y divide-white/5">
             {stats.upcoming.slice(0, 6).map((l) => (
               <li key={l.id} className="flex items-center justify-between gap-3 py-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 flex-col items-center justify-center rounded-xl border border-gold/20 bg-gold/[0.06] leading-none">
-                    <span className="text-[10px] text-gold-2">{fmtDate(l.appointment!, lang, { month: 'short' })}</span>
+                  <div className="flex h-11 w-11 flex-col items-center justify-center rounded-xl border border-coral/20 bg-coral/[0.06] leading-none">
+                    <span className="text-[10px] text-coral-2">{fmtDate(l.appointment!, lang, { month: 'short' })}</span>
                     <span className="mt-0.5 font-serif text-lg text-ivory">{new Date(l.appointment!).getDate()}</span>
                   </div>
                   <div>

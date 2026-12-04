@@ -41,8 +41,8 @@ export default function DashLayout({ onLogout }: { onLogout: () => void }) {
         >
           {({ isActive }) => (
             <>
-              {isActive && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-xl border border-gold/20 bg-gold/[0.08]" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
-              <it.icon className={`relative h-[18px] w-[18px] shrink-0 ${isActive ? 'text-gold-2' : ''}`} />
+              {isActive && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-xl border border-coral/20 bg-coral/[0.08]" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
+              <it.icon className={`relative h-[18px] w-[18px] shrink-0 ${isActive ? 'text-coral-2' : ''}`} />
               {!collapsed && <span className="relative flex-1 truncate">{it.label}</span>}
               {!!it.badge && !collapsed && <span className="relative rounded-full bg-sky-400/15 px-2 text-xs text-sky-300">{it.badge}</span>}
               {!!it.badge && collapsed && <span className="absolute end-2 top-2 h-2 w-2 rounded-full bg-sky-400" />}
@@ -120,8 +120,8 @@ export default function DashLayout({ onLogout }: { onLogout: () => void }) {
       )}
 
       <main className="min-w-0 flex-1 px-4 pb-10 pt-20 md:px-8 md:pt-8">
-        <div className="mb-6 flex items-center gap-2 rounded-xl border border-gold/20 bg-gold/[0.06] px-4 py-2.5 text-xs text-gold-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+        <div className="mb-6 flex items-center gap-2 rounded-xl border border-coral/20 bg-coral/[0.06] px-4 py-2.5 text-xs text-coral-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-coral" />
           {L(
             'وضع تجريبي: البيانات محفوظة في المتصفح ده بس، والأرقام الموجودة بيانات تجريبية. محتاج قاعدة بيانات قبل استقبال بيانات مرضى حقيقية.',
             'Demo mode: data is stored in this browser only and figures are sample data. Connect a database before handling real patient data.',

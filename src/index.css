@@ -3,16 +3,16 @@
 @import 'lenis/dist/lenis.css';
 
 @theme {
-  --color-ink: #070d18;
-  --color-ink-2: #0c1626;
-  --color-ink-3: #13203a;
-  --color-navy: #1f3a5f;
-  --color-teal: #2a9d8f;
-  --color-teal-2: #5ed1c1;
-  --color-gold: #c9a96e;
-  --color-gold-2: #e7d3a8;
-  --color-ivory: #f6f1e7;
-  --color-mist: #a9b6c6;
+  --color-ink: #0a1d1f;
+  --color-ink-2: #0f2729;
+  --color-ink-3: #163a3d;
+  --color-navy: #195A5F;
+  --color-teal: #12B8B0;
+  --color-teal-2: #5fd6cf;
+  --color-coral: #D97F6C;
+  --color-coral-2: #f0c2b6;
+  --color-ivory: #F3EDE6;
+  --color-mist: #a9c0be;
   --color-line: rgb(255 255 255 / 0.08);
 
   --font-sans: 'Tajawal', 'Manrope', system-ui, sans-serif;
@@ -52,7 +52,7 @@ html[lang='en'] .font-display {
 }
 
 ::selection {
-  background: var(--color-gold);
+  background: var(--color-coral);
   color: var(--color-ink);
 }
 
@@ -68,12 +68,12 @@ html[lang='en'] .font-display {
 }
 
 .hairline {
-  background: linear-gradient(90deg, transparent, rgb(201 169 110 / 0.5), transparent);
+  background: linear-gradient(90deg, transparent, rgb(217 127 108 / 0.5), transparent);
   height: 1px;
 }
 
-.text-gold-grad {
-  background: linear-gradient(100deg, #b8925a 0%, #f1e2bf 45%, #c9a96e 70%, #8f6d3e 100%);
+.text-coral-grad {
+  background: linear-gradient(100deg, #c4644f 0%, #f7d9cf 45%, #D97F6C 70%, #9c4a3a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

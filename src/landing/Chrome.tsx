@@ -5,19 +5,15 @@ import { gsap, getLenis, scrollToId } from '../lib/smooth'
 import { useLang, ui } from '../lib/i18n'
 import { useContent } from '../lib/store'
 
-export function Monogram({ className = '' }: { className?: string }) {
-  // Placeholder mark until the clinic's real logo is supplied.
+export function Monogram({ className = '', color = '#12B8B0' }: { className?: string; color?: string }) {
+  // Clinic logo mark: the teal cross from the brand palette.
   return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f1e2bf" />
-          <stop offset="1" stopColor="#a8854f" />
-        </linearGradient>
-      </defs>
-      <circle cx="24" cy="24" r="22.5" fill="none" stroke="url(#mg)" strokeWidth="1" />
-      <path d="M24 7 C 18 16, 30 22, 24 30 S 20 38, 24 41" fill="none" stroke="url(#mg)" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M24 30 C 28 32, 31 35, 33 39" fill="none" stroke="#5ed1c1" strokeWidth="1.1" strokeLinecap="round" opacity="0.9" />
+    <svg viewBox="0 0 160 140" className={className} aria-hidden="true">
+      <g fill="none" stroke={color} strokeWidth="11" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M57 60 V18 A10.5 10.5 0 0 1 78 18 V122 A11 11 0 0 0 100 122 V82" />
+        <path d="M25 60 H155" />
+        <path d="M5 82 H130" />
+      </g>
     </svg>
   )
 }
@@ -54,7 +50,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
             className="pl-path"
             d="M60 5 C 30 50, 90 80, 60 120 S 40 170, 60 195"
             fill="none"
-            stroke="#c9a96e"
+            stroke="#D97F6C"
             strokeWidth="2"
             strokeLinecap="round"
             strokeDasharray="600"
@@ -104,7 +100,7 @@ export function Nav() {
   return (
     <>
       {content.showAnnouncement && (
-        <div className="relative z-40 border-b border-white/5 bg-ink-2/80 py-2 text-center text-xs tracking-wide text-gold-2/90">
+        <div className="relative z-40 border-b border-white/5 bg-ink-2/80 py-2 text-center text-xs tracking-wide text-coral-2/90">
           {t(content.announcement)}
         </div>
       )}
@@ -133,14 +129,14 @@ export function Nav() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
-              className="rounded-full border border-white/10 px-3 py-2 text-xs font-semibold tracking-wider text-ivory/80 transition hover:border-gold/50 hover:text-gold-2"
+              className="rounded-full border border-white/10 px-3 py-2 text-xs font-semibold tracking-wider text-ivory/80 transition hover:border-coral/50 hover:text-coral-2"
               aria-label="Switch language"
             >
               {lang === 'ar' ? 'EN' : 'عربي'}
             </button>
             <button
               onClick={() => go('booking')}
-              className="hidden items-center gap-2 rounded-full bg-ivory px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-gold-2 sm:flex"
+              className="hidden items-center gap-2 rounded-full bg-ivory px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-coral-2 sm:flex"
             >
               <MessageCircle className="h-4 w-4" />
               {t(ui.nav.book)}
@@ -167,7 +163,7 @@ export function Nav() {
             </li>
           ))}
           <li>
-            <button onClick={() => go('booking')} className="mt-4 rounded-full bg-gold px-8 py-4 font-semibold text-ink">
+            <button onClick={() => go('booking')} className="mt-4 rounded-full bg-coral px-8 py-4 font-semibold text-ink">
               {t(content.hero.cta)}
             </button>
           </li>
@@ -189,7 +185,7 @@ export function StickyCTA() {
   return (
     <button
       onClick={() => scrollToId('booking')}
-      className={`fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[linear-gradient(110deg,#b8925a,#f1e2bf_45%,#c9a96e)] px-6 py-3.5 text-sm font-bold text-ink shadow-[0_14px_40px_-10px_rgba(201,169,110,0.8)] transition-all duration-500 md:hidden ${
+      className={`fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[linear-gradient(110deg,#c4644f,#f7d9cf_45%,#D97F6C)] px-6 py-3.5 text-sm font-bold text-ink shadow-[0_14px_40px_-10px_rgba(217,127,108,0.8)] transition-all duration-500 md:hidden ${
         show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-24 opacity-0'
       }`}
     >

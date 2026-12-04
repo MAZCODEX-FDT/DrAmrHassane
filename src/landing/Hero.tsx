@@ -42,9 +42,9 @@ export default function Hero({ ready }: { ready: boolean }) {
   return (
     <section ref={root} id="top" className="relative min-h-[100svh] overflow-hidden">
       <div className="absolute inset-0 opacity-80">
-        <Aurora colorStops={['#1f3a5f', '#2a9d8f', '#c9a96e']} amplitude={0.9} blend={0.6} speed={0.5} height={0.5} glow={0.5} brightness={0.85} />
+        <Aurora colorStops={['#195A5F', '#12B8B0', '#D97F6C']} amplitude={0.9} blend={0.6} speed={0.5} height={0.5} glow={0.5} brightness={0.85} />
       </div>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_10%,#070d18_75%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_10%,#0a1d1f_75%)]" />
       <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-ink to-transparent" />
 
       {/* vein line that draws on scroll */}
@@ -59,9 +59,9 @@ export default function Hero({ ready }: { ready: boolean }) {
         />
         <defs>
           <linearGradient id="hv" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#c9a96e" stopOpacity="0" />
-            <stop offset="0.4" stopColor="#c9a96e" />
-            <stop offset="1" stopColor="#5ed1c1" />
+            <stop offset="0" stopColor="#D97F6C" stopOpacity="0" />
+            <stop offset="0.4" stopColor="#D97F6C" />
+            <stop offset="1" stopColor="#5fd6cf" />
           </linearGradient>
         </defs>
       </svg>
@@ -72,13 +72,13 @@ export default function Hero({ ready }: { ready: boolean }) {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-2 opacity-60" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-teal-2" />
           </span>
-          <ShinyText text={t(c.hero.eyebrow)} color="#a9b6c6" shineColor="#f1e2bf" speed={3} className="text-[13px] tracking-wide" />
+          <ShinyText text={t(c.hero.eyebrow)} color="#a9c0be" shineColor="#f7d9cf" speed={3} className="text-[13px] tracking-wide" />
         </div>
 
         {ready && (
           <h1 className="font-display text-[clamp(2.8rem,8vw,6.6rem)] font-medium leading-[1.05] text-ivory">
             <BlurText key={lang + t(c.hero.title)} text={t(c.hero.title)} animateBy="words" delay={120} trigger="load" className="justify-start" />
-            <span className="text-gold-grad block">
+            <span className="text-coral-grad block">
               <TextRotate items={c.hero.rotating.map((r) => t(r))} />
             </span>
           </h1>
@@ -106,7 +106,7 @@ export default function Hero({ ready }: { ready: boolean }) {
               <dt className="sr-only">{t(s.label)}</dt>
               <dd className="font-serif text-4xl text-ivory md:text-5xl">
                 <CountUp to={s.value} duration={2} trigger="view" />
-                <span className="text-gold-2">{t(s.suffix)}</span>
+                <span className="text-coral-2">{t(s.suffix)}</span>
               </dd>
               <dd className="mt-2 text-[13px] leading-5 text-mist">{t(s.label)}</dd>
             </div>

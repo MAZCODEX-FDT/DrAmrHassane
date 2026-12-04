@@ -33,11 +33,11 @@ export default function Booking() {
   }
 
   const field =
-    'w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-ivory placeholder:text-mist/50 outline-none transition focus:border-gold/60 focus:bg-white/[0.05]'
+    'w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-ivory placeholder:text-mist/50 outline-none transition focus:border-coral/60 focus:bg-white/[0.05]'
 
   return (
     <section id="booking" className="relative mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
-      <div className="absolute inset-x-10 top-20 -z-10 h-80 rounded-full bg-gold/10 blur-[120px]" />
+      <div className="absolute inset-x-10 top-20 -z-10 h-80 rounded-full bg-coral/10 blur-[120px]" />
       <div className="grid gap-12 md:grid-cols-[1fr_1.1fr]">
         <div>
           <Eyebrow>{ar ? 'الحجز' : 'Booking'}</Eyebrow>
@@ -58,7 +58,7 @@ export default function Booking() {
             {!c.whatsapp && <span className="text-xs font-normal text-mist">{ar ? '[الرقم]' : '[number]'}</span>}
           </a>
           <div className="mt-10 flex items-center gap-3 text-sm text-mist">
-            <Lock className="h-4 w-4 text-gold" />
+            <Lock className="h-4 w-4 text-coral" />
             {ar ? 'بياناتك سرية ومش بتتشارك مع أي جهة.' : 'Your details are confidential and never shared.'}
           </div>
         </div>
@@ -69,7 +69,7 @@ export default function Booking() {
               <CheckCircle2 className="h-14 w-14 text-teal-2" />
               <h3 className="mt-6 font-display text-3xl text-ivory">{ar ? 'وصلنا طلبك' : 'Request received'}</h3>
               <p className="mt-3 max-w-sm text-mist">{ar ? 'هنتواصل معاك قريب لتأكيد الميعاد.' : 'We will be in touch shortly to confirm your appointment.'}</p>
-              <button onClick={() => { setSent(false); setForm({ ...form, name: '', phone: '', message: '' }) }} className="mt-8 text-sm text-gold underline-offset-4 hover:underline">
+              <button onClick={() => { setSent(false); setForm({ ...form, name: '', phone: '', message: '' }) }} className="mt-8 text-sm text-coral underline-offset-4 hover:underline">
                 {ar ? 'طلب جديد' : 'New request'}
               </button>
             </div>
@@ -104,7 +104,7 @@ export default function Booking() {
                         key={id}
                         onClick={() => setForm({ ...form, preferredDay: id })}
                         className={`rounded-2xl border px-2 py-3.5 text-sm transition ${
-                          form.preferredDay === id ? 'border-gold bg-gold/15 text-gold-2' : 'border-white/10 text-ivory/80 hover:border-white/25'
+                          form.preferredDay === id ? 'border-coral bg-coral/15 text-coral-2' : 'border-white/10 text-ivory/80 hover:border-white/25'
                         }`}
                       >
                         {label}
@@ -117,7 +117,7 @@ export default function Booking() {
                 <span className="text-sm text-mist">{ar ? 'ملاحظة (اختياري)' : 'Note (optional)'}</span>
                 <textarea value={form.message} onChange={set('message')} rows={3} className={field} />
               </label>
-              <button type="submit" className="mt-2 rounded-full bg-[linear-gradient(110deg,#b8925a,#f1e2bf_45%,#c9a96e)] px-6 py-4 font-bold text-ink shadow-[0_14px_40px_-12px_rgba(201,169,110,0.7)] transition hover:brightness-105">
+              <button type="submit" className="mt-2 rounded-full bg-[linear-gradient(110deg,#c4644f,#f7d9cf_45%,#D97F6C)] px-6 py-4 font-bold text-ink shadow-[0_14px_40px_-12px_rgba(217,127,108,0.7)] transition hover:brightness-105">
                 {t(c.hero.cta)}
               </button>
             </form>

@@ -135,7 +135,7 @@ export default function ContentPage() {
               return (
                 <div key={tr.id} className={`grid gap-3 rounded-xl border p-4 ${tr.visible ? 'border-white/10' : 'border-white/5 opacity-60'}`}>
                   <div className="flex items-center justify-between">
-                    <span className="font-serif text-sm text-gold">0{i + 1}</span>
+                    <span className="font-serif text-sm text-coral">0{i + 1}</span>
                     <button className={btn} onClick={() => set({ visible: !tr.visible })}>
                       {tr.visible ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
                       {tr.visible ? L('ظاهر', 'Visible') : L('مخفي', 'Hidden')}
