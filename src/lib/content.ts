@@ -48,7 +48,7 @@ export type SiteContent = {
 }
 
 export const defaultContent: SiteContent = {
-  whatsapp: '',
+  whatsapp: '200000000000', // PLACEHOLDER: not a real number (Egyptian mobiles start with 1). Replace with the clinic WhatsApp, e.g. 2010xxxxxxxx
   phoneDisplay: '[رقم الحجز]',
   doctorName: { ar: 'د. عمرو حسان', en: 'Dr. Amr Hassane' },
   doctorTitle: {
