@@ -3,6 +3,7 @@ import { CheckCircle2, MessageCircle, Lock } from 'lucide-react'
 import { Eyebrow, H2 } from './Sections'
 import { useLang } from '../lib/i18n'
 import { addLead, useContent, whatsappLink } from '../lib/store'
+import { trackLead } from '../lib/analytics'
 
 export default function Booking() {
   const { t, lang } = useLang()
@@ -22,6 +23,7 @@ export default function Booking() {
     e.preventDefault()
     if (!form.name.trim() || form.phone.replace(/\D/g, '').length < 8) return
     addLead({ ...form, source: 'website' })
+    trackLead('booking_form')
     setSent(true)
     if (c.whatsapp) {
       const concern = c.treatments.find((x) => x.id === form.concern)

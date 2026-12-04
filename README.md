@@ -53,3 +53,10 @@ Arabic copy is reused from the WE5 landing page draft. Brand palette: Deep Teal 
 
 `.github/workflows/deploy.yml` builds the site on every push to `main` and publishes it to GitHub Pages
 (`https://mazcodex-fdt.github.io/DrAmrHassane/`). In the repo's **Settings → Pages**, the source must be **GitHub Actions**.
+
+## Analytics
+
+Google Analytics 4 and the Meta Pixel load only when their IDs are set at build time:
+`VITE_GA4_ID` and `VITE_META_PIXEL_ID` (copy `.env.example` to `.env.local`, or add them as
+repository variables for the GitHub build). Empty means off. WhatsApp and phone clicks and the
+booking form are reported as leads. The dashboard (`/admin`) never loads them.
