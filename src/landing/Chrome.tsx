@@ -1,0 +1,200 @@
+import { useEffect, useRef, useState } from 'react'
+import { useGSAP } from '@gsap/react'
+import { Menu, X, MessageCircle } from 'lucide-react'
+import { gsap, getLenis, scrollToId } from '../lib/smooth'
+import { useLang, ui } from '../lib/i18n'
+import { useContent } from '../lib/store'
+
+export function Monogram({ className = '' }: { className?: string }) {
+  // Placeholder mark until the clinic's real logo is supplied.
+  return (
+    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+      <defs>
+        <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f1e2bf" />
+          <stop offset="1" stopColor="#a8854f" />
+        </linearGradient>
+      </defs>
+      <circle cx="24" cy="24" r="22.5" fill="none" stroke="url(#mg)" strokeWidth="1" />
+      <path d="M24 7 C 18 16, 30 22, 24 30 S 20 38, 24 41" fill="none" stroke="url(#mg)" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M24 30 C 28 32, 31 35, 33 39" fill="none" stroke="#5ed1c1" strokeWidth="1.1" strokeLinecap="round" opacity="0.9" />
+    </svg>
+  )
+}
+
+export function Preloader({ onDone }: { onDone: () => void }) {
+  const root = useRef<HTMLDivElement>(null)
+  const { t, lang } = useLang()
+  const content = useContent()
+
+  useGSAP(
+    () => {
+      getLenis()?.stop()
+      const tl = gsap.timeline({
+        defaults: { ease: 'power3.inOut' },
+        onComplete: () => {
+          getLenis()?.start()
+          onDone()
+        },
+      })
+      tl.fromTo('.pl-path', { strokeDashoffset: 600 }, { strokeDashoffset: 0, duration: 1.4 })
+        .fromTo('.pl-name', { opacity: 0, y: 16, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8 }, '-=0.6')
+        .fromTo('.pl-line', { scaleX: 0 }, { scaleX: 1, duration: 0.7 }, '-=0.4')
+        .to('.pl-inner', { opacity: 0, y: -20, duration: 0.5 }, '+=0.25')
+        .to(root.current, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, '-=0.1')
+    },
+    { scope: root },
+  )
+
+  return (
+    <div ref={root} className="fixed inset-0 z-[100] flex items-center justify-center bg-ink">
+      <div className="pl-inner flex flex-col items-center gap-6">
+        <svg viewBox="0 0 120 200" className="h-28 w-auto">
+          <path
+            className="pl-path"
+            d="M60 5 C 30 50, 90 80, 60 120 S 40 170, 60 195"
+            fill="none"
+            stroke="#c9a96e"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeDasharray="600"
+          />
+        </svg>
+        <div className="pl-name font-display text-3xl text-ivory" lang={lang}>
+          {t(content.doctorName)}
+        </div>
+        <div className="pl-line hairline w-48 origin-center" />
+      </div>
+    </div>
+  )
+}
+
+export function Nav() {
+  const { t, lang, setLang } = useLang()
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const content = useContent()
+
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 40)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
+
+  useEffect(() => {
+    const l = getLenis()
+    if (open) l?.stop()
+    else l?.start()
+  }, [open])
+
+  const links = [
+    ['treatments', ui.nav.treatments],
+    ['journey', ui.nav.journey],
+    ['doctor', ui.nav.doctor],
+    ['faq', ui.nav.faq],
+    ['location', ui.nav.contact],
+  ] as const
+
+  const go = (id: string) => {
+    setOpen(false)
+    setTimeout(() => scrollToId(id), 50)
+  }
+
+  return (
+    <>
+      {content.showAnnouncement && (
+        <div className="relative z-40 border-b border-white/5 bg-ink-2/80 py-2 text-center text-xs tracking-wide text-gold-2/90">
+          {t(content.announcement)}
+        </div>
+      )}
+      <header className={`fixed inset-x-0 z-50 transition-all duration-500 ${scrolled ? 'top-3' : content.showAnnouncement ? 'top-12' : 'top-5'}`}>
+        <nav
+          className={`mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full px-3 py-2 ps-5 transition-all duration-500 md:mx-6 lg:mx-auto ${
+            scrolled ? 'glass shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)]' : 'border border-transparent'
+          } mx-4`}
+        >
+          <a href="#top" onClick={(e) => { e.preventDefault(); getLenis()?.scrollTo(0) }} className="flex items-center gap-3">
+            <Monogram className="h-9 w-9" />
+            <span className="hidden leading-tight sm:block">
+              <span className="block font-display text-[15px] text-ivory">{t(content.doctorName)}</span>
+              <span className="block text-[11px] text-mist">{lang === 'ar' ? 'جراحة الأوعية والدوالي' : 'Vascular & Vein Surgery'}</span>
+            </span>
+          </a>
+          <ul className="hidden items-center gap-1 lg:flex">
+            {links.map(([id, label]) => (
+              <li key={id}>
+                <button onClick={() => go(id)} className="rounded-full px-4 py-2 text-sm text-ivory/75 transition hover:bg-white/5 hover:text-ivory">
+                  {t(label)}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
+              className="rounded-full border border-white/10 px-3 py-2 text-xs font-semibold tracking-wider text-ivory/80 transition hover:border-gold/50 hover:text-gold-2"
+              aria-label="Switch language"
+            >
+              {lang === 'ar' ? 'EN' : 'عربي'}
+            </button>
+            <button
+              onClick={() => go('booking')}
+              className="hidden items-center gap-2 rounded-full bg-ivory px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-gold-2 sm:flex"
+            >
+              <MessageCircle className="h-4 w-4" />
+              {t(ui.nav.book)}
+            </button>
+            <button onClick={() => setOpen(true)} className="rounded-full border border-white/10 p-2.5 lg:hidden" aria-label="Menu">
+              <Menu className="h-5 w-5" />
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <div
+        className={`fixed inset-0 z-[70] bg-ink/95 backdrop-blur-xl transition-all duration-500 lg:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+      >
+        <button onClick={() => setOpen(false)} className="absolute end-6 top-6 rounded-full border border-white/10 p-3" aria-label="Close">
+          <X className="h-5 w-5" />
+        </button>
+        <ul className="flex h-full flex-col items-center justify-center gap-6">
+          {links.map(([id, label], i) => (
+            <li key={id} style={{ transitionDelay: `${open ? i * 60 : 0}ms` }} className={`transition-all duration-500 ${open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}>
+              <button onClick={() => go(id)} className="font-display text-4xl text-ivory">
+                {t(label)}
+              </button>
+            </li>
+          ))}
+          <li>
+            <button onClick={() => go('booking')} className="mt-4 rounded-full bg-gold px-8 py-4 font-semibold text-ink">
+              {t(content.hero.cta)}
+            </button>
+          </li>
+        </ul>
+      </div>
+    </>
+  )
+}
+
+export function StickyCTA() {
+  const { t } = useLang()
+  const content = useContent()
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    const on = () => setShow(window.scrollY > window.innerHeight * 0.8)
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
+  return (
+    <button
+      onClick={() => scrollToId('booking')}
+      className={`fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[linear-gradient(110deg,#b8925a,#f1e2bf_45%,#c9a96e)] px-6 py-3.5 text-sm font-bold text-ink shadow-[0_14px_40px_-10px_rgba(201,169,110,0.8)] transition-all duration-500 md:hidden ${
+        show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-24 opacity-0'
+      }`}
+    >
+      <MessageCircle className="h-4 w-4" />
+      {t(content.hero.cta)}
+    </button>
+  )
+}

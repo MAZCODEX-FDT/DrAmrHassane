@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=El+Messiri:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap');
+@import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+
+@theme {
+  --color-ink: #070d18;
+  --color-ink-2: #0c1626;
+  --color-ink-3: #13203a;
+  --color-navy: #1f3a5f;
+  --color-teal: #2a9d8f;
+  --color-teal-2: #5ed1c1;
+  --color-gold: #c9a96e;
+  --color-gold-2: #e7d3a8;
+  --color-ivory: #f6f1e7;
+  --color-mist: #a9b6c6;
+  --color-line: rgb(255 255 255 / 0.08);
+
+  --font-sans: 'Tajawal', 'Manrope', system-ui, sans-serif;
+  --font-display: 'El Messiri', 'Cormorant Garamond', serif;
+  --font-latin: 'Manrope', 'Tajawal', system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', 'El Messiri', serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink);
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html[lang='en'] body {
+  font-family: var(--font-latin);
+}
+
+html[lang='en'] .font-display {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+.font-serif {
+  font-variant-numeric: lining-nums;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+/* Subtle film grain over the whole landing page */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hairline {
+  background: linear-gradient(90deg, transparent, rgb(201 169 110 / 0.5), transparent);
+  height: 1px;
+}
+
+.text-gold-grad {
+  background: linear-gradient(100deg, #b8925a 0%, #f1e2bf 45%, #c9a96e 70%, #8f6d3e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  background: rgb(12 22 38 / 0.55);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgb(255 255 255 / 0.08);
+}
+
+/* Dashboard uses a lighter neutral surface system */
+.dash {
+  color-scheme: dark;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.1);
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
