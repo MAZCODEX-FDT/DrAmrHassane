@@ -2,13 +2,14 @@ import { useState } from 'react'
 import { CheckCircle2, MessageCircle, Lock } from 'lucide-react'
 import { Eyebrow, H2 } from './Sections'
 import { useLang } from '../lib/i18n'
-import { addLead, useContent, whatsappLink } from '../lib/store'
+import { useContent, whatsappLink } from '../lib/store'
 
 export default function Booking() {
   const { t, lang } = useLang()
   const c = useContent()
   const ar = lang === 'ar'
   const [sent, setSent] = useState(false)
+  const [noNumber, setNoNumber] = useState(false)
   const [form, setForm] = useState({ name: '', phone: '', concern: 'laser', preferredDay: 'tue', message: '' })
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setForm({ ...form, [k]: e.target.value })
 
@@ -18,18 +19,39 @@ export default function Booking() {
     ['sat', ar ? 'السبت' : 'Saturday'],
   ]
 
+  // The form goes straight to the clinic's WhatsApp as a ready-to-send message.
+  // Nothing is stored on the site or in the dashboard.
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!form.name.trim() || form.phone.replace(/\D/g, '').length < 8) return
-    addLead({ ...form, source: 'website' })
-    setSent(true)
-    if (c.whatsapp) {
-      const concern = c.treatments.find((x) => x.id === form.concern)
-      const text = ar
-        ? `أهلاً، أنا ${form.name}. عايز/ة أحجز استشارة${concern ? ` بخصوص ${concern.title.ar}` : ''} يوم ${days.find((d) => d[0] === form.preferredDay)?.[1]}.`
-        : `Hello, I'm ${form.name}. I'd like to book a consultation${concern ? ` about ${concern.title.en}` : ''} on ${days.find((d) => d[0] === form.preferredDay)?.[1]}.`
-      window.open(whatsappLink(c.whatsapp, text), '_blank', 'noopener')
+    if (!c.whatsapp) {
+      setNoNumber(true)
+      return
     }
+    const concern = c.treatments.find((x) => x.id === form.concern)
+    const concernLabel = concern ? t(concern.title) : ar ? 'حاجة تانية' : 'Other'
+    const day = days.find((d) => d[0] === form.preferredDay)?.[1] ?? ''
+    const lines = ar
+      ? [
+          'طلب حجز استشارة من الموقع',
+          `الاسم: ${form.name.trim()}`,
+          `الموبايل: ${form.phone.trim()}`,
+          `بخصوص: ${concernLabel}`,
+          `اليوم المناسب: ${day}`,
+          form.message.trim() ? `ملاحظة: ${form.message.trim()}` : '',
+        ]
+      : [
+          'Consultation request from the website',
+          `Name: ${form.name.trim()}`,
+          `Mobile: ${form.phone.trim()}`,
+          `Concern: ${concernLabel}`,
+          `Preferred day: ${day}`,
+          form.message.trim() ? `Note: ${form.message.trim()}` : '',
+        ]
+    const url = whatsappLink(c.whatsapp, lines.filter(Boolean).join('\n'))
+    const win = window.open(url, '_blank', 'noopener')
+    if (!win) window.location.href = url
+    setSent(true)
   }
 
   const field =
@@ -44,8 +66,8 @@ export default function Booking() {
           <H2>{ar ? 'استشارتك الخاصة تبدأ برسالة' : 'Your private consultation starts with a message'}</H2>
           <p className="mt-5 text-lg leading-8 text-mist">
             {ar
-              ? 'سيب بياناتك وفريقنا هيتواصل معاك لتأكيد الميعاد. أو ابعت مباشرة على واتساب.'
-              : 'Leave your details and our team will confirm your appointment. Or message us directly on WhatsApp.'}
+              ? 'املا بياناتك وهتتبعت للعيادة على واتساب في رسالة جاهزة، وفريقنا يأكد معاك الميعاد.'
+              : 'Fill in your details and they go to the clinic on WhatsApp as a ready message. Our team will confirm your appointment.'}
           </p>
           <a
             href={whatsappLink(c.whatsapp, ar ? 'أهلاً، عايز/ة أحجز استشارة' : 'Hello, I would like to book a consultation')}
@@ -67,8 +89,8 @@ export default function Booking() {
           {sent ? (
             <div className="flex min-h-[420px] flex-col items-center justify-center text-center">
               <CheckCircle2 className="h-14 w-14 text-teal-2" />
-              <h3 className="mt-6 font-display text-3xl text-ivory">{ar ? 'وصلنا طلبك' : 'Request received'}</h3>
-              <p className="mt-3 max-w-sm text-mist">{ar ? 'هنتواصل معاك قريب لتأكيد الميعاد.' : 'We will be in touch shortly to confirm your appointment.'}</p>
+              <h3 className="mt-6 font-display text-3xl text-ivory">{ar ? 'كمّل على واتساب' : 'Continue on WhatsApp'}</h3>
+              <p className="mt-3 max-w-sm text-mist">{ar ? 'فتحنا واتساب ورسالتك جاهزة، دوس إرسال علشان توصل للعيادة ونأكد معاك الميعاد.' : 'WhatsApp is open with your message ready. Tap send so it reaches the clinic and we can confirm your appointment.'}</p>
               <button onClick={() => { setSent(false); setForm({ ...form, name: '', phone: '', message: '' }) }} className="mt-8 text-sm text-coral underline-offset-4 hover:underline">
                 {ar ? 'طلب جديد' : 'New request'}
               </button>
@@ -117,6 +139,11 @@ export default function Booking() {
                 <span className="text-sm text-mist">{ar ? 'ملاحظة (اختياري)' : 'Note (optional)'}</span>
                 <textarea value={form.message} onChange={set('message')} rows={3} className={field} />
               </label>
+              {noNumber && (
+                <p className="rounded-2xl border border-coral/30 bg-coral/10 px-4 py-3 text-sm text-coral-2">
+                  {ar ? 'رقم واتساب العيادة لسه متضافش. جرّب تاني قريب.' : 'The clinic WhatsApp number has not been added yet. Please try again soon.'}
+                </p>
+              )}
               <button type="submit" className="mt-2 rounded-full bg-[linear-gradient(110deg,#c4644f,#f7d9cf_45%,#D97F6C)] px-6 py-4 font-bold text-ink shadow-[0_14px_40px_-12px_rgba(217,127,108,0.7)] transition hover:brightness-105">
                 {t(c.hero.cta)}
               </button>
