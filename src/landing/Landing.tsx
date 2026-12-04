@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { SmoothScroll } from '../lib/smooth'
 import { Nav, Preloader, StickyCTA } from './Chrome'
 import Hero from './Hero'
-import { Compare, Concern, Doctor, Experience, Faq, Footer, Journey, Location, Marquee, PlanShowcase, Reels, Treatments } from './Sections'
+import AboutDoctor from './AboutDoctor'
+import { Compare, Concern, Experience, Faq, Footer, Journey, Location, Marquee, PlanShowcase, Reels, Treatments } from './Sections'
 import Booking from './Booking'
 import { LiquidGlassFilter } from '../components/ui/LiquidButton'
 
@@ -10,7 +11,7 @@ export default function Landing() {
   const [ready, setReady] = useState(() => sessionStorage.getItem('clinic.intro') === '1')
   return (
     <SmoothScroll>
-      <div className="grain relative overflow-x-clip">
+      <div className="grain theme-light relative overflow-x-clip bg-ink">
         <LiquidGlassFilter />
         {!ready && (
           <Preloader
@@ -27,20 +28,30 @@ export default function Landing() {
         <Nav />
         <main>
           <Hero ready={ready} />
+          <AboutDoctor />
           <Marquee />
           <Concern />
-          <Treatments />
+          <div className="theme-dark bg-ink">
+            <Treatments />
+          </div>
           <Journey />
           <PlanShowcase />
           <Compare />
-          <Experience />
-          <Doctor />
+          <div className="theme-dark surface-teal">
+            <Experience />
+          </div>
           <Reels />
           <Faq />
-          <Booking />
-          <Location />
+          <div className="theme-dark bg-ink">
+            <Booking />
+          </div>
+          <div className="pt-16 md:pt-24">
+            <Location />
+          </div>
         </main>
-        <Footer />
+        <div className="theme-dark bg-ink">
+          <Footer />
+        </div>
         <StickyCTA />
       </div>
     </SmoothScroll>

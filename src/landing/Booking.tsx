@@ -33,7 +33,7 @@ export default function Booking() {
   }
 
   const field =
-    'w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-ivory placeholder:text-mist/50 outline-none transition focus:border-coral/60 focus:bg-white/[0.05]'
+    'w-full rounded-2xl border border-fg/10 bg-fg/[0.03] px-4 py-3.5 text-ivory placeholder:text-mist/50 outline-none transition focus:border-coral/60 focus:bg-fg/[0.05]'
 
   return (
     <section id="booking" className="relative mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
@@ -104,7 +104,7 @@ export default function Booking() {
                         key={id}
                         onClick={() => setForm({ ...form, preferredDay: id })}
                         className={`rounded-2xl border px-2 py-3.5 text-sm transition ${
-                          form.preferredDay === id ? 'border-coral bg-coral/15 text-coral-2' : 'border-white/10 text-ivory/80 hover:border-white/25'
+                          form.preferredDay === id ? 'border-coral bg-coral/15 text-coral-2' : 'border-fg/10 text-ivory/80 hover:border-fg/25'
                         }`}
                       >
                         {label}

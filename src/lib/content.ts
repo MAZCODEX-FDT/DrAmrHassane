@@ -17,6 +17,19 @@ export type Faq = { id: string; q: Bi; a: Bi }
 
 export type Stat = { id: string; value: number; suffix: Bi; label: Bi }
 
+export type Credential = { id: string; title: Bi; detail: Bi }
+export type Milestone = { id: string; year: string; title: Bi; detail: Bi }
+
+export type About = {
+  lead: Bi // large opening sentence
+  quote: Bi
+  credentials: Credential[]
+  pillars: { id: string; title: Bi; body: Bi }[]
+  expertise: Bi[]
+  timeline: Milestone[]
+  languages: Bi
+}
+
 export type SiteContent = {
   whatsapp: string // international format without + (e.g. 2010xxxxxxxx). Empty = placeholder
   phoneDisplay: string
@@ -31,6 +44,7 @@ export type SiteContent = {
   faq: Faq[]
   announcement: Bi
   showAnnouncement: boolean
+  about: About
 }
 
 export const defaultContent: SiteContent = {
@@ -172,4 +186,54 @@ export const defaultContent: SiteContent = {
     en: 'December appointments open · Priority booking for private consultations',
   },
   showAnnouncement: true,
+  about: {
+    lead: {
+      ar: 'جرّاح أوعية دموية اختار يتخصص في حاجة واحدة ويعملها صح: إن رجليك ترجع خفيفة، بأقل تدخل ممكن، وبشرح واضح قبل أي خطوة.',
+      en: 'A vascular surgeon who chose to focus on one thing and do it properly: giving you lighter legs with the least invasive option, and a clear explanation before every step.',
+    },
+    quote: {
+      ar: 'مفيش إجراء قبل ما حضرتك تفهم كل حاجة، وتختار وإنت مطمّن.',
+      en: 'No procedure before you understand everything and choose with confidence.',
+    },
+    credentials: [
+      { id: 'c1', title: { ar: 'استشاري جراحة الأوعية الدموية', en: 'Consultant Vascular Surgeon' }, detail: { ar: '[الجهة / المستشفى]', en: '[Hospital / institution]' } },
+      { id: 'c2', title: { ar: 'دكتوراه / زمالة جراحة الأوعية', en: 'MD / Fellowship in Vascular Surgery' }, detail: { ar: '[الجامعة والسنة]', en: '[University and year]' } },
+      { id: 'c3', title: { ar: 'تدريب في علاج الدوالي بالليزر', en: 'Training in endovenous laser' }, detail: { ar: '[مكان التدريب]', en: '[Training centre]' } },
+      { id: 'c4', title: { ar: 'عضو الجمعية المصرية لجراحة الأوعية', en: 'Member, Egyptian Society for Vascular Surgery' }, detail: { ar: '[يتأكد من الدكتور]', en: '[to be confirmed]' } },
+    ],
+    pillars: [
+      {
+        id: 'p1',
+        title: { ar: 'تشخيص قبل أي قرار', en: 'Diagnosis before decisions' },
+        body: { ar: 'أشعة دوبلكس في نفس الكشف، علشان القرار يتبني على صورة حقيقية مش على الشكل.', en: 'Duplex ultrasound in the same visit, so every decision rests on a real picture, not on appearance.' },
+      },
+      {
+        id: 'p2',
+        title: { ar: 'أقل تدخل ممكن', en: 'The least invasive option' },
+        body: { ar: 'ليزر وحقن بالرغوة من غير جرح كبير ولا بنج كلي في أغلب الحالات، ومرواح في نفس اليوم.', en: 'Laser and foam with no large incisions or general anaesthesia in most cases, and home the same day.' },
+      },
+      {
+        id: 'p3',
+        title: { ar: 'متابعة لحد ما تخلص', en: 'Follow-up to the finish' },
+        body: { ar: 'خطة مكتوبة، ومتابعة بعد الإجراء، ورقم تتواصل عليه لو عندك أي سؤال.', en: 'A written plan, post-procedure check-ups, and a direct line for any question.' },
+      },
+    ],
+    expertise: [
+      { ar: 'دوالي الساقين', en: 'Varicose veins' },
+      { ar: 'الليزر داخل الوريد', en: 'Endovenous laser (EVLA)' },
+      { ar: 'الحقن بالرغوة', en: 'Foam sclerotherapy' },
+      { ar: 'الشعيرات الدموية', en: 'Spider veins' },
+      { ar: 'القدم السكري', en: 'Diabetic foot' },
+      { ar: 'قصور شرايين الساق', en: 'Leg arterial disease' },
+      { ar: 'أشعة دوبلكس', en: 'Duplex ultrasound' },
+      { ar: 'جلطات الأوردة', en: 'Venous thrombosis' },
+    ],
+    timeline: [
+      { id: 't1', year: '[20XX]', title: { ar: 'بكالوريوس الطب والجراحة', en: 'MBBCh, Medicine & Surgery' }, detail: { ar: '[الجامعة]', en: '[University]' } },
+      { id: 't2', year: '[20XX]', title: { ar: 'ماجستير الجراحة العامة', en: 'MSc General Surgery' }, detail: { ar: '[الجامعة]', en: '[University]' } },
+      { id: 't3', year: '[20XX]', title: { ar: 'دكتوراه / زمالة جراحة الأوعية', en: 'MD / Fellowship, Vascular Surgery' }, detail: { ar: '[الجهة]', en: '[Institution]' } },
+      { id: 't4', year: '[20XX]', title: { ar: 'عيادة خاصة في Eterna Healthcare City', en: 'Private clinic at Eterna Healthcare City' }, detail: { ar: 'ميفيدا، التجمع الخامس', en: 'Mivida, New Cairo' } },
+    ],
+    languages: { ar: 'العربية والإنجليزية', en: 'Arabic and English' },
+  },
 }
