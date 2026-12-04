@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useGSAP } from '@gsap/react'
 import { Menu, X, MessageCircle } from 'lucide-react'
 import { gsap, getLenis, scrollToId } from '../lib/smooth'
@@ -125,6 +126,11 @@ export function Nav() {
                 </button>
               </li>
             ))}
+            <li>
+              <Link to="/blog" className="block rounded-full px-4 py-2 text-sm text-ivory/75 transition hover:bg-fg/5 hover:text-ivory">
+                {t(ui.nav.blog)}
+              </Link>
+            </li>
           </ul>
           <div className="flex items-center gap-2">
             <button
@@ -162,6 +168,11 @@ export function Nav() {
               </button>
             </li>
           ))}
+          <li>
+            <Link to="/blog" onClick={() => setOpen(false)} className="font-display text-4xl text-ivory">
+              {t(ui.nav.blog)}
+            </Link>
+          </li>
           <li>
             <button onClick={() => go('booking')} className="mt-4 rounded-full bg-navy px-8 py-4 font-semibold text-white">
               {t(content.hero.cta)}

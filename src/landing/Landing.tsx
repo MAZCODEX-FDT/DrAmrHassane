@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { SmoothScroll } from '../lib/smooth'
+import { useEffect, useState } from 'react'
+import { SmoothScroll, scrollToId } from '../lib/smooth'
 import { Nav, Preloader, StickyCTA } from './Chrome'
 import Hero from './Hero'
 import AboutDoctor from './AboutDoctor'
@@ -9,6 +9,13 @@ import { LiquidGlassFilter } from '../components/ui/LiquidButton'
 
 export default function Landing() {
   const [ready, setReady] = useState(() => sessionStorage.getItem('clinic.intro') === '1')
+  // Links such as /#booking from the blog pages scroll to their section once the page is ready.
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (!ready || !id) return
+    const timer = setTimeout(() => scrollToId(id), 400)
+    return () => clearTimeout(timer)
+  }, [ready])
   return (
     <SmoothScroll>
       <div className="grain theme-light relative overflow-x-clip bg-ink">

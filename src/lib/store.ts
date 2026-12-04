@@ -5,7 +5,7 @@ import { seedLeads } from './demo'
 // Tiny persisted store. Data lives in this browser's localStorage only.
 // Swap these functions for API calls (Supabase, Firebase, own backend) before going live.
 
-function createStore<T>(key: string, initial: () => T, merge?: (saved: T, fresh: T) => T) {
+export function createStore<T>(key: string, initial: () => T, merge?: (saved: T, fresh: T) => T) {
   let state: T
   try {
     const raw = localStorage.getItem(key)

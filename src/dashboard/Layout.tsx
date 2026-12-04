@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { NavLink, Outlet, Link, useLocation } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { LayoutDashboard, Users, CalendarDays, PenSquare, BarChart3, Settings, ExternalLink, PanelRightClose, PanelLeftClose, LogOut, Menu, X } from 'lucide-react'
+import { LayoutDashboard, Users, CalendarDays, PenSquare, BarChart3, Settings, Newspaper, ExternalLink, PanelRightClose, PanelLeftClose, LogOut, Menu, X } from 'lucide-react'
 import { Monogram } from '../landing/Chrome'
 import { useLang } from '../lib/i18n'
 import { useL } from './shared'
@@ -22,6 +22,7 @@ export default function DashLayout({ onLogout }: { onLogout: () => void }) {
     { to: '/admin/leads', icon: Users, label: L('الحجوزات والعملاء', 'Bookings & leads'), badge: newCount },
     { to: '/admin/schedule', icon: CalendarDays, label: L('جدول المواعيد', 'Schedule') },
     { to: '/admin/content', icon: PenSquare, label: L('محتوى الموقع', 'Site content') },
+    { to: '/admin/blog', icon: Newspaper, label: L('المقالات', 'Blog') },
     { to: '/admin/analytics', icon: BarChart3, label: L('التحليلات', 'Analytics') },
     { to: '/admin/settings', icon: Settings, label: L('الإعدادات', 'Settings') },
   ]
