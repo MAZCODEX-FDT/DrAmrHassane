@@ -47,6 +47,7 @@ export const ui = {
     doctor: { ar: 'الدكتور', en: 'The doctor' },
     faq: { ar: 'أسئلة', en: 'FAQ' },
     contact: { ar: 'العنوان', en: 'Location' },
+    blog: { ar: 'مقالات', en: 'Articles' },
     book: { ar: 'احجز', en: 'Book' },
   },
 } satisfies Record<string, Record<string, Bi>>

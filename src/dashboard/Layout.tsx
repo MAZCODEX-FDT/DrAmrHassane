@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { NavLink, Outlet, Link, useLocation } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { PenSquare, Settings, ExternalLink, PanelRightClose, PanelLeftClose, LogOut, Menu, X } from 'lucide-react'
+import { PenSquare, Settings, Newspaper, ExternalLink, PanelRightClose, PanelLeftClose, LogOut, Menu, X } from 'lucide-react'
 import { Monogram } from '../landing/Chrome'
 import { useLang } from '../lib/i18n'
 import { useL } from './shared'
@@ -16,6 +16,7 @@ export default function DashLayout({ onLogout }: { onLogout: () => void }) {
 
   const items = [
     { to: '/admin', end: true, icon: PenSquare, label: L('محتوى الموقع', 'Site content') },
+    { to: '/admin/blog', icon: Newspaper, label: L('المقالات', 'Blog') },
     { to: '/admin/settings', icon: Settings, label: L('الإعدادات', 'Settings') },
   ]
   const CollapseIcon = lang === 'ar' ? PanelRightClose : PanelLeftClose

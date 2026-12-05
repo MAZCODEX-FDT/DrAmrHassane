@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useRef, useState, type ReactNode } from 'react'
 import { useGSAP } from '@gsap/react'
 import { AnimatePresence, motion } from 'motion/react'
@@ -493,7 +494,10 @@ export function Footer() {
             ? 'المعلومات في الموقع للتوعية ومش بديل عن الكشف. التشخيص والعلاج بيحددهم الدكتور بعد الفحص.'
             : 'Information on this site is educational and not a substitute for a consultation. Diagnosis and treatment are decided by the doctor after examination.'}
         </p>
-        <div className="text-xs text-mist/50">© {new Date().getFullYear()}</div>
+        <div className="flex items-center gap-4 text-xs text-mist/50">
+          <Link to="/blog" className="text-mist hover:text-coral-2">{lang === 'ar' ? 'المقالات' : 'Articles'}</Link>
+          <span>© {new Date().getFullYear()}</span>
+        </div>
       </div>
     </footer>
   )

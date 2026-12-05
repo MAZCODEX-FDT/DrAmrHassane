@@ -7,6 +7,9 @@ const DashLayout = lazy(() => import('./dashboard/Layout'))
 const Content = lazy(() => import('./dashboard/Content'))
 const Settings = lazy(() => import('./dashboard/Settings'))
 const Login = lazy(() => import('./dashboard/Login'))
+const BlogAdmin = lazy(() => import('./dashboard/Blog'))
+const BlogIndex = lazy(() => import('./blog/Blog').then((m) => ({ default: m.BlogIndex })))
+const BlogArticle = lazy(() => import('./blog/Blog').then((m) => ({ default: m.BlogArticle })))
 
 function Admin() {
   const [authed, setAuthed] = useState(() => sessionStorage.getItem('clinic.admin') === '1')
@@ -36,9 +39,12 @@ export default function App() {
         <Suspense fallback={<div className="min-h-screen bg-ink" />}>
           <Routes>
             <Route path="/" element={<Landing />} />
+            <Route path="/blog" element={<BlogIndex />} />
+            <Route path="/blog/:slug" element={<BlogArticle />} />
             <Route path="/admin" element={<Admin />}>
               <Route index element={<Content />} />
               <Route path="content" element={<Content />} />
+              <Route path="blog" element={<BlogAdmin />} />
               <Route path="settings" element={<Settings />} />
             </Route>
             <Route path="*" element={<Landing />} />
