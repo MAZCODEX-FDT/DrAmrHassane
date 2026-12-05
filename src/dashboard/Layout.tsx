@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { NavLink, Outlet, Link, useLocation } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { LayoutDashboard, Users, CalendarDays, PenSquare, BarChart3, Settings, Newspaper, ExternalLink, PanelRightClose, PanelLeftClose, LogOut, Menu, X } from 'lucide-react'
+import { PenSquare, Settings, Newspaper, ExternalLink, PanelRightClose, PanelLeftClose, LogOut, Menu, X } from 'lucide-react'
 import { Monogram } from '../landing/Chrome'
 import { useLang } from '../lib/i18n'
 import { useL } from './shared'
-import { useLeads } from '../lib/store'
 
 // Collapsible sidebar inspired by the 21st.dev "Sidebar" component.
 export default function DashLayout({ onLogout }: { onLogout: () => void }) {
@@ -13,17 +12,11 @@ export default function DashLayout({ onLogout }: { onLogout: () => void }) {
   const { lang, setLang } = useLang()
   const [collapsed, setCollapsed] = useState(false)
   const [mobile, setMobile] = useState(false)
-  const leads = useLeads()
-  const newCount = leads.filter((l) => l.status === 'new').length
   const loc = useLocation()
 
   const items = [
-    { to: '/admin', end: true, icon: LayoutDashboard, label: L('نظرة عامة', 'Overview') },
-    { to: '/admin/leads', icon: Users, label: L('الحجوزات والعملاء', 'Bookings & leads'), badge: newCount },
-    { to: '/admin/schedule', icon: CalendarDays, label: L('جدول المواعيد', 'Schedule') },
-    { to: '/admin/content', icon: PenSquare, label: L('محتوى الموقع', 'Site content') },
+    { to: '/admin', end: true, icon: PenSquare, label: L('محتوى الموقع', 'Site content') },
     { to: '/admin/blog', icon: Newspaper, label: L('المقالات', 'Blog') },
-    { to: '/admin/analytics', icon: BarChart3, label: L('التحليلات', 'Analytics') },
     { to: '/admin/settings', icon: Settings, label: L('الإعدادات', 'Settings') },
   ]
   const CollapseIcon = lang === 'ar' ? PanelRightClose : PanelLeftClose
@@ -45,8 +38,6 @@ export default function DashLayout({ onLogout }: { onLogout: () => void }) {
               {isActive && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-xl border border-coral/20 bg-coral/[0.08]" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
               <it.icon className={`relative h-[18px] w-[18px] shrink-0 ${isActive ? 'text-coral-2' : ''}`} />
               {!collapsed && <span className="relative flex-1 truncate">{it.label}</span>}
-              {!!it.badge && !collapsed && <span className="relative rounded-full bg-sky-400/15 px-2 text-xs text-sky-300">{it.badge}</span>}
-              {!!it.badge && collapsed && <span className="absolute end-2 top-2 h-2 w-2 rounded-full bg-sky-400" />}
             </>
           )}
         </NavLink>
@@ -124,8 +115,8 @@ export default function DashLayout({ onLogout }: { onLogout: () => void }) {
         <div className="mb-6 flex items-center gap-2 rounded-xl border border-coral/20 bg-coral/[0.06] px-4 py-2.5 text-xs text-coral-2">
           <span className="h-1.5 w-1.5 rounded-full bg-coral" />
           {L(
-            'وضع تجريبي: البيانات محفوظة في المتصفح ده بس، والأرقام الموجودة بيانات تجريبية. محتاج قاعدة بيانات قبل استقبال بيانات مرضى حقيقية.',
-            'Demo mode: data is stored in this browser only and figures are sample data. Connect a database before handling real patient data.',
+            'معاينة: التعديلات هنا بتتحفظ في المتصفح ده بس. علشان تظهر لكل الزوار لازم تتنشر على الموقع.',
+            'Preview: edits here are saved in this browser only. To show them to every visitor they need to be published to the site.',
           )}
         </div>
         <motion.div key={loc.pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
