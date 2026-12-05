@@ -461,13 +461,15 @@ export function Location() {
             <path d="M0 200 C 150 160, 250 260, 600 180" stroke="#D97F6C" strokeWidth="2" fill="none" opacity="0.6" />
             <path d="M200 0 C 220 150, 180 300, 260 600" stroke="#5fd6cf" strokeWidth="1.5" fill="none" opacity="0.5" />
           </svg>
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center">
-            <span className="relative flex h-5 w-5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-coral opacity-50" />
-              <span className="relative inline-flex h-5 w-5 rounded-full border-2 border-ink bg-coral" />
-            </span>
-            <span className="text-sm text-mist">{lang === 'ar' ? '[خريطة Google بعد توثيق الصفحة]' : '[Google Map embed after verification]'}</span>
-          </div>
+          {/* Map of Eterna Healthcare City (a place search, so it needs no API key) */}
+          <iframe
+            title={lang === 'ar' ? 'خريطة العيادة' : 'Clinic map'}
+            src={`https://www.google.com/maps?output=embed&hl=${lang}&q=${encodeURIComponent('Eterna Healthcare City, Mivida, New Cairo')}`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="absolute inset-0 h-full w-full border-0 opacity-90 [filter:grayscale(0.3)_contrast(1.05)]"
+            allowFullScreen
+          />
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
+import { startAnalytics } from '../lib/analytics'
 import { SmoothScroll, scrollToId } from '../lib/smooth'
-import { Nav, Preloader, StickyCTA } from './Chrome'
+import { Nav, Preloader, StickyCTA, WhatsAppFab } from './Chrome'
 import Hero from './Hero'
 import AboutDoctor from './AboutDoctor'
 import { Compare, Concern, Experience, Faq, Footer, Journey, Location, Marquee, PlanShowcase, Reels, Treatments } from './Sections'
@@ -9,6 +10,8 @@ import { LiquidGlassFilter } from '../components/ui/LiquidButton'
 
 export default function Landing() {
   const [ready, setReady] = useState(() => sessionStorage.getItem('clinic.intro') === '1')
+  // analytics only on the public page, never in the dashboard
+  useEffect(() => startAnalytics(), [])
   // Links such as /#booking from the blog pages scroll to their section once the page is ready.
   useEffect(() => {
     const id = window.location.hash.slice(1)
@@ -60,6 +63,7 @@ export default function Landing() {
           <Footer />
         </div>
         <StickyCTA />
+        <WhatsAppFab />
       </div>
     </SmoothScroll>
   )
