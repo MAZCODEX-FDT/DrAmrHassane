@@ -14,6 +14,7 @@
   --color-ivory: #F3EDE6;
   --color-mist: #a9c0be;
   --color-line: rgb(255 255 255 / 0.08);
+  --color-fg: #ffffff;
 
   --font-sans: 'Tajawal', 'Manrope', system-ui, sans-serif;
   --font-display: 'El Messiri', 'Cormorant Garamond', serif;
@@ -73,17 +74,66 @@ html[lang='en'] .font-display {
 }
 
 .text-coral-grad {
-  background: linear-gradient(100deg, #c4644f 0%, #f7d9cf 45%, #D97F6C 70%, #9c4a3a 100%);
+  background: var(--grad-coral);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .glass {
-  background: rgb(12 22 38 / 0.55);
+  background: var(--glass-bg);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgb(255 255 255 / 0.08);
+  border: 1px solid var(--glass-border);
+}
+
+/* ---------- Theme scopes ----------
+   Tailwind utilities read the colour variables where they are used,
+   so a section can flip between the light and dark palette by class. */
+:root,
+.theme-dark {
+  --grad-coral: linear-gradient(100deg, #c4644f 0%, #f7d9cf 45%, #D97F6C 70%, #9c4a3a 100%);
+  --glass-bg: rgb(10 29 31 / 0.55);
+  --glass-border: rgb(255 255 255 / 0.08);
+}
+.theme-dark {
+  --color-ink: #0a1d1f;
+  --color-ink-2: #0f2729;
+  --color-ink-3: #163a3d;
+  --color-teal-2: #5fd6cf;
+  --color-coral: #D97F6C;
+  --color-coral-2: #f0c2b6;
+  --color-ivory: #F3EDE6;
+  --color-mist: #a9c0be;
+  --color-fg: #ffffff;
+  color: var(--color-ivory);
+  color-scheme: dark;
+}
+.theme-light {
+  --color-ink: #FBF8F4;
+  --color-ink-2: #F3EDE6;
+  --color-ink-3: #E8DED3;
+  --color-teal-2: #0E8F89;
+  --color-coral: #C56650;
+  --color-coral-2: #A9533F;
+  --color-ivory: #0E3B3F;
+  --color-mist: #587173;
+  --color-fg: #195A5F;
+  --grad-coral: linear-gradient(100deg, #195A5F 0%, #12B8B0 45%, #D97F6C 85%);
+  --glass-bg: rgb(251 248 244 / 0.72);
+  --glass-border: rgb(25 90 95 / 0.12);
+  color: var(--color-ivory);
+  color-scheme: light;
+}
+.theme-light ::selection {
+  color: #fff;
+}
+/* Deep teal brand surface for rich dark sections */
+.surface-teal {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgb(18 184 176 / 0.18), transparent 60%),
+    radial-gradient(900px 500px at 0% 110%, rgb(217 127 108 / 0.14), transparent 60%),
+    linear-gradient(180deg, #0f3e42 0%, #0b2a2d 100%);
 }
 
 /* Dashboard uses a lighter neutral surface system */

@@ -13,7 +13,7 @@ import { useLang } from '../lib/i18n'
 import { useContent } from '../lib/store'
 import type { Bi } from '../lib/content'
 
-const spot = { '--spotlight-card-surface': '#0f2729' } as React.CSSProperties
+const spot = { "--spotlight-card-surface": "var(--color-ink-2)" } as React.CSSProperties
 
 export function Eyebrow({ children, center }: { children: ReactNode; center?: boolean }) {
   return (
@@ -37,7 +37,7 @@ export function Marquee() {
       : ['Duplex Ultrasound', 'Endovenous Laser', 'Foam Sclerotherapy', 'Spider Veins', 'Diabetic Foot', 'Leg Arteries', 'Eterna Healthcare City', 'Mivida · New Cairo']
   const row = [...items, ...items]
   return (
-    <div className="relative overflow-hidden border-y border-white/5 bg-ink-2/50 py-6 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]" dir="ltr">
+    <div className="relative overflow-hidden border-y border-fg/5 bg-ink-2/50 py-6 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]" dir="ltr">
       <div className="flex w-max animate-[marquee_38s_linear_infinite] gap-12">
         {row.map((x, i) => (
           <span key={i} className="flex items-center gap-12 whitespace-nowrap font-display text-xl text-ivory/50">
@@ -175,7 +175,7 @@ export function Journey() {
         <Eyebrow>{lang === 'ar' ? 'رحلة الكشف' : 'Your visit'}</Eyebrow>
         <H2 className="max-w-3xl">{lang === 'ar' ? 'الكشف في ٤ خطوات، وتخرج بخطة واضحة' : 'Four steps, and you leave with a clear plan'}</H2>
         <div className="relative mt-20">
-          <div className="absolute inset-x-0 top-[22px] hidden h-px bg-white/10 md:block" />
+          <div className="absolute inset-x-0 top-[22px] hidden h-px bg-fg/10 md:block" />
           <div className="jr-bar absolute inset-x-0 top-[22px] hidden h-px origin-[var(--o)] bg-gradient-to-l from-coral to-teal-2 md:block" style={{ ['--o' as string]: lang === 'ar' ? 'right' : 'left' }} />
           <ol className="grid gap-10 md:grid-cols-4 md:gap-6">
             {steps.map((s, i) => (
@@ -213,7 +213,7 @@ export function PlanShowcase() {
         }
       >
         <div className="grid gap-0 md:grid-cols-[1.1fr_1fr]">
-          <div className="border-b border-white/5 p-6 md:border-b-0 md:border-e md:p-10">
+          <div className="border-b border-fg/5 p-6 md:border-b-0 md:border-e md:p-10">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <Monogram className="h-10 w-10" />
@@ -264,7 +264,7 @@ export function PlanShowcase() {
                 [ar ? 'الرجوع للشغل' : 'Back to work', ar ? '١–٢ يوم' : '1–2 days'],
                 [ar ? 'التكلفة' : 'Cost', ar ? 'في الكشف' : 'At visit'],
               ].map(([k, v]) => (
-                <div key={k} className="rounded-xl border border-white/5 bg-white/[0.02] p-3">
+                <div key={k} className="rounded-xl border border-fg/5 bg-fg/[0.02] p-3">
                   <div className="font-serif text-xl text-ivory">{v}</div>
                   <div className="mt-1 text-[11px] text-mist">{k}</div>
                 </div>
@@ -314,7 +314,7 @@ export function Compare() {
             <h3 className="mt-2 font-display text-4xl text-ivory">{cd.title}</h3>
             <ul className="mt-8 space-y-4">
               {cd.rows.map((r) => (
-                <li key={r} className="flex items-center gap-3 border-b border-white/5 pb-4 text-ivory/90 last:border-0">
+                <li key={r} className="flex items-center gap-3 border-b border-fg/5 pb-4 text-ivory/90 last:border-0">
                   <Check className="h-4 w-4" style={{ color: cd.accent }} />
                   {r}
                 </li>
@@ -355,45 +355,6 @@ export function Experience() {
   )
 }
 
-/* ---------------- Doctor ---------------- */
-export function Doctor() {
-  const { t, lang } = useLang()
-  const c = useContent()
-  const root = useRef<HTMLElement>(null)
-  useGSAP(
-    () => {
-      gsap.fromTo('.dr-photo', { clipPath: 'inset(18% 18% 18% 18% round 32px)' }, {
-        clipPath: 'inset(0% 0% 0% 0% round 32px)',
-        ease: 'none',
-        scrollTrigger: { trigger: root.current, start: 'top 85%', end: 'center center', scrub: true },
-      })
-    },
-    { scope: root },
-  )
-  return (
-    <section id="doctor" ref={root} className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 md:grid-cols-[1fr_1.1fr] md:px-8 md:py-32">
-      <div className="dr-photo relative aspect-[4/5] overflow-hidden rounded-[32px] border border-white/10 bg-gradient-to-br from-navy via-ink-3 to-ink">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(217,127,108,0.25),transparent_60%)]" />
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-center">
-          <Monogram className="h-24 w-24 opacity-80" />
-          <span className="rounded-full border border-dashed border-coral/40 px-4 py-1.5 text-xs text-coral-2/80">
-            {lang === 'ar' ? '[صورة الدكتور بعد جلسة التصوير]' : '[Doctor portrait after the photo shoot]'}
-          </span>
-        </div>
-      </div>
-      <div>
-        <Eyebrow>{lang === 'ar' ? 'الدكتور' : 'The doctor'}</Eyebrow>
-        <H2>{t(c.doctorName)}</H2>
-        <div className="mt-3 text-coral-2">{t(c.doctorTitle)}</div>
-        <p className="mt-6 text-lg leading-8 text-mist">{t(c.doctorBio)}</p>
-        <blockquote className="mt-10 border-s-2 border-coral/50 ps-6 font-display text-2xl leading-relaxed text-ivory/90">
-          {lang === 'ar' ? '«مفيش إجراء قبل ما حضرتك تفهم كل حاجة.»' : '“No procedure before you understand everything.”'}
-        </blockquote>
-      </div>
-    </section>
-  )
-}
-
 /* ---------------- Reels ---------------- */
 export function Reels() {
   const { lang } = useLang()
@@ -409,10 +370,10 @@ export function Reels() {
       </div>
       <div className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-4 scrollbar-thin md:mx-0 md:grid md:grid-cols-3 md:px-0" data-lenis-prevent-horizontal>
         {reels.map((r, i) => (
-          <div key={r} className="group relative aspect-[9/16] w-[70vw] shrink-0 snap-center overflow-hidden rounded-[26px] border border-white/10 bg-gradient-to-b from-ink-3 to-ink md:w-auto">
+          <div key={r} className="group relative aspect-[9/16] w-[70vw] shrink-0 snap-center overflow-hidden rounded-[26px] border border-fg/10 bg-gradient-to-b from-ink-3 to-ink md:w-auto">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(42,157,143,0.25),transparent_60%)]" />
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/20 bg-white/10 backdrop-blur transition group-hover:scale-110">
+              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-fg/20 bg-fg/10 backdrop-blur transition group-hover:scale-110">
                 <Play className="h-6 w-6 fill-ivory text-ivory" />
               </span>
             </div>
@@ -440,7 +401,7 @@ export function Faq() {
         <H2>{lang === 'ar' ? 'أسئلة بتتسأل كتير' : 'Questions we hear often'}</H2>
         <p className="mt-4 text-mist">{lang === 'ar' ? 'سؤالك مش هنا؟ ابعتلنا على واتساب.' : 'Not answered here? Message us on WhatsApp.'}</p>
       </div>
-      <div className="divide-y divide-white/10 border-y border-white/10">
+      <div className="divide-y divide-fg/10 border-y border-fg/10">
         {c.faq.map((f) => {
           const on = open === f.id
           return (
@@ -470,7 +431,7 @@ export function Location() {
   const c = useContent()
   return (
     <section id="location" className="mx-auto max-w-6xl px-5 pb-24 md:px-8">
-      <div className="grid overflow-hidden rounded-[32px] border border-white/10 md:grid-cols-2">
+      <div className="grid overflow-hidden rounded-[32px] border border-fg/10 md:grid-cols-2">
         <div className="bg-ink-2 p-8 md:p-12">
           <Eyebrow>{lang === 'ar' ? 'العنوان والمواعيد' : 'Location & hours'}</Eyebrow>
           <div className="space-y-6">
@@ -518,7 +479,7 @@ export function Footer() {
   const { t, lang } = useLang()
   const c = useContent()
   return (
-    <footer className="border-t border-white/5 px-5 pb-28 pt-14 md:px-8 md:pb-14">
+    <footer className="border-t border-fg/5 px-5 pb-28 pt-14 md:px-8 md:pb-14">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 md:flex-row md:items-center">
         <div className="flex items-center gap-3">
           <Monogram className="h-10 w-10" />

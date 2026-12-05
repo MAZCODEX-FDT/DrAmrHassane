@@ -4,11 +4,7 @@ import { LangProvider } from './lib/i18n'
 import Landing from './landing/Landing'
 
 const DashLayout = lazy(() => import('./dashboard/Layout'))
-const Overview = lazy(() => import('./dashboard/Overview'))
-const Leads = lazy(() => import('./dashboard/Leads'))
-const Schedule = lazy(() => import('./dashboard/Schedule'))
 const Content = lazy(() => import('./dashboard/Content'))
-const Analytics = lazy(() => import('./dashboard/Analytics'))
 const Settings = lazy(() => import('./dashboard/Settings'))
 const Login = lazy(() => import('./dashboard/Login'))
 
@@ -41,11 +37,8 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/admin" element={<Admin />}>
-              <Route index element={<Overview />} />
-              <Route path="leads" element={<Leads />} />
-              <Route path="schedule" element={<Schedule />} />
+              <Route index element={<Content />} />
               <Route path="content" element={<Content />} />
-              <Route path="analytics" element={<Analytics />} />
               <Route path="settings" element={<Settings />} />
             </Route>
             <Route path="*" element={<Landing />} />

@@ -100,7 +100,7 @@ export function Nav() {
   return (
     <>
       {content.showAnnouncement && (
-        <div className="relative z-40 border-b border-white/5 bg-ink-2/80 py-2 text-center text-xs tracking-wide text-coral-2/90">
+        <div className="relative z-40 border-b border-fg/5 bg-ink-2/80 py-2 text-center text-xs tracking-wide text-coral-2/90">
           {t(content.announcement)}
         </div>
       )}
@@ -120,7 +120,7 @@ export function Nav() {
           <ul className="hidden items-center gap-1 lg:flex">
             {links.map(([id, label]) => (
               <li key={id}>
-                <button onClick={() => go(id)} className="rounded-full px-4 py-2 text-sm text-ivory/75 transition hover:bg-white/5 hover:text-ivory">
+                <button onClick={() => go(id)} className="rounded-full px-4 py-2 text-sm text-ivory/75 transition hover:bg-fg/5 hover:text-ivory">
                   {t(label)}
                 </button>
               </li>
@@ -129,19 +129,19 @@ export function Nav() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
-              className="rounded-full border border-white/10 px-3 py-2 text-xs font-semibold tracking-wider text-ivory/80 transition hover:border-coral/50 hover:text-coral-2"
+              className="rounded-full border border-fg/10 px-3 py-2 text-xs font-semibold tracking-wider text-ivory/80 transition hover:border-coral/50 hover:text-coral-2"
               aria-label="Switch language"
             >
               {lang === 'ar' ? 'EN' : 'عربي'}
             </button>
             <button
               onClick={() => go('booking')}
-              className="hidden items-center gap-2 rounded-full bg-ivory px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-coral-2 sm:flex"
+              className="hidden items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal sm:flex"
             >
               <MessageCircle className="h-4 w-4" />
               {t(ui.nav.book)}
             </button>
-            <button onClick={() => setOpen(true)} className="rounded-full border border-white/10 p-2.5 lg:hidden" aria-label="Menu">
+            <button onClick={() => setOpen(true)} className="rounded-full border border-fg/10 p-2.5 lg:hidden" aria-label="Menu">
               <Menu className="h-5 w-5" />
             </button>
           </div>
@@ -151,7 +151,7 @@ export function Nav() {
       <div
         className={`fixed inset-0 z-[70] bg-ink/95 backdrop-blur-xl transition-all duration-500 lg:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
       >
-        <button onClick={() => setOpen(false)} className="absolute end-6 top-6 rounded-full border border-white/10 p-3" aria-label="Close">
+        <button onClick={() => setOpen(false)} className="absolute end-6 top-6 rounded-full border border-fg/10 p-3" aria-label="Close">
           <X className="h-5 w-5" />
         </button>
         <ul className="flex h-full flex-col items-center justify-center gap-6">
@@ -163,7 +163,7 @@ export function Nav() {
             </li>
           ))}
           <li>
-            <button onClick={() => go('booking')} className="mt-4 rounded-full bg-coral px-8 py-4 font-semibold text-ink">
+            <button onClick={() => go('booking')} className="mt-4 rounded-full bg-navy px-8 py-4 font-semibold text-white">
               {t(content.hero.cta)}
             </button>
           </li>
@@ -185,7 +185,7 @@ export function StickyCTA() {
   return (
     <button
       onClick={() => scrollToId('booking')}
-      className={`fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[linear-gradient(110deg,#c4644f,#f7d9cf_45%,#D97F6C)] px-6 py-3.5 text-sm font-bold text-ink shadow-[0_14px_40px_-10px_rgba(217,127,108,0.8)] transition-all duration-500 md:hidden ${
+      className={`fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(110deg,#c4644f,#f7d9cf_45%,#D97F6C)] px-6 py-3.5 text-sm font-bold text-[#0a1d1f] shadow-[0_14px_40px_-10px_rgba(217,127,108,0.8)] transition-all duration-500 md:hidden ${
         show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-24 opacity-0'
       }`}
     >

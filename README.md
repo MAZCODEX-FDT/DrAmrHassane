@@ -28,26 +28,21 @@ npm run build    # production build in dist/
 
 Preloader · Hero (Aurora, rotating headline, count-up figures) · Treatments marquee · "Is it serious?" scroll-reveal ·
 Treatments accordion · Pinned 4-step visit journey · Written-plan 3D scroll showcase · Laser vs foam · The experience bento ·
-Doctor · Reels · FAQ · Booking form (saves a lead and opens WhatsApp) · Location & hours.
+Doctor · Reels · FAQ · Booking form (sends the request to the clinic WhatsApp as a ready message; nothing is stored) · Location & hours.
 
 Arabic copy is reused from the WE5 landing page draft. Brand palette: Deep Teal `#195A5F`, Care Teal `#12B8B0`, Coral `#D97F6C`, Warm White `#F3EDE6`, with the teal cross logo mark.
 
 ## Dashboard
 
-- **Overview**: KPIs, 30-day leads vs bookings chart, lead sources, conversion funnel, upcoming appointments
-- **Bookings & leads**: filter by status/source, search, detail drawer (status, appointment, notes, WhatsApp reply), add lead, CSV export
-- **Schedule**: weekly view of clinic evenings (Tue / Fri / Sat)
-- **Site content**: bilingual editor for every text on the landing page; saving updates the site immediately
-- **Analytics**: traffic, ad spend, cost per lead, booking rate per source (sample data until Meta/Google are connected)
-- **Settings**: clear/restore demo data, launch checklist
+- **Site content**: bilingual editor for every text on the landing page (edits are saved in the editing browser only until published in code)
+- **Settings**: launch checklist
 
 ## Before going live
 
-1. **Data is stored in the browser only (localStorage).** Connect a real database (e.g. Supabase or Firebase) before taking real patient requests.
+1. **Set the clinic WhatsApp number in `src/lib/content.ts` (`whatsapp`).** The booking form needs it, and dashboard edits only live in the editing browser.
 2. **The dashboard passcode is a demo gate, not security.** Replace with real authentication.
-3. Replace placeholders in `[brackets]` from the dashboard Content page: WhatsApp number, doctor title, hours, map, photos, Reels.
+3. Replace placeholders in `[brackets]`: doctor title, hours, map, photos, Reels.
 4. The logo mark (`Monogram` in `src/landing/Chrome.tsx`, `public/favicon.svg`) is redrawn from the brand board; swap in the official SVG when available.
-5. Clear the demo leads from Settings.
 
 ## Deploy (GitHub Pages)
 
