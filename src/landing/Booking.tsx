@@ -3,6 +3,7 @@ import { CheckCircle2, MessageCircle, Lock } from 'lucide-react'
 import { Eyebrow, H2 } from './Sections'
 import { useLang } from '../lib/i18n'
 import { useContent, whatsappLink } from '../lib/store'
+import { trackLead } from '../lib/analytics'
 
 export default function Booking() {
   const { t, lang } = useLang()
@@ -51,6 +52,7 @@ export default function Booking() {
     const url = whatsappLink(c.whatsapp, lines.filter(Boolean).join('\n'))
     const win = window.open(url, '_blank', 'noopener')
     if (!win) window.location.href = url
+    trackLead('booking_form')
     setSent(true)
   }
 

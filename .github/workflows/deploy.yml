@@ -27,6 +27,9 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+          # analytics stay off until these repository variables are set
+          VITE_GA4_ID: ${{ vars.VITE_GA4_ID }}
+          VITE_META_PIXEL_ID: ${{ vars.VITE_META_PIXEL_ID }}
       # SPA fallback so /admin and other routes load on refresh
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
