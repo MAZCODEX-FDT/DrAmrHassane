@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { useRef, useState, type ReactNode } from 'react'
 import { useGSAP } from '@gsap/react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Plus, Check, Clock, MapPin, ShieldCheck, Sparkles, FileText, Stethoscope, Waves, MessageCircle, Building2, Play } from 'lucide-react'
+import { Plus, Check, Clock, MapPin, ShieldCheck, Sparkles, FileText, Stethoscope, Waves, MessageCircle, Building2 } from 'lucide-react'
 import SpotlightCard from '../components/reactbits/SpotlightCard'
 import FadeContent from '../components/reactbits/FadeContent'
 import GradientText from '../components/reactbits/GradientText'
@@ -350,40 +350,6 @@ export function Experience() {
             <h3 className="mt-6 font-display text-2xl text-ivory">{it.t}</h3>
             <p className="mt-2 text-mist">{it.d}</p>
           </SpotlightCard>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-/* ---------------- Reels ---------------- */
-export function Reels() {
-  const { lang } = useLang()
-  const ar = lang === 'ar'
-  const reels = ar ? ['هل دوالي الساقين خطيرة؟', 'الحقن ولا الليزر؟', 'الكشف فيه إيه؟'] : ['Are varicose veins dangerous?', 'Injection or laser?', 'What happens at the visit?']
-  return (
-    <section className="mx-auto max-w-6xl px-5 py-16 md:px-8">
-      <div className="mb-10 flex items-end justify-between">
-        <div>
-          <Eyebrow>{ar ? 'من الدكتور' : 'From the doctor'}</Eyebrow>
-          <H2>{ar ? 'إجابات في دقيقة' : 'Answers in a minute'}</H2>
-        </div>
-      </div>
-      <div className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-4 scrollbar-thin md:mx-0 md:grid md:grid-cols-3 md:px-0" data-lenis-prevent-horizontal>
-        {reels.map((r, i) => (
-          <div key={r} className="group relative aspect-[9/16] w-[70vw] shrink-0 snap-center overflow-hidden rounded-[26px] border border-fg/10 bg-gradient-to-b from-ink-3 to-ink md:w-auto">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(42,157,143,0.25),transparent_60%)]" />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="flex h-16 w-16 items-center justify-center rounded-full border border-fg/20 bg-fg/10 backdrop-blur transition group-hover:scale-110">
-                <Play className="h-6 w-6 fill-ivory text-ivory" />
-              </span>
-            </div>
-            <div className="absolute inset-x-0 bottom-0 p-6">
-              <div className="font-serif text-sm text-coral/80">Reel 0{i + 1}</div>
-              <div className="mt-1 font-display text-xl text-ivory">{r}</div>
-              <div className="mt-2 text-xs text-mist/70">{ar ? '(يتحط الفيديو بعد المونتاج)' : '(video added after editing)'}</div>
-            </div>
-          </div>
         ))}
       </div>
     </section>

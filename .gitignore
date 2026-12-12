@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Instagram reels fetched at build time (scripts/fetch-reels.mjs)
+public/reels/
