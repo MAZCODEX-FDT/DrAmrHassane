@@ -4,8 +4,9 @@ import { SmoothScroll, scrollToId } from '../lib/smooth'
 import { Nav, Preloader, StickyCTA, WhatsAppFab } from './Chrome'
 import Hero from './Hero'
 import AboutDoctor from './AboutDoctor'
-import { Compare, Concern, Experience, Faq, Footer, Journey, Location, Marquee, PlanShowcase, Reels, Treatments } from './Sections'
+import { Compare, Concern, Experience, Faq, Footer, Journey, Location, Marquee, PlanShowcase, Treatments } from './Sections'
 import Booking from './Booking'
+import { Reels } from './Reels'
 import { LiquidGlassFilter } from '../components/ui/LiquidButton'
 
 export default function Landing() {

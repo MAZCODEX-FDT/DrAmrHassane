@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild every 6 hours so new Instagram reels show up on the site by themselves
+  schedule:
+    - cron: '17 */6 * * *'
 
 permissions:
   contents: read
@@ -24,6 +27,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Pull the latest Instagram reels into public/reels/. With no secret set it
+      # does nothing and the site shows placeholder cards; it never fails the build.
+      - run: node scripts/fetch-reels.mjs
+        env:
+          INSTAGRAM_FEED_URL: ${{ secrets.INSTAGRAM_FEED_URL }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
