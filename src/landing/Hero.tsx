@@ -13,9 +13,9 @@ import { gsap, scrollToId } from '../lib/smooth'
 import { useLang } from '../lib/i18n'
 import { useContent } from '../lib/store'
 
-const DOCTOR_SRC = `${import.meta.env.BASE_URL}doctor.png`
+const DOCTOR_SRC = `${import.meta.env.BASE_URL}doctor.webp`
 
-/* Elegant stand-in until the real cut-out photo (public/doctor.png) is added. */
+/* Elegant stand-in until the real cut-out photo (public/doctor.webp) is added. */
 function DoctorSilhouette({ label }: { label: string }) {
   return (
     <div className="relative flex h-full w-full items-end justify-center">
@@ -163,17 +163,21 @@ export default function Hero({ ready }: { ready: boolean }) {
           {/* ring */}
           <div className="pointer-events-none absolute inset-x-[2%] bottom-[-2%] top-[8%] rounded-t-[999px] rounded-b-[48px] border border-fg/15" />
 
-          {/* cut-out doctor (head rises above the arch) */}
-          <div className="h-doc absolute inset-x-0 bottom-0 top-0 flex items-end justify-center opacity-0">
+          {/* cut-out doctor: clipped to the arch's sides and base, head free to rise above it */}
+          <div className="h-doc absolute inset-x-[6%] bottom-0 top-0 opacity-0">
             {photo ? (
-              <img
-                src={DOCTOR_SRC}
-                alt={t(c.doctorName)}
-                onError={() => setPhoto(false)}
-                className="relative z-10 h-full w-auto max-w-none object-contain object-bottom drop-shadow-[0_30px_40px_rgba(15,62,66,0.45)]"
-              />
+              <div className="absolute inset-0 [clip-path:inset(0_0_0_0_round_0_0_40px_40px)]">
+                <img
+                  src={DOCTOR_SRC}
+                  alt={t(c.doctorName)}
+                  width={651}
+                  height={706}
+                  onError={() => setPhoto(false)}
+                  className="absolute bottom-0 left-1/2 h-[90%] w-auto max-w-none -translate-x-[57%] drop-shadow-[0_20px_30px_rgba(15,62,66,0.45)]"
+                />
+              </div>
             ) : (
-              <div className="absolute inset-x-[6%] bottom-0 top-[12%]">
+              <div className="absolute inset-x-0 bottom-0 top-[12%]">
                 <DoctorSilhouette label={ar ? '[صورة الدكتور مفرّغة، من غير خلفية]' : '[Doctor cut-out photo, no background]'} />
               </div>
             )}

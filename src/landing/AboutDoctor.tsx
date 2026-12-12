@@ -8,7 +8,7 @@ import { gsap } from '../lib/smooth'
 import { useLang } from '../lib/i18n'
 import { useContent } from '../lib/store'
 
-const PORTRAIT_SRC = `${import.meta.env.BASE_URL}doctor.png`
+const PORTRAIT_SRC = `${import.meta.env.BASE_URL}doctor.webp`
 const credIcons = [Award, GraduationCap, ScrollText, BadgeCheck]
 const spot = { '--spotlight-card-surface': 'rgb(255 255 255 / 0.035)', '--spotlight-card-border': 'rgb(255 255 255 / 0.08)' } as React.CSSProperties
 
