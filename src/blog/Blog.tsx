@@ -26,7 +26,7 @@ function Shell({ children }: { children: React.ReactNode }) {
   const c = useContent()
   return (
     <div className="theme-light min-h-screen bg-ink">
-      <header className="border-b border-fg/5">
+      <header className="sticky top-0 z-50 border-b border-fg/5 bg-ink/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4 md:px-8">
           <Link to="/" className="flex items-center gap-3">
             <Logo className="h-10 text-ivory" label={t(c.doctorName)} />
