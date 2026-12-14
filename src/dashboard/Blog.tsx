@@ -67,6 +67,10 @@ function Editor({ post, original, onClose, taken }: { post: BlogPost; original?:
             {L('منشور (مش مسودة)', 'Published (not a draft)')}
           </label>
         </div>
+        <label className="grid gap-2">
+          <span className="text-xs text-mist">{L('صورة المقال (رابط https أو مسار زي blog/slug.webp)', 'Cover image (https link or a path like blog/slug.webp)')}</span>
+          <input dir="ltr" className={input} value={d.image ?? ''} placeholder="blog/my-post.webp" onChange={(e) => up({ image: e.target.value.trim() || undefined })} />
+        </label>
         <BiInput label={L('القسم', 'Category')} value={d.category} onChange={(v) => up({ category: v })} />
         <BiInput label={L('العنوان', 'Title')} value={d.title} onChange={(v) => up({ title: v })} />
         <BiInput label={L('الملخص (بيظهر في جوجل وفي القائمة)', 'Summary (shown in Google and the list)')} value={d.excerpt} onChange={(v) => up({ excerpt: v })} rows={2} />

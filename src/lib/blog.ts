@@ -14,6 +14,7 @@ export type BlogPost = {
   title: Bi
   excerpt: Bi
   body: Bi // paragraphs separated by a blank line
+  image?: string // cover image: a path under public/ (e.g. blog/slug.webp) or a full https:// URL
 }
 
 type BlogState = { posts: BlogPost[]; removed: string[] }
@@ -30,6 +31,16 @@ export function isLive(p: BlogPost, today = cairoToday()) {
 export function postStatus(p: BlogPost, today = cairoToday()): 'draft' | 'scheduled' | 'live' {
   if (!p.published) return 'draft'
   return p.publishAt > today ? 'scheduled' : 'live'
+}
+
+// Seed posts' images, by slug, so browsers that saved the posts before images existed still get them.
+const seedImages = new Map(seedPosts.filter((p) => p.image).map((p) => [p.slug, p.image as string]))
+
+// Full URL for a post's cover image, or undefined when it has none.
+export function postImage(p: BlogPost): string | undefined {
+  const src = p.image || seedImages.get(p.slug)
+  if (!src) return undefined
+  return /^(https?:|data:)/.test(src) ? src : `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}`
 }
 
 const byDateDesc = (a: BlogPost, b: BlogPost) => b.publishAt.localeCompare(a.publishAt)

@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, CalendarDays } from 'lucide-react'
 import { useLang } from '../lib/i18n'
 import { useContent } from '../lib/store'
-import { useLivePosts, type BlogPost } from '../lib/blog'
+import { postImage, useLivePosts, type BlogPost } from '../lib/blog'
 import { Logo } from '../landing/Chrome'
 import { Footer } from '../landing/Sections'
 
@@ -65,14 +65,22 @@ function Shell({ children }: { children: React.ReactNode }) {
 
 function Card({ post }: { post: BlogPost }) {
   const { t, lang } = useLang()
+  const img = postImage(post)
   return (
-    <Link to={`/blog/${post.slug}`} className="group flex flex-col rounded-2xl border border-fg/10 bg-ink-2/40 p-6 transition hover:border-coral/40">
+    <Link to={`/blog/${post.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border border-fg/10 bg-ink-2/40 transition hover:border-coral/40">
+      {img && (
+        <div className="aspect-[16/9] overflow-hidden bg-ink-2">
+          <img src={img} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+        </div>
+      )}
+      <div className="flex flex-1 flex-col p-6">
       <div className="mb-3 flex items-center gap-3 text-xs text-mist">
         <span className="rounded-full bg-teal/10 px-2.5 py-1 text-teal">{t(post.category)}</span>
         <span>{fmt(post.publishAt, lang)}</span>
       </div>
       <h2 className="font-display text-xl leading-snug text-ivory group-hover:text-coral">{t(post.title)}</h2>
       <p className="mt-3 text-sm leading-7 text-mist">{t(post.excerpt)}</p>
+      </div>
     </Link>
   )
 }
@@ -120,6 +128,7 @@ export function BlogArticle() {
       </Shell>
     )
 
+  const cover = postImage(post)
   const more = posts.filter((p) => p.slug !== post.slug).slice(0, 2)
   return (
     <Shell>
@@ -135,6 +144,7 @@ export function BlogArticle() {
         </div>
         <h1 className="font-display text-3xl leading-tight text-ivory md:text-4xl">{t(post.title)}</h1>
         <p className="mt-4 text-lg leading-8 text-mist">{t(post.excerpt)}</p>
+        {cover && <img src={cover} alt={t(post.title)} className="mt-8 aspect-[16/9] w-full rounded-2xl object-cover" />}
         <div className="mt-8 space-y-5 text-[17px] leading-8 text-ivory/90">
           {t(post.body)
             .split(/\n\s*\n/)
