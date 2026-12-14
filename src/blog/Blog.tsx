@@ -95,7 +95,7 @@ export function BlogIndex() {
       <p className="mt-3 max-w-2xl text-mist">
         {lang === 'ar' ? 'معلومات للتوعية عن الأوردة والشرايين، مكتوبة ببساطة.' : 'Educational notes on veins and arteries, written plainly.'}
       </p>
-      <div className="mt-10 grid gap-5 md:grid-cols-2">
+      <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         {posts.map((p) => (
           <Card key={p.slug} post={p} />
         ))}
