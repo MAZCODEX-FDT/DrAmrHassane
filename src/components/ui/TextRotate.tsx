@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 
 // Inspired by 21st.dev "Text Rotate". Animates whole words (never letters) so Arabic joining stays intact.
-export default function TextRotate({ items, interval = 2800, className = '' }: { items: string[]; interval?: number; className?: string }) {
+export default function TextRotate({ items, interval = 2800, className = '', textClassName = '' }: { items: string[]; interval?: number; className?: string; textClassName?: string }) {
   const [i, setI] = useState(0)
   useEffect(() => {
     if (items.length < 2) return
@@ -21,7 +21,8 @@ export default function TextRotate({ items, interval = 2800, className = '' }: {
           exit={{ y: '-90%', opacity: 0, filter: 'blur(8px)' }}
           transition={{ type: 'spring', damping: 26, stiffness: 260 }}
         >
-          {items[i]}
+          {/* inner span: Safari drops background-clip:text on transformed/filtered elements */}
+          <span className={textClassName}>{items[i]}</span>
         </motion.span>
       </AnimatePresence>
     </span>

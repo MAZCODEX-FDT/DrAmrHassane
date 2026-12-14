@@ -109,10 +109,10 @@ export default function Hero({ ready }: { ready: boolean }) {
           </div>
 
           {ready ? (
-            <h1 className="font-display text-[clamp(2.6rem,5.4vw,4.9rem)] font-semibold leading-[1.08] text-ivory">
+            <h1 className="font-display text-[clamp(2.6rem,5.4vw,4.9rem)] font-bold leading-[1.08] text-ivory">
               <BlurText key={lang + t(c.hero.title)} text={t(c.hero.title)} animateBy="words" delay={120} trigger="load" className="justify-start" />
-              <span className="text-coral-grad block pb-2 text-[0.8em]">
-                <TextRotate items={c.hero.rotating.map((r) => t(r))} />
+              <span className="block pb-2 text-[0.8em]">
+                <TextRotate textClassName="text-coral-grad" items={c.hero.rotating.map((r) => t(r))} />
               </span>
             </h1>
           ) : (
