@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, CalendarDays } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useLang } from '../lib/i18n'
 import { useContent } from '../lib/store'
 import { postImage, useLivePosts, type BlogPost } from '../lib/blog'
@@ -19,10 +19,6 @@ function useMeta(title: string, description: string) {
       tag?.setAttribute('content', prevDesc)
     }
   }, [title, description])
-}
-
-function fmt(date: string, lang: string) {
-  return new Date(`${date}T12:00:00`).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
@@ -64,7 +60,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 }
 
 function Card({ post }: { post: BlogPost }) {
-  const { t, lang } = useLang()
+  const { t } = useLang()
   const img = postImage(post)
   return (
     <Link to={`/blog/${post.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border border-fg/10 bg-ink-2/40 transition hover:border-coral/40">
@@ -76,7 +72,6 @@ function Card({ post }: { post: BlogPost }) {
       <div className="flex flex-1 flex-col p-6">
       <div className="mb-3 flex items-center gap-3 text-xs text-mist">
         <span className="rounded-full bg-teal/10 px-2.5 py-1 text-teal">{t(post.category)}</span>
-        <span>{fmt(post.publishAt, lang)}</span>
       </div>
       <h2 className="font-display text-xl leading-snug text-ivory group-hover:text-coral">{t(post.title)}</h2>
       <p className="mt-3 text-sm leading-7 text-mist">{t(post.excerpt)}</p>
@@ -138,9 +133,6 @@ export function BlogArticle() {
         </Link>
         <div className="mb-4 flex items-center gap-3 text-xs text-mist">
           <span className="rounded-full bg-teal/10 px-2.5 py-1 text-teal">{t(post.category)}</span>
-          <span className="inline-flex items-center gap-1">
-            <CalendarDays className="h-3.5 w-3.5" /> {fmt(post.publishAt, lang)}
-          </span>
         </div>
         <h1 className="font-display text-3xl leading-tight text-ivory md:text-4xl">{t(post.title)}</h1>
         <p className="mt-4 text-lg leading-8 text-mist">{t(post.excerpt)}</p>

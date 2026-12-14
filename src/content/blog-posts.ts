@@ -1,15 +1,15 @@
-// Seeded blog posts: 2 a month (10th and 25th) from Dec 2026 to Oct 2028 (2028 posts live in blog-posts-2028a/b.ts).
+// Seeded blog posts, one every 3 days from Aug to 14 Dec 2026, all live (Hagar, 14 Dec). Two more files: blog-posts-batch2a/b.ts.
 // Cover images are in public/blog/<slug>.webp.
 // A post only appears on the public blog once its publish date (Cairo) has arrived.
 // Medical drafts: review with the doctor before each goes live; edit from Dashboard > Blog.
 import type { BlogPost } from '../lib/blog'
-import { seedPosts2028a } from './blog-posts-2028a'
-import { seedPosts2028b } from './blog-posts-2028b'
+import { seedPostsBatch2a } from './blog-posts-batch2a'
+import { seedPostsBatch2b } from './blog-posts-batch2b'
 
 export const seedPosts: BlogPost[] = [
   {
     slug: "heavy-legs-end-of-day",
-    publishAt: "2026-12-10",
+    publishAt: "2026-08-01",
     published: true,
     image: "blog/heavy-legs-end-of-day.webp",
     category: { ar: "الدوالي", en: "Varicose veins" },
@@ -19,7 +19,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "venous-duplex-what-to-expect",
-    publishAt: "2026-12-25",
+    publishAt: "2026-08-04",
     published: true,
     image: "blog/venous-duplex-what-to-expect.webp",
     category: { ar: "العلاج", en: "Treatment" },
@@ -29,7 +29,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "after-laser-first-week",
-    publishAt: "2027-01-10",
+    publishAt: "2026-08-07",
     published: true,
     image: "blog/after-laser-first-week.webp",
     category: { ar: "العلاج", en: "Treatment" },
@@ -39,7 +39,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "foam-sclerotherapy-guide",
-    publishAt: "2027-01-25",
+    publishAt: "2026-08-10",
     published: true,
     image: "blog/foam-sclerotherapy-guide.webp",
     category: { ar: "العلاج", en: "Treatment" },
@@ -49,7 +49,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "spider-vs-varicose-veins",
-    publishAt: "2027-02-10",
+    publishAt: "2026-08-13",
     published: true,
     image: "blog/spider-vs-varicose-veins.webp",
     category: { ar: "الدوالي", en: "Varicose veins" },
@@ -59,7 +59,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "night-cramps-and-veins",
-    publishAt: "2027-02-25",
+    publishAt: "2026-08-16",
     published: true,
     image: "blog/night-cramps-and-veins.webp",
     category: { ar: "الدوالي", en: "Varicose veins" },
@@ -69,7 +69,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "venous-eczema-ankle-skin",
-    publishAt: "2027-03-10",
+    publishAt: "2026-08-19",
     published: true,
     image: "blog/venous-eczema-ankle-skin.webp",
     category: { ar: "الدوالي", en: "Varicose veins" },
@@ -79,7 +79,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "varicose-veins-in-men",
-    publishAt: "2027-03-25",
+    publishAt: "2026-08-22",
     published: true,
     image: "blog/varicose-veins-in-men.webp",
     category: { ar: "الدوالي", en: "Varicose veins" },
@@ -89,7 +89,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "superficial-thrombophlebitis",
-    publishAt: "2027-04-10",
+    publishAt: "2026-08-25",
     published: true,
     image: "blog/superficial-thrombophlebitis.webp",
     category: { ar: "الدوالي", en: "Varicose veins" },
@@ -99,7 +99,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "gym-sports-with-varicose-veins",
-    publishAt: "2027-04-25",
+    publishAt: "2026-08-28",
     published: true,
     image: "blog/gym-sports-with-varicose-veins.webp",
     category: { ar: "نصائح يومية", en: "Everyday tips" },
@@ -109,7 +109,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "long-trips-leg-clots",
-    publishAt: "2027-05-10",
+    publishAt: "2026-08-31",
     published: true,
     image: "blog/long-trips-leg-clots.webp",
     category: { ar: "نصائح يومية", en: "Everyday tips" },
@@ -119,7 +119,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "varicose-veins-after-pregnancy",
-    publishAt: "2027-05-25",
+    publishAt: "2026-09-03",
     published: true,
     image: "blog/varicose-veins-after-pregnancy.webp",
     category: { ar: "الدوالي", en: "Varicose veins" },
@@ -129,7 +129,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "bleeding-varicose-vein-first-aid",
-    publishAt: "2027-06-10",
+    publishAt: "2026-09-06",
     published: true,
     image: "blog/bleeding-varicose-vein-first-aid.webp",
     category: { ar: "الدوالي", en: "Varicose veins" },
@@ -139,7 +139,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "pelvic-congestion-vulvar-varices",
-    publishAt: "2027-06-25",
+    publishAt: "2026-09-09",
     published: true,
     image: "blog/pelvic-congestion-vulvar-varices.webp",
     category: { ar: "الدوالي", en: "Varicose veins" },
@@ -149,7 +149,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "walking-pain-claudication-smoking",
-    publishAt: "2027-07-10",
+    publishAt: "2026-09-12",
     published: true,
     image: "blog/walking-pain-claudication-smoking.webp",
     category: { ar: "الشرايين", en: "Arteries" },
@@ -159,7 +159,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "ankle-brachial-index-test",
-    publishAt: "2027-07-25",
+    publishAt: "2026-09-15",
     published: true,
     image: "blog/ankle-brachial-index-test.webp",
     category: { ar: "الشرايين", en: "Arteries" },
@@ -169,7 +169,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "standing-jobs-and-veins",
-    publishAt: "2027-08-10",
+    publishAt: "2026-09-18",
     published: true,
     image: "blog/standing-jobs-and-veins.webp",
     category: { ar: "نصائح يومية", en: "Everyday tips" },
@@ -179,7 +179,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "weight-and-veins",
-    publishAt: "2027-08-25",
+    publishAt: "2026-09-21",
     published: true,
     image: "blog/weight-and-veins.webp",
     category: { ar: "نصائح يومية", en: "Everyday tips" },
@@ -189,7 +189,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "neuropathy-vs-poor-circulation",
-    publishAt: "2027-09-10",
+    publishAt: "2026-09-24",
     published: true,
     image: "blog/neuropathy-vs-poor-circulation.webp",
     category: { ar: "القدم السكري", en: "Diabetic foot" },
@@ -199,7 +199,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "microphlebectomy-bulging-veins",
-    publishAt: "2027-09-25",
+    publishAt: "2026-09-27",
     published: true,
     image: "blog/microphlebectomy-bulging-veins.webp",
     category: { ar: "العلاج", en: "Treatment" },
@@ -209,7 +209,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "what-happens-to-vein-after-laser",
-    publishAt: "2027-10-10",
+    publishAt: "2026-09-30",
     published: true,
     image: "blog/what-happens-to-vein-after-laser.webp",
     category: { ar: "العلاج", en: "Treatment" },
@@ -219,7 +219,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "questions-before-vein-treatment",
-    publishAt: "2027-10-25",
+    publishAt: "2026-10-03",
     published: true,
     image: "blog/questions-before-vein-treatment.webp",
     category: { ar: "العلاج", en: "Treatment" },
@@ -229,7 +229,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "young-people-family-history-veins",
-    publishAt: "2027-11-10",
+    publishAt: "2026-10-06",
     published: true,
     image: "blog/young-people-family-history-veins.webp",
     category: { ar: "الدوالي", en: "Varicose veins" },
@@ -239,7 +239,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "days-off-after-vein-treatment",
-    publishAt: "2027-11-25",
+    publishAt: "2026-10-09",
     published: true,
     image: "blog/days-off-after-vein-treatment.webp",
     category: { ar: "العلاج", en: "Treatment" },
@@ -249,7 +249,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "pad-in-women",
-    publishAt: "2027-12-10",
+    publishAt: "2026-10-12",
     published: true,
     image: "blog/pad-in-women.webp",
     category: { ar: "الشرايين", en: "Arteries" },
@@ -259,7 +259,7 @@ export const seedPosts: BlogPost[] = [
   },
   {
     slug: "varicose-veins-getting-worse-signs",
-    publishAt: "2027-12-25",
+    publishAt: "2026-10-15",
     published: true,
     image: "blog/varicose-veins-getting-worse-signs.webp",
     category: { ar: "الدوالي", en: "Varicose veins" },
@@ -267,6 +267,6 @@ export const seedPosts: BlogPost[] = [
     excerpt: { ar: "الدوالي بتتطور ببطء، لكن فيه علامات معناها إن وقت العلاج جه قبل المضاعفات.", en: "Varicose veins progress slowly, but some signs mean it is time to treat before complications arrive." },
     body: { ar: "مش كل دوالي محتاجة علاج فوري. ناس كتير عندهم عروق بسيطة من غير أعراض وبيكفيهم متابعة ونصايح. لكن فيه علامات بتقول إن الحالة بتتحرك.\n\nعلامات تستاهل كشف قريب: ورم في الكعب بقى كل يوم، تقل أو ألم بيأثر على شغلك أو نومك، عروق جديدة بتظهر أو القديمة بتكبر، وحكة متكررة فوق الكعب.\n\nعلامات معناها إن العلاج اتأخر: اسمرار أو تحجر في الجلد حوالين الكعب، جرح صغير بياخد أسابيع يلم، التهاب وريد سطحي، أو نزيف من وريد. في المرحلة دي العلاج بيحمي الجلد ويمنع القرح.\n\nعلامات طوارئ: ورم مفاجئ في رجل واحدة مع ألم، أو ضيق نفس أو ألم صدر. روح طوارئ فوراً.\n\nالكشف بالدوبلر مرة واحدة بيحدد مرحلتك بالظبط، وبيوضح إذا كان ينفع تستنى أو الأحسن تعالج دلوقتي.", en: "Not every varicose vein needs immediate treatment. Many people have mild veins without symptoms and do well with follow-up and advice. Some signs, though, say the condition is moving.\n\nSigns worth an early visit: ankle swelling that is now daily, heaviness or pain that affects work or sleep, new veins appearing or old ones growing, and recurring itch above the ankle.\n\nSigns that treatment is overdue: darkening or hardening of the skin around the ankle, a small wound that takes weeks to heal, a hard painful vein, or bleeding from a vein. At this stage treatment protects the skin and prevents ulcers.\n\nEmergency signs: sudden painful swelling in one leg, shortness of breath or chest pain. Go to emergency at once.\n\nOne duplex scan places you at the right stage and shows whether waiting is fine or treating now is better." },
   },
-  ...seedPosts2028a,
-  ...seedPosts2028b,
+  ...seedPostsBatch2a,
+  ...seedPostsBatch2b,
 ]

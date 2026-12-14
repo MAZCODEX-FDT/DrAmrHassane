@@ -1,11 +1,11 @@
-// Seeded blog posts, batch 2 (part 2): Jun to Oct 2028, 2 a month (10th and 25th).
+// Seeded blog posts, batch 2 (part 2). Dates are set in one sequence with blog-posts.ts.
 // Medical drafts: review with the doctor before each goes live; edit from Dashboard > Blog.
 import type { BlogPost } from '../lib/blog'
 
-export const seedPosts2028b: BlogPost[] = [
+export const seedPostsBatch2b: BlogPost[] = [
   {
     slug: "summer-heat-and-veins",
-    publishAt: "2028-06-10",
+    publishAt: "2026-11-17",
     published: true,
     image: "blog/summer-heat-and-veins.webp",
     category: { ar: "نصائح يومية", en: "Everyday tips" },
@@ -15,7 +15,7 @@ export const seedPosts2028b: BlogPost[] = [
   },
   {
     slug: "venous-leg-ulcer-prevention",
-    publishAt: "2028-06-25",
+    publishAt: "2026-11-20",
     published: true,
     image: "blog/venous-leg-ulcer-prevention.webp",
     category: { ar: "الدوالي", en: "Varicose veins" },
@@ -25,7 +25,7 @@ export const seedPosts2028b: BlogPost[] = [
   },
   {
     slug: "aortic-aneurysm-screening",
-    publishAt: "2028-07-10",
+    publishAt: "2026-11-23",
     published: true,
     image: "blog/aortic-aneurysm-screening.webp",
     category: { ar: "الشرايين", en: "Arteries" },
@@ -35,7 +35,7 @@ export const seedPosts2028b: BlogPost[] = [
   },
   {
     slug: "diabetic-foot-wound-when-to-see-doctor",
-    publishAt: "2028-07-25",
+    publishAt: "2026-11-26",
     published: true,
     image: "blog/diabetic-foot-wound-when-to-see-doctor.webp",
     category: { ar: "القدم السكري", en: "Diabetic foot" },
@@ -45,7 +45,7 @@ export const seedPosts2028b: BlogPost[] = [
   },
   {
     slug: "desk-exercises-for-legs",
-    publishAt: "2028-08-10",
+    publishAt: "2026-11-29",
     published: true,
     image: "blog/desk-exercises-for-legs.webp",
     category: { ar: "نصائح يومية", en: "Everyday tips" },
@@ -55,7 +55,7 @@ export const seedPosts2028b: BlogPost[] = [
   },
   {
     slug: "hormones-pills-and-clots",
-    publishAt: "2028-08-25",
+    publishAt: "2026-12-02",
     published: true,
     image: "blog/hormones-pills-and-clots.webp",
     category: { ar: "الجلطات", en: "Blood clots" },
@@ -65,7 +65,7 @@ export const seedPosts2028b: BlogPost[] = [
   },
   {
     slug: "carotid-artery-stroke-prevention",
-    publishAt: "2028-09-10",
+    publishAt: "2026-12-05",
     published: true,
     image: "blog/carotid-artery-stroke-prevention.webp",
     category: { ar: "الشرايين", en: "Arteries" },
@@ -75,7 +75,7 @@ export const seedPosts2028b: BlogPost[] = [
   },
   {
     slug: "recurrent-varicose-veins",
-    publishAt: "2028-09-25",
+    publishAt: "2026-12-08",
     published: true,
     image: "blog/recurrent-varicose-veins.webp",
     category: { ar: "العلاج", en: "Treatment" },
@@ -85,7 +85,7 @@ export const seedPosts2028b: BlogPost[] = [
   },
   {
     slug: "dialysis-fistula-care",
-    publishAt: "2028-10-10",
+    publishAt: "2026-12-11",
     published: true,
     image: "blog/dialysis-fistula-care.webp",
     category: { ar: "العلاج", en: "Treatment" },
@@ -95,7 +95,7 @@ export const seedPosts2028b: BlogPost[] = [
   },
   {
     slug: "lymphedema-vs-venous-swelling",
-    publishAt: "2028-10-25",
+    publishAt: "2026-12-14",
     published: true,
     image: "blog/lymphedema-vs-venous-swelling.webp",
     category: { ar: "الدوالي", en: "Varicose veins" },

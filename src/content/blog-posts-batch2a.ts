@@ -1,11 +1,11 @@
-// Seeded blog posts, batch 2 (part 1): Jan to May 2028, 2 a month (10th and 25th).
+// Seeded blog posts, batch 2 (part 1). Dates are set in one sequence with blog-posts.ts.
 // Medical drafts: review with the doctor before each goes live; edit from Dashboard > Blog.
 import type { BlogPost } from '../lib/blog'
 
-export const seedPosts2028a: BlogPost[] = [
+export const seedPostsBatch2a: BlogPost[] = [
   {
     slug: "dvt-warning-signs",
-    publishAt: "2028-01-10",
+    publishAt: "2026-10-18",
     published: true,
     image: "blog/dvt-warning-signs.webp",
     category: { ar: "الجلطات", en: "Blood clots" },
@@ -15,7 +15,7 @@ export const seedPosts2028a: BlogPost[] = [
   },
   {
     slug: "ramadan-fasting-leg-health",
-    publishAt: "2028-01-25",
+    publishAt: "2026-10-21",
     published: true,
     image: "blog/ramadan-fasting-leg-health.webp",
     category: { ar: "نصائح يومية", en: "Everyday tips" },
@@ -25,7 +25,7 @@ export const seedPosts2028a: BlogPost[] = [
   },
   {
     slug: "compression-stockings-guide",
-    publishAt: "2028-02-10",
+    publishAt: "2026-10-24",
     published: true,
     image: "blog/compression-stockings-guide.webp",
     category: { ar: "العلاج", en: "Treatment" },
@@ -35,7 +35,7 @@ export const seedPosts2028a: BlogPost[] = [
   },
   {
     slug: "diabetic-foot-daily-check",
-    publishAt: "2028-02-25",
+    publishAt: "2026-10-27",
     published: true,
     image: "blog/diabetic-foot-daily-check.webp",
     category: { ar: "القدم السكري", en: "Diabetic foot" },
@@ -45,7 +45,7 @@ export const seedPosts2028a: BlogPost[] = [
   },
   {
     slug: "one-leg-swelling-causes",
-    publishAt: "2028-03-10",
+    publishAt: "2026-10-30",
     published: true,
     image: "blog/one-leg-swelling-causes.webp",
     category: { ar: "الجلطات", en: "Blood clots" },
@@ -55,7 +55,7 @@ export const seedPosts2028a: BlogPost[] = [
   },
   {
     slug: "smoking-and-leg-arteries",
-    publishAt: "2028-03-25",
+    publishAt: "2026-11-02",
     published: true,
     image: "blog/smoking-and-leg-arteries.webp",
     category: { ar: "الشرايين", en: "Arteries" },
@@ -65,7 +65,7 @@ export const seedPosts2028a: BlogPost[] = [
   },
   {
     slug: "varicose-veins-myths",
-    publishAt: "2028-04-10",
+    publishAt: "2026-11-05",
     published: true,
     image: "blog/varicose-veins-myths.webp",
     category: { ar: "الدوالي", en: "Varicose veins" },
@@ -75,7 +75,7 @@ export const seedPosts2028a: BlogPost[] = [
   },
   {
     slug: "diabetic-foot-shoes-socks",
-    publishAt: "2028-04-25",
+    publishAt: "2026-11-08",
     published: true,
     image: "blog/diabetic-foot-shoes-socks.webp",
     category: { ar: "القدم السكري", en: "Diabetic foot" },
@@ -85,7 +85,7 @@ export const seedPosts2028a: BlogPost[] = [
   },
   {
     slug: "laser-vs-surgery-varicose",
-    publishAt: "2028-05-10",
+    publishAt: "2026-11-11",
     published: true,
     image: "blog/laser-vs-surgery-varicose.webp",
     category: { ar: "العلاج", en: "Treatment" },
@@ -95,7 +95,7 @@ export const seedPosts2028a: BlogPost[] = [
   },
   {
     slug: "cold-feet-poor-circulation",
-    publishAt: "2028-05-25",
+    publishAt: "2026-11-14",
     published: true,
     image: "blog/cold-feet-poor-circulation.webp",
     category: { ar: "الشرايين", en: "Arteries" },

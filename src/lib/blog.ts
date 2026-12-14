@@ -3,12 +3,12 @@ import type { Bi } from './content'
 import { createStore } from './store'
 import { seedPosts } from '../content/blog-posts'
 
-// Blog posts with a publish date. A post is shown on the public site only when it is
-// published AND its publish date (Cairo time) has arrived, so posts can be scheduled ahead.
+// Blog posts. Every published post shows on the public site right away (Hagar, 14 Dec 2026:
+// ignore dates). publishAt only sets the order, newest first, and is not shown to visitors.
 
 export type BlogPost = {
   slug: string
-  publishAt: string // YYYY-MM-DD, Cairo date the post goes live
+  publishAt: string // YYYY-MM-DD, used only to order posts (newest first)
   published: boolean // false = draft, never shown
   category: Bi
   title: Bi
@@ -24,13 +24,12 @@ export function cairoToday(now: Date = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
 }
 
-export function isLive(p: BlogPost, today = cairoToday()) {
-  return p.published && !!p.publishAt && p.publishAt <= today
+export function isLive(p: BlogPost) {
+  return p.published
 }
 
-export function postStatus(p: BlogPost, today = cairoToday()): 'draft' | 'scheduled' | 'live' {
-  if (!p.published) return 'draft'
-  return p.publishAt > today ? 'scheduled' : 'live'
+export function postStatus(p: BlogPost): 'draft' | 'live' {
+  return p.published ? 'live' : 'draft'
 }
 
 // Seed posts' images, by slug, so browsers that saved the posts before images existed still get them.
@@ -45,10 +44,26 @@ export function postImage(p: BlogPost): string | undefined {
 
 const byDateDesc = (a: BlogPost, b: BlogPost) => b.publishAt.localeCompare(a.publishAt)
 
+// v2 (14 Dec 2026): seed posts were re-dated so all are live. Seed posts load fresh from the code;
+// posts written in the dashboard and deletions are carried over from the v1 store.
+function migrateV1(): BlogState | null {
+  try {
+    const raw = localStorage.getItem('clinic.blog.v1')
+    if (!raw) return null
+    const v1 = JSON.parse(raw) as BlogState
+    const seed = new Set(seedPosts.map((p) => p.slug))
+    const custom = v1.posts.filter((p) => !seed.has(p.slug))
+    const removed = (v1.removed ?? []).filter((s) => seed.has(s))
+    return { posts: [...custom, ...structuredClone(seedPosts).filter((p) => !removed.includes(p.slug))], removed }
+  } catch {
+    return null
+  }
+}
+
 // Saved posts win; seed posts added in later releases are merged in unless the admin deleted them.
 export const blogStore = createStore<BlogState>(
-  'clinic.blog.v1',
-  () => ({ posts: structuredClone(seedPosts), removed: [] }),
+  'clinic.blog.v2',
+  () => migrateV1() ?? { posts: structuredClone(seedPosts), removed: [] },
   (saved, fresh) => {
     const have = new Set(saved.posts.map((p) => p.slug))
     const removed = new Set(saved.removed ?? [])
