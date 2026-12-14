@@ -8,7 +8,6 @@ import { Card, PageHeader, btn, btnPrimary, input, useL } from './shared'
 
 const statusCls = {
   draft: 'bg-white/5 text-mist border-white/10',
-  scheduled: 'bg-amber-400/10 text-amber-300 border-amber-400/25',
   live: 'bg-teal/15 text-teal-2 border-teal/30',
 }
 
@@ -54,7 +53,7 @@ function Editor({ post, original, onClose, taken }: { post: BlogPost; original?:
       <div className="grid gap-4">
         <div className="grid gap-4 md:grid-cols-3">
           <label className="grid gap-2">
-            <span className="text-xs text-mist">{L('تاريخ النشر (المقال بيظهر من اليوم ده)', 'Publish date (shown from this day)')}</span>
+            <span className="text-xs text-mist">{L('تاريخ الترتيب (الأحدث بيظهر الأول، مش ظاهر للزوار)', 'Sort date (newest first, not shown to visitors)')}</span>
             <input type="date" className={input} value={d.publishAt} onChange={(e) => up({ publishAt: e.target.value })} />
           </label>
           <label className="grid gap-2">
@@ -100,20 +99,19 @@ export default function BlogAdmin() {
   const { lang, t } = useLang()
   const posts = useBlog()
   const [editing, setEditing] = useState<{ post: BlogPost; original?: string } | null>(null)
-  const [filter, setFilter] = useState<'all' | 'live' | 'scheduled' | 'draft'>('all')
-  const today = cairoToday()
+  const [filter, setFilter] = useState<'all' | 'live' | 'draft'>('all')
   const sorted = useMemo(() => [...posts].sort(byDateDesc), [posts])
-  const shown = sorted.filter((p) => filter === 'all' || postStatus(p, today) === filter)
-  const count = (s: 'live' | 'scheduled' | 'draft') => posts.filter((p) => postStatus(p, today) === s).length
-  const label = { live: L('ظاهر', 'Live'), scheduled: L('مجدول', 'Scheduled'), draft: L('مسودة', 'Draft') }
+  const shown = sorted.filter((p) => filter === 'all' || postStatus(p) === filter)
+  const count = (s: 'live' | 'draft') => posts.filter((p) => postStatus(p) === s).length
+  const label = { live: L('ظاهر', 'Live'), draft: L('مسودة', 'Draft') }
 
   return (
     <div>
       <PageHeader
         title={L('المقالات', 'Blog')}
         subtitle={L(
-          'المقال المجدول بيظهر في الموقع لوحده يوم تاريخ النشر (بتوقيت القاهرة).',
-          'A scheduled post appears on the site by itself on its publish date (Cairo time).',
+          'أي مقال منشور بيظهر في الموقع على طول. التاريخ بيرتب المقالات بس (الأحدث الأول) ومش بيظهر للزوار.',
+          'Every published post shows on the site right away. The date only sets the order (newest first) and is not shown to visitors.',
         )}
         actions={
           <>
@@ -134,7 +132,7 @@ export default function BlogAdmin() {
       )}
 
       <div className="mb-4 flex flex-wrap gap-2">
-        {(['all', 'live', 'scheduled', 'draft'] as const).map((f) => (
+        {(['all', 'live', 'draft'] as const).map((f) => (
           <button key={f} onClick={() => setFilter(f)} className={`${btn} ${filter === f ? 'border-coral/40 text-coral-2' : ''}`}>
             {f === 'all' ? `${L('الكل', 'All')} (${posts.length})` : `${label[f]} (${count(f)})`}
           </button>
@@ -144,7 +142,7 @@ export default function BlogAdmin() {
       <Card>
         <div className="divide-y divide-white/5">
           {shown.map((p) => {
-            const st = postStatus(p, today)
+            const st = postStatus(p)
             return (
               <div key={p.slug} className="flex flex-col gap-3 py-3 md:flex-row md:items-center">
                 <div className="w-28 shrink-0 text-sm text-mist" dir="ltr">

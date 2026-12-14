@@ -3,12 +3,12 @@ import type { Bi } from './content'
 import { createStore } from './store'
 import { seedPosts } from '../content/blog-posts'
 
-// Blog posts with a publish date. A post is shown on the public site only when it is
-// published AND its publish date (Cairo time) has arrived, so posts can be scheduled ahead.
+// Blog posts. Every published post shows on the public site right away (Hagar, 14 Dec 2026:
+// ignore dates). publishAt only sets the order, newest first, and is not shown to visitors.
 
 export type BlogPost = {
   slug: string
-  publishAt: string // YYYY-MM-DD, Cairo date the post goes live
+  publishAt: string // YYYY-MM-DD, used only to order posts (newest first)
   published: boolean // false = draft, never shown
   category: Bi
   title: Bi
@@ -24,13 +24,12 @@ export function cairoToday(now: Date = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
 }
 
-export function isLive(p: BlogPost, today = cairoToday()) {
-  return p.published && !!p.publishAt && p.publishAt <= today
+export function isLive(p: BlogPost) {
+  return p.published
 }
 
-export function postStatus(p: BlogPost, today = cairoToday()): 'draft' | 'scheduled' | 'live' {
-  if (!p.published) return 'draft'
-  return p.publishAt > today ? 'scheduled' : 'live'
+export function postStatus(p: BlogPost): 'draft' | 'live' {
+  return p.published ? 'live' : 'draft'
 }
 
 // Seed posts' images, by slug, so browsers that saved the posts before images existed still get them.
