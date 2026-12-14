@@ -465,7 +465,7 @@ export function Footer() {
         </div>
       </div>
       <div className="mx-auto mt-10 max-w-6xl border-t border-fg/5 pt-6 text-center text-xs text-mist/60" dir="ltr">
-        Developed by <span className="font-semibold tracking-wide text-mist">MAZCODEX</span>
+        Developed by <a href="https://mazcodex.com" target="_blank" rel="noopener" className="font-semibold tracking-wide text-mist underline-offset-4 transition-colors hover:text-coral-2 hover:underline">MAZCODEX</a>
       </div>
     </footer>
   )
