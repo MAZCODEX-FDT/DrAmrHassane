@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useGSAP } from '@gsap/react'
 import { Menu, X, MessageCircle } from 'lucide-react'
 import { gsap, getLenis, scrollToId } from '../lib/smooth'
@@ -96,6 +96,8 @@ export function Nav() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const content = useContent()
+  const navigate = useNavigate()
+  const onLanding = useLocation().pathname === '/'
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40)
@@ -118,9 +120,11 @@ export function Nav() {
     ['location', ui.nav.contact],
   ] as const
 
+  // On the landing page scroll to the section; elsewhere (blog) go home and let Landing scroll to /#id.
   const go = (id: string) => {
     setOpen(false)
-    setTimeout(() => scrollToId(id), 50)
+    if (onLanding) setTimeout(() => scrollToId(id), 50)
+    else navigate(`/#${id}`)
   }
 
   return (
@@ -136,7 +140,15 @@ export function Nav() {
             scrolled ? 'glass shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)]' : 'border border-transparent'
           } mx-4`}
         >
-          <a href="#top" onClick={(e) => { e.preventDefault(); getLenis()?.scrollTo(0) }} className="flex items-center gap-3">
+          <a
+            href="#top"
+            onClick={(e) => {
+              e.preventDefault()
+              if (onLanding) getLenis()?.scrollTo(0)
+              else navigate('/')
+            }}
+            className="flex items-center gap-3"
+          >
             <Logo className="h-10 text-ivory md:h-11" label={t(content.doctorName)} />
             <span className="hidden border-s border-fg/10 ps-3 text-[11px] leading-tight text-mist xl:block">
               {lang === 'ar' ? 'جراحة الأوعية والدوالي' : 'Vascular & Vein Surgery'}

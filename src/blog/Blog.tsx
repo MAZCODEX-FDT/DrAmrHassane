@@ -2,9 +2,8 @@ import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useLang } from '../lib/i18n'
-import { useContent } from '../lib/store'
 import { postImage, useLivePosts, type BlogPost } from '../lib/blog'
-import { Logo } from '../landing/Chrome'
+import { Nav } from '../landing/Chrome'
 import { Footer } from '../landing/Sections'
 
 function useMeta(title: string, description: string) {
@@ -22,36 +21,10 @@ function useMeta(title: string, description: string) {
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
-  const { t, lang, setLang } = useLang()
-  const c = useContent()
   return (
     <div className="theme-light min-h-screen bg-ink">
-      <header className="sticky top-0 z-50 border-b border-fg/5 bg-ink/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4 md:px-8">
-          <Link to="/" className="flex items-center gap-3">
-            <Logo className="h-10 text-ivory" label={t(c.doctorName)} />
-            <span className="hidden border-s border-fg/10 ps-3 text-[11px] leading-tight text-mist sm:block">
-              {lang === 'ar' ? 'جراحة الأوعية والدوالي' : 'Vascular & Vein Surgery'}
-            </span>
-          </Link>
-          <nav className="flex items-center gap-2">
-            <Link to="/blog" className="rounded-full px-4 py-2 text-sm text-ivory/75 transition hover:bg-fg/5 hover:text-ivory">
-              {lang === 'ar' ? 'المقالات' : 'Articles'}
-            </Link>
-            <button
-              onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
-              className="rounded-full border border-fg/10 px-3 py-2 text-xs font-semibold tracking-wider text-ivory/80 transition hover:border-coral/50 hover:text-coral-2"
-              aria-label="Switch language"
-            >
-              {lang === 'ar' ? 'EN' : 'عربي'}
-            </button>
-            <Link to="/#booking" className="rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal">
-              {lang === 'ar' ? 'احجز' : 'Book'}
-            </Link>
-          </nav>
-        </div>
-      </header>
-      <main className="mx-auto max-w-5xl px-5 py-12 md:px-8 md:py-16">{children}</main>
+      <Nav />
+      <main className="mx-auto max-w-5xl px-5 pb-12 pt-28 md:px-8 md:pb-16 md:pt-36">{children}</main>
       <div className="theme-dark bg-ink">
         <Footer />
       </div>
