@@ -15,7 +15,7 @@ import { useContent } from '../lib/store'
 
 const DOCTOR_SRC = `${import.meta.env.BASE_URL}doctor.webp`
 
-/* Elegant stand-in until the real cut-out photo (public/doctor.webp) is added. */
+/* Fallback if public/doctor.webp (studio cut-out) fails to load. */
 function DoctorSilhouette({ label }: { label: string }) {
   return (
     <div className="relative flex h-full w-full items-end justify-center">
@@ -170,10 +170,10 @@ export default function Hero({ ready }: { ready: boolean }) {
                 <img
                   src={DOCTOR_SRC}
                   alt={t(c.doctorName)}
-                  width={651}
-                  height={706}
+                  width={1200}
+                  height={1319}
                   onError={() => setPhoto(false)}
-                  className="absolute bottom-0 left-1/2 h-[90%] w-auto max-w-none -translate-x-[57%] drop-shadow-[0_20px_30px_rgba(15,62,66,0.45)]"
+                  className="absolute bottom-0 left-1/2 h-[90%] w-auto max-w-none -translate-x-1/2 drop-shadow-[0_20px_30px_rgba(15,62,66,0.45)]"
                 />
               </div>
             ) : (
