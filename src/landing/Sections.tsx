@@ -464,6 +464,9 @@ export function Footer() {
           <span>© {new Date().getFullYear()}</span>
         </div>
       </div>
+      <div className="mx-auto mt-10 max-w-6xl border-t border-fg/5 pt-6 text-center text-xs text-mist/60" dir="ltr">
+        Developed by <span className="font-semibold tracking-wide text-mist">MAZCODEX</span>
+      </div>
     </footer>
   )
 }
