@@ -450,7 +450,8 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 md:flex-row md:items-center">
         <div className="flex items-center gap-3">
           <div className="flex flex-col gap-4">
-            <Logo variant="full" className="h-32 text-ivory md:h-36" label={t(c.doctorName)} />
+            {/* explicit width + self-start: Safari stretches an aspect-ratio box in a flex column, which centred the masked logo */}
+            <Logo variant="full" className="h-32 w-[154px] self-start text-ivory md:h-36 md:w-[173px]" label={t(c.doctorName)} />
             <div className="text-xs text-mist">{lang === 'ar' ? 'جراحة الأوعية والدوالي' : 'Vascular & Vein Surgery'}</div>
             <div className="max-w-xs text-xs leading-6 text-mist/80">{t(c.address)}</div>
             <a href="https://dramrohassane.com" className="self-start text-xs text-mist hover:text-coral-2" dir="ltr">dramrohassane.com</a>
