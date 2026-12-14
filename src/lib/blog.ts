@@ -45,10 +45,26 @@ export function postImage(p: BlogPost): string | undefined {
 
 const byDateDesc = (a: BlogPost, b: BlogPost) => b.publishAt.localeCompare(a.publishAt)
 
+// v2 (14 Dec 2026): seed posts were re-dated so all are live. Seed posts load fresh from the code;
+// posts written in the dashboard and deletions are carried over from the v1 store.
+function migrateV1(): BlogState | null {
+  try {
+    const raw = localStorage.getItem('clinic.blog.v1')
+    if (!raw) return null
+    const v1 = JSON.parse(raw) as BlogState
+    const seed = new Set(seedPosts.map((p) => p.slug))
+    const custom = v1.posts.filter((p) => !seed.has(p.slug))
+    const removed = (v1.removed ?? []).filter((s) => seed.has(s))
+    return { posts: [...custom, ...structuredClone(seedPosts).filter((p) => !removed.includes(p.slug))], removed }
+  } catch {
+    return null
+  }
+}
+
 // Saved posts win; seed posts added in later releases are merged in unless the admin deleted them.
 export const blogStore = createStore<BlogState>(
-  'clinic.blog.v1',
-  () => ({ posts: structuredClone(seedPosts), removed: [] }),
+  'clinic.blog.v2',
+  () => migrateV1() ?? { posts: structuredClone(seedPosts), removed: [] },
   (saved, fresh) => {
     const have = new Set(saved.posts.map((p) => p.slug))
     const removed = new Set(saved.removed ?? [])
