@@ -34,8 +34,8 @@ export function Marquee() {
   const { lang } = useLang()
   const items =
     lang === 'ar'
-      ? ['أشعة دوبلكس', 'ليزر الدوالي', 'الحقن بالرغوة', 'الشعيرات الدموية', 'القدم السكري', 'شرايين الساق', 'Eterna Healthcare City', 'ميفيدا · التجمع الخامس']
-      : ['Duplex Ultrasound', 'Endovenous Laser', 'Foam Sclerotherapy', 'Spider Veins', 'Diabetic Foot', 'Leg Arteries', 'Eterna Healthcare City', 'Mivida · New Cairo']
+      ? ['أشعة دوبلكس', 'ليزر الدوالي', 'الحقن بالرغوة', 'الشعيرات الدموية', 'القدم السكري', 'شرايين الساق', 'بوتيك كلينكس · ايتيرنا', 'شارع التسعين · ميفيدا · التجمع الخامس']
+      : ['Duplex Ultrasound', 'Endovenous Laser', 'Foam Sclerotherapy', 'Spider Veins', 'Diabetic Foot', 'Leg Arteries', 'Boutique Clinics · Eterna Healthcare City', '90 Avenue · Mivida · New Cairo']
   const row = [...items, ...items]
   return (
     <div className="relative overflow-hidden border-y border-fg/5 bg-ink-2/50 py-6 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]" dir="ltr">
@@ -337,7 +337,7 @@ export function Experience() {
     { icon: <Sparkles className="h-5 w-5" />, t: ar ? 'كشف من غير استعجال' : 'An unhurried consultation', d: ar ? 'وقت كافي للأسئلة.' : 'Time for every question.', span: '' },
     { icon: <ShieldCheck className="h-5 w-5" />, t: ar ? 'خصوصية تامة' : 'Complete discretion', d: ar ? 'بياناتك وزيارتك في سرية.' : 'Your details and visit stay private.', span: '' },
     { icon: <MessageCircle className="h-5 w-5" />, t: ar ? 'متابعة مباشرة على واتساب' : 'Direct WhatsApp follow-up', d: ar ? 'سؤال بعد الإجراء؟ الرد قريب.' : 'A question after treatment? We are close.', span: 'md:col-span-2' },
-    { icon: <Building2 className="h-5 w-5" />, t: 'Eterna Healthcare City', d: ar ? 'صرح طبي متكامل في ميفيدا، التجمع الخامس.' : 'An integrated medical destination in Mivida, New Cairo.', span: 'md:col-span-3' },
+    { icon: <Building2 className="h-5 w-5" />, t: ar ? 'بوتيك كلينكس · ايتيرنا هيلث كير سيتي' : 'Boutique Clinics · Eterna Healthcare City', d: ar ? 'صرح طبي متكامل على شارع التسعين، ميفيدا، التجمع الخامس.' : 'An integrated medical destination on 90 Avenue, Mivida, New Cairo.', span: 'md:col-span-3' },
   ]
   return (
     <section className="mx-auto max-w-6xl px-5 py-24 md:px-8">
@@ -430,7 +430,7 @@ export function Location() {
           {/* Map of Eterna Healthcare City (a place search, so it needs no API key) */}
           <iframe
             title={lang === 'ar' ? 'خريطة العيادة' : 'Clinic map'}
-            src={`https://www.google.com/maps?output=embed&hl=${lang}&q=${encodeURIComponent('Eterna Healthcare City, Mivida, New Cairo')}`}
+            src={`https://www.google.com/maps?output=embed&hl=${lang}&q=${encodeURIComponent('Boutique Clinics, Eterna Healthcare City, Mivida, New Cairo')}`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             className="absolute inset-0 h-full w-full border-0 opacity-90 [filter:grayscale(0.3)_contrast(1.05)]"
@@ -451,7 +451,9 @@ export function Footer() {
         <div className="flex items-center gap-3">
           <div className="flex flex-col gap-4">
             <Logo variant="full" className="h-32 text-ivory md:h-36" label={t(c.doctorName)} />
-            <div className="text-xs text-mist">{lang === 'ar' ? 'جراحة الأوعية والدوالي · Eterna ميفيدا' : 'Vascular & Vein Surgery · Eterna Mivida'}</div>
+            <div className="text-xs text-mist">{lang === 'ar' ? 'جراحة الأوعية والدوالي' : 'Vascular & Vein Surgery'}</div>
+            <div className="max-w-xs text-xs leading-6 text-mist/80">{t(c.address)}</div>
+            <a href="https://dramrohassane.com" className="self-start text-xs text-mist hover:text-coral-2" dir="ltr">dramrohassane.com</a>
           </div>
         </div>
         <p className="max-w-md text-xs leading-6 text-mist/70">
