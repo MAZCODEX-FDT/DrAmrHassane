@@ -1,7 +1,7 @@
 # Dr. Amr Hassane · Vascular & Vein Clinic
 
 Premium, Arabic-first (RTL) landing page with an English toggle, plus a full clinic dashboard.
-Built for Dr. Amr Hassane's vascular clinic at Eterna Healthcare City, Mivida (New Cairo).
+Built for Dr. Amr Hassane's vascular clinic at Boutique Clinics, Eterna Healthcare City, 90 Avenue, Mivida (New Cairo). Domain: dramrohassane.com.
 
 ## Stack
 

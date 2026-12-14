@@ -45,8 +45,8 @@ export default function AboutDoctor() {
   )
 
   const facts = [
-    { icon: Building2, label: ar ? 'العيادة' : 'Clinic', value: 'Eterna Healthcare City' },
-    { icon: MapPin, label: ar ? 'المكان' : 'Location', value: ar ? 'ميفيدا، التجمع الخامس' : 'Mivida, New Cairo' },
+    { icon: Building2, label: ar ? 'العيادة' : 'Clinic', value: ar ? 'بوتيك كلينكس · ايتيرنا هيلث كير سيتي' : 'Boutique Clinics · Eterna Healthcare City' },
+    { icon: MapPin, label: ar ? 'المكان' : 'Location', value: ar ? 'شارع التسعين، ميفيدا، التجمع الخامس' : '90 Avenue, Mivida, 5th Settlement, New Cairo' },
     { icon: CalendarDays, label: ar ? 'المواعيد' : 'Hours', value: t(c.hours) },
     { icon: Languages, label: ar ? 'اللغات' : 'Languages', value: t(a.languages) },
   ]

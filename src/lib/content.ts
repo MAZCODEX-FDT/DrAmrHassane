@@ -56,8 +56,8 @@ export const defaultContent: SiteContent = {
     en: 'Vascular & Endovascular Surgeon [title to be confirmed]',
   },
   doctorBio: {
-    ar: 'بيعالج دوالي الساقين والشعيرات والقدم السكري ومشاكل شرايين الساق في Eterna Healthcare City، ميفيدا. فلسفته بسيطة: التشخيص الدقيق الأول، والشرح الهادي قبل أي إجراء.',
-    en: 'Treats varicose and spider veins, diabetic foot and leg arterial disease at Eterna Healthcare City, Mivida. His philosophy is simple: precise diagnosis first, and a calm explanation before any procedure.',
+    ar: 'بيعالج دوالي الساقين والشعيرات والقدم السكري ومشاكل شرايين الساق في بوتيك كلينكس، ايتيرنا هيلث كير سيتي، ميفيدا. فلسفته بسيطة: التشخيص الدقيق الأول، والشرح الهادي قبل أي إجراء.',
+    en: 'Treats varicose and spider veins, diabetic foot and leg arterial disease at Boutique Clinics, Eterna Healthcare City, Mivida. His philosophy is simple: precise diagnosis first, and a calm explanation before any procedure.',
   },
   hero: {
     eyebrow: { ar: 'جراحة الأوعية والدوالي · التجمع الخامس', en: 'Vascular & Vein Surgery · New Cairo' },
@@ -74,8 +74,8 @@ export const defaultContent: SiteContent = {
     cta: { ar: 'احجز استشارتك الخاصة', en: 'Book a private consultation' },
   },
   address: {
-    ar: 'Eterna Healthcare City، ميفيدا، بوابة 2، التجمع الخامس',
-    en: 'Eterna Healthcare City, Mivida, Gate 2, New Cairo',
+    ar: 'بوتيك كلينكس، ايتيرنا هيلث كير سيتي، شارع التسعين، ميفيدا، التجمع الخامس، القاهرة الجديدة',
+    en: 'Boutique Clinics - Eterna Healthcare City, 90 Avenue, Mivida, 5th Settlement, New Cairo, Egypt',
   },
   hours: {
     ar: 'التلات والجمعة والسبت مساءً [الساعات]',
