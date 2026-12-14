@@ -6,17 +6,42 @@ import { gsap, getLenis, scrollToId } from '../lib/smooth'
 import { useLang, ui } from '../lib/i18n'
 import { useContent } from '../lib/store'
 
-export function Monogram({ className = '', color = '#12B8B0' }: { className?: string; color?: string }) {
-  // Clinic logo mark: the teal cross from the brand palette.
+type LogoVariant = 'name' | 'full' | 'mark'
+const LOGO_RATIO: Record<LogoVariant, string> = { name: '627 / 250', full: '627 / 522', mark: '140 / 113' }
+
+/**
+ * Official Dr. Amro Hassane logo (recoloured to the brand palette, Dec 2026).
+ * The lettering follows `currentColor` (Deep Teal on light sections, Warm White on dark ones
+ * via text-ivory), and the "DR." / bar / arc accents are Care Teal.
+ *  - name: DR. AMRO HASSANE lockup   - full: lockup + credentials   - mark: DR. + bar
+ */
+export function Logo({
+  variant = 'name',
+  className = '',
+  accent = '#12B8B0',
+  label = 'Dr. Amro Hassane',
+}: {
+  variant?: LogoVariant
+  className?: string
+  accent?: string
+  label?: string
+}) {
+  const base = import.meta.env.BASE_URL
+  const mask = (file: string) => {
+    const v = `url(${base}logo/${file}) center / contain no-repeat`
+    return { WebkitMask: v, mask: v }
+  }
   return (
-    <svg viewBox="0 0 160 140" className={className} aria-hidden="true">
-      <g fill="none" stroke={color} strokeWidth="11" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M57 60 V18 A10.5 10.5 0 0 1 78 18 V122 A11 11 0 0 0 100 122 V82" />
-        <path d="M25 60 H155" />
-        <path d="M5 82 H130" />
-      </g>
-    </svg>
+    <span role="img" aria-label={label} className={`relative inline-block shrink-0 ${className}`} style={{ aspectRatio: LOGO_RATIO[variant] }}>
+      {variant !== 'mark' && <span className="absolute inset-0" style={{ ...mask(`${variant}-text.svg`), backgroundColor: 'currentColor' }} />}
+      <span className="absolute inset-0" style={{ ...mask(`${variant}-accent.svg`), backgroundColor: accent }} />
+    </span>
   )
+}
+
+export function Monogram({ className = '', color = '#12B8B0' }: { className?: string; color?: string }) {
+  // Compact logo mark ("DR." + bar from the official logo), used in small badges.
+  return <Logo variant="mark" className={className} accent={color} />
 }
 
 export function Preloader({ onDone }: { onDone: () => void }) {
@@ -57,8 +82,8 @@ export function Preloader({ onDone }: { onDone: () => void }) {
             strokeDasharray="600"
           />
         </svg>
-        <div className="pl-name font-display text-3xl text-ivory" lang={lang}>
-          {t(content.doctorName)}
+        <div className="pl-name text-ivory" lang={lang}>
+          <Logo className="h-20 md:h-24" label={t(content.doctorName)} />
         </div>
         <div className="pl-line hairline w-48 origin-center" />
       </div>
@@ -112,10 +137,9 @@ export function Nav() {
           } mx-4`}
         >
           <a href="#top" onClick={(e) => { e.preventDefault(); getLenis()?.scrollTo(0) }} className="flex items-center gap-3">
-            <Monogram className="h-9 w-9" />
-            <span className="hidden leading-tight sm:block">
-              <span className="block font-display text-[15px] text-ivory">{t(content.doctorName)}</span>
-              <span className="block text-[11px] text-mist">{lang === 'ar' ? 'جراحة الأوعية والدوالي' : 'Vascular & Vein Surgery'}</span>
+            <Logo className="h-10 text-ivory md:h-11" label={t(content.doctorName)} />
+            <span className="hidden border-s border-fg/10 ps-3 text-[11px] leading-tight text-mist xl:block">
+              {lang === 'ar' ? 'جراحة الأوعية والدوالي' : 'Vascular & Vein Surgery'}
             </span>
           </a>
           <ul className="hidden items-center gap-1 lg:flex">

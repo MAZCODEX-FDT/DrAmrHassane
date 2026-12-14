@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { NavLink, Outlet, Link, useLocation } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { PenSquare, Settings, Newspaper, ExternalLink, PanelRightClose, PanelLeftClose, LogOut, Menu, X } from 'lucide-react'
-import { Monogram } from '../landing/Chrome'
+import { Logo, Monogram } from '../landing/Chrome'
 import { useLang } from '../lib/i18n'
 import { useL } from './shared'
 
@@ -72,11 +72,12 @@ export default function DashLayout({ onLogout }: { onLogout: () => void }) {
       >
         <div className="mb-6 flex items-center justify-between gap-2 px-1 pt-2">
           <div className="flex items-center gap-3 overflow-hidden">
-            <Monogram className="h-9 w-9 shrink-0" />
-            {!collapsed && (
+            {collapsed ? (
+              <Monogram className="h-9 w-9 shrink-0" />
+            ) : (
               <div className="leading-tight">
-                <div className="font-display text-sm text-ivory">{L('د. عمرو حسان', 'Dr. Amr Hassane')}</div>
-                <div className="text-[11px] text-mist">{L('لوحة التحكم', 'Clinic dashboard')}</div>
+                <Logo className="h-9 text-ivory" />
+                <div className="mt-1.5 text-[11px] text-mist">{L('لوحة التحكم', 'Clinic dashboard')}</div>
               </div>
             )}
           </div>
@@ -91,8 +92,8 @@ export default function DashLayout({ onLogout }: { onLogout: () => void }) {
       {/* mobile top bar + drawer */}
       <div className="fixed inset-x-0 top-0 z-40 flex items-center justify-between border-b border-white/5 bg-ink/90 px-4 py-3 backdrop-blur md:hidden">
         <div className="flex items-center gap-2">
-          <Monogram className="h-8 w-8" />
-          <span className="font-display text-sm">{L('لوحة التحكم', 'Dashboard')}</span>
+          <Logo className="h-8 text-ivory" />
+          <span className="border-s border-white/10 ps-2 font-display text-sm">{L('لوحة التحكم', 'Dashboard')}</span>
         </div>
         <button onClick={() => setMobile(true)} className="rounded-lg border border-white/10 p-2" aria-label="Menu">
           <Menu className="h-5 w-5" />

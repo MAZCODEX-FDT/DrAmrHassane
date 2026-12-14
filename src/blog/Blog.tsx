@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, CalendarDays } from 'lucide-react'
 import { useLang } from '../lib/i18n'
 import { useContent } from '../lib/store'
 import { useLivePosts, type BlogPost } from '../lib/blog'
-import { Monogram } from '../landing/Chrome'
+import { Logo } from '../landing/Chrome'
 import { Footer } from '../landing/Sections'
 
 function useMeta(title: string, description: string) {
@@ -33,10 +33,9 @@ function Shell({ children }: { children: React.ReactNode }) {
       <header className="border-b border-fg/5">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4 md:px-8">
           <Link to="/" className="flex items-center gap-3">
-            <Monogram className="h-9 w-9" />
-            <span className="leading-tight">
-              <span className="block font-display text-[15px] text-ivory">{t(c.doctorName)}</span>
-              <span className="block text-[11px] text-mist">{lang === 'ar' ? 'جراحة الأوعية والدوالي' : 'Vascular & Vein Surgery'}</span>
+            <Logo className="h-10 text-ivory" label={t(c.doctorName)} />
+            <span className="hidden border-s border-fg/10 ps-3 text-[11px] leading-tight text-mist sm:block">
+              {lang === 'ar' ? 'جراحة الأوعية والدوالي' : 'Vascular & Vein Surgery'}
             </span>
           </Link>
           <nav className="flex items-center gap-2">
