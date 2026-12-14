@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Lock } from 'lucide-react'
 import Aurora from '../components/reactbits/Aurora'
-import { Monogram } from '../landing/Chrome'
+import { Logo } from '../landing/Chrome'
 import { useL, input } from './shared'
 
 // DEMO GATE ONLY. This is not security: the passcode ships in the browser bundle.
@@ -25,7 +25,7 @@ export default function Login({ onLogin }: { onLogin: () => void }) {
         }}
         className="glass relative w-full max-w-sm rounded-[28px] p-8"
       >
-        <Monogram className="mx-auto h-14 w-14" />
+        <Logo className="mx-auto block h-16 text-ivory" />
         <h1 className="mt-5 text-center font-display text-2xl text-ivory">{L('لوحة تحكم العيادة', 'Clinic dashboard')}</h1>
         <p className="mt-1 text-center text-sm text-mist">{L('د. عمرو حسان', 'Dr. Amr Hassane')}</p>
         <label className="mt-8 grid gap-2">

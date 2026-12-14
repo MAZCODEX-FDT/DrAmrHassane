@@ -8,7 +8,7 @@ import FadeContent from '../components/reactbits/FadeContent'
 import GradientText from '../components/reactbits/GradientText'
 import ImageAccordion from '../components/ui/ImageAccordion'
 import ContainerScroll from '../components/ui/ContainerScroll'
-import { Monogram } from './Chrome'
+import { Logo, Monogram } from './Chrome'
 import { gsap, scrollToId } from '../lib/smooth'
 import { useLang } from '../lib/i18n'
 import { useContent } from '../lib/store'
@@ -449,9 +449,8 @@ export function Footer() {
     <footer className="border-t border-fg/5 px-5 pb-28 pt-14 md:px-8 md:pb-14">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 md:flex-row md:items-center">
         <div className="flex items-center gap-3">
-          <Monogram className="h-10 w-10" />
-          <div>
-            <div className="font-display text-ivory">{t(c.doctorName)}</div>
+          <div className="flex flex-col gap-4">
+            <Logo variant="full" className="h-32 text-ivory md:h-36" label={t(c.doctorName)} />
             <div className="text-xs text-mist">{lang === 'ar' ? 'جراحة الأوعية والدوالي · Eterna ميفيدا' : 'Vascular & Vein Surgery · Eterna Mivida'}</div>
           </div>
         </div>
