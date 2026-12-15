@@ -15,7 +15,7 @@ export default function Login({ onLogin }: { onLogin: () => void }) {
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-ink px-5">
       <div className="absolute inset-0 opacity-50">
-        <Aurora colorStops={['#195A5F', '#12B8B0', '#D97F6C']} amplitude={0.7} speed={0.4} brightness={0.7} />
+        <Aurora colorStops={['#162D54', '#087A7A', '#D97F6C']} amplitude={0.7} speed={0.4} brightness={0.7} />
       </div>
       <form
         onSubmit={(e) => {

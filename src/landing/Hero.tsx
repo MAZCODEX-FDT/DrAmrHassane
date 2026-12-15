@@ -26,12 +26,12 @@ function DoctorSilhouette({ label }: { label: string }) {
             <stop offset="1" stopColor="#dfe9e8" />
           </linearGradient>
           <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#F3EDE6" stopOpacity="0.9" />
-            <stop offset="1" stopColor="#F3EDE6" stopOpacity="0.55" />
+            <stop offset="0" stopColor="#F7F4DC" stopOpacity="0.9" />
+            <stop offset="1" stopColor="#F7F4DC" stopOpacity="0.55" />
           </linearGradient>
           <linearGradient id="scrub" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#195A5F" />
-            <stop offset="1" stopColor="#0f3e42" />
+            <stop offset="0" stopColor="#162D54" />
+            <stop offset="1" stopColor="#122648" />
           </linearGradient>
         </defs>
         {/* monochrome bust: an honest placeholder, not a fake face */}
@@ -40,11 +40,11 @@ function DoctorSilhouette({ label }: { label: string }) {
         <path d="M40 520 C 40 350, 100 262, 200 250 C 300 262, 360 350, 360 520 Z" fill="url(#coat)" />
         <path d="M166 256 L 200 350 L 234 256 C 222 262, 178 262, 166 256 Z" fill="url(#scrub)" />
         <path d="M166 256 L 200 350 L 150 520 M234 256 L 200 350 L 250 520" stroke="#cfdcda" strokeWidth="3" fill="none" />
-        <path d="M150 270 C 128 340, 132 392, 176 410 M250 270 C 272 340, 268 392, 224 410" stroke="#195A5F" strokeWidth="6" fill="none" strokeLinecap="round" />
-        <circle cx="200" cy="414" r="14" fill="#D97F6C" stroke="#195A5F" strokeWidth="5" />
+        <path d="M150 270 C 128 340, 132 392, 176 410 M250 270 C 272 340, 268 392, 224 410" stroke="#162D54" strokeWidth="6" fill="none" strokeLinecap="round" />
+        <circle cx="200" cy="414" r="14" fill="#D97F6C" stroke="#162D54" strokeWidth="5" />
         {/* pocket cross */}
         <g transform="translate(270 372) scale(0.22)">
-          <path d="M57 60 V18 A10.5 10.5 0 0 1 78 18 V122 A11 11 0 0 0 100 122 V82 M25 60 H155 M5 82 H130" stroke="#12B8B0" strokeWidth="11" fill="none" strokeLinecap="round" />
+          <path d="M57 60 V18 A10.5 10.5 0 0 1 78 18 V122 A11 11 0 0 0 100 122 V82 M25 60 H155 M5 82 H130" stroke="#087A7A" strokeWidth="11" fill="none" strokeLinecap="round" />
         </g>
       </svg>
       <span className="absolute bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-dashed border-white/40 bg-black/25 px-4 py-1.5 text-[11px] text-white/85 backdrop-blur">
@@ -93,9 +93,9 @@ export default function Hero({ ready }: { ready: boolean }) {
   return (
     <section ref={root} id="top" className="theme-light relative overflow-hidden bg-ink">
       {/* soft brand washes */}
-      <div className="pointer-events-none absolute -top-40 end-[-10%] h-[620px] w-[620px] rounded-full bg-[#12B8B0]/15 blur-[120px]" />
+      <div className="pointer-events-none absolute -top-40 end-[-10%] h-[620px] w-[620px] rounded-full bg-[#087A7A]/15 blur-[120px]" />
       <div className="pointer-events-none absolute bottom-[-20%] start-[-10%] h-[520px] w-[520px] rounded-full bg-[#D97F6C]/15 blur-[120px]" />
-      <div className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:radial-gradient(rgb(25_90_95/0.18)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:radial-gradient(ellipse_at_30%_40%,#000,transparent_70%)]" />
+      <div className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:radial-gradient(rgb(22_45_84/0.18)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:radial-gradient(ellipse_at_30%_40%,#000,transparent_70%)]" />
 
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-32 md:px-8 lg:min-h-[100svh] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-6 lg:pb-10 lg:pt-28">
         {/* ---------- text ---------- */}
@@ -105,7 +105,7 @@ export default function Hero({ ready }: { ready: boolean }) {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-teal" />
             </span>
-            <ShinyText text={t(c.hero.eyebrow)} color="#195A5F" shineColor="#12B8B0" speed={3} className="text-[13px] font-medium tracking-wide" />
+            <ShinyText text={t(c.hero.eyebrow)} color="#162D54" shineColor="#087A7A" speed={3} className="text-[13px] font-medium tracking-wide" />
           </div>
 
           {ready ? (
@@ -151,12 +151,12 @@ export default function Hero({ ready }: { ready: boolean }) {
         {/* ---------- doctor ---------- */}
         <div className="relative order-first mx-auto aspect-[4/5] w-full max-w-[340px] sm:max-w-[420px] lg:order-none lg:mt-10 lg:max-w-[520px]">
           {/* arch */}
-          <div className="h-arch absolute inset-x-[6%] bottom-0 top-[12%] overflow-hidden rounded-t-[999px] rounded-b-[40px] bg-[linear-gradient(170deg,#1d6a70_0%,#195A5F_45%,#0f3e42_100%)] shadow-[0_40px_80px_-30px_rgba(25,90,95,0.6)]">
+          <div className="h-arch absolute inset-x-[6%] bottom-0 top-[12%] overflow-hidden rounded-t-[999px] rounded-b-[40px] bg-[linear-gradient(170deg,#1F3D6E_0%,#162D54_45%,#122648_100%)] shadow-[0_40px_80px_-30px_rgba(22,45,84,0.6)]">
             <div className="absolute inset-0 opacity-70 mix-blend-screen">
-              <Aurora colorStops={['#195A5F', '#12B8B0', '#D97F6C']} amplitude={0.8} blend={0.7} speed={0.4} height={0.6} glow={0.6} brightness={0.9} />
+              <Aurora colorStops={['#162D54', '#087A7A', '#D97F6C']} amplitude={0.8} blend={0.7} speed={0.4} height={0.6} glow={0.6} brightness={0.9} />
             </div>
             <svg className="absolute inset-0 h-full w-full opacity-30" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M-20 380 C 80 320, 140 420, 220 360 S 360 300, 420 340" stroke="#F3EDE6" strokeWidth="1" fill="none" />
+              <path d="M-20 380 C 80 320, 140 420, 220 360 S 360 300, 420 340" stroke="#F7F4DC" strokeWidth="1" fill="none" />
               <path d="M-20 420 C 90 360, 150 460, 230 400 S 360 340, 420 380" stroke="#D97F6C" strokeWidth="1" fill="none" />
             </svg>
           </div>
@@ -173,7 +173,7 @@ export default function Hero({ ready }: { ready: boolean }) {
                   width={1200}
                   height={1319}
                   onError={() => setPhoto(false)}
-                  className="absolute bottom-0 left-1/2 h-[90%] w-auto max-w-none -translate-x-1/2 drop-shadow-[0_20px_30px_rgba(15,62,66,0.45)]"
+                  className="absolute bottom-0 left-1/2 h-[90%] w-auto max-w-none -translate-x-1/2 drop-shadow-[0_20px_30px_rgba(14,30,61,0.45)]"
                 />
               </div>
             ) : (
@@ -182,7 +182,7 @@ export default function Hero({ ready }: { ready: boolean }) {
               </div>
             )}
           </div>
-          <div className="pointer-events-none absolute inset-x-[6%] bottom-0 z-20 h-24 rounded-b-[40px] bg-gradient-to-t from-[#0f3e42] to-transparent" />
+          <div className="pointer-events-none absolute inset-x-[6%] bottom-0 z-20 h-24 rounded-b-[40px] bg-gradient-to-t from-[#122648] to-transparent" />
 
           {/* name plate */}
           <div className="absolute bottom-5 left-1/2 z-30 w-[78%] -translate-x-1/2">
@@ -199,7 +199,7 @@ export default function Hero({ ready }: { ready: boolean }) {
           {chips.map((ch, i) => (
             <div
               key={ch.e}
-              className={`h-chip glass absolute z-30 hidden items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-[13px] font-medium text-ivory opacity-0 shadow-[0_16px_40px_-16px_rgba(15,62,66,0.45)] sm:flex ${
+              className={`h-chip glass absolute z-30 hidden items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-[13px] font-medium text-ivory opacity-0 shadow-[0_16px_40px_-16px_rgba(14,30,61,0.45)] sm:flex ${
                 i === 0 ? 'start-[-8%] top-[34%]' : i === 1 ? 'end-[-6%] top-[22%]' : 'end-[-8%] top-[58%]'
               }`}
             >

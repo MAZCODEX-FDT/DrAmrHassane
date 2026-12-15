@@ -33,7 +33,7 @@ export default function AboutDoctor() {
       )
       gsap.fromTo('.ab-line', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.ab-timeline', start: 'top 75%', end: 'bottom 60%', scrub: true } })
       gsap.utils.toArray<HTMLElement>('.ab-dot').forEach((el) => {
-        gsap.fromTo(el, { scale: 0.4, backgroundColor: '#163a3d' }, { scale: 1, backgroundColor: '#D97F6C', duration: 0.5, scrollTrigger: { trigger: el, start: 'top 70%', toggleActions: 'play none none reverse' } })
+        gsap.fromTo(el, { scale: 0.4, backgroundColor: '#22406F' }, { scale: 1, backgroundColor: '#D97F6C', duration: 0.5, scrollTrigger: { trigger: el, start: 'top 70%', toggleActions: 'play none none reverse' } })
       })
       gsap.fromTo('.ab-portrait', { clipPath: 'inset(10% 10% 10% 10% round 36px)' }, {
         clipPath: 'inset(0% 0% 0% 0% round 36px)',
@@ -79,20 +79,20 @@ export default function AboutDoctor() {
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           {/* -------- portrait column -------- */}
           <aside className="lg:sticky lg:top-28 lg:self-start">
-            <div className="ab-portrait relative aspect-[4/5] overflow-hidden rounded-[36px] bg-[linear-gradient(160deg,#F3EDE6_0%,#e6d8cb_60%,#d9c3b2_100%)]">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(18,184,176,0.35),transparent_55%)]" />
-              <Monogram className="absolute -end-10 -top-6 h-64 w-auto opacity-[0.12]" color="#195A5F" />
+            <div className="ab-portrait relative aspect-[4/5] overflow-hidden rounded-[36px] bg-[linear-gradient(160deg,#F7F4DC_0%,#ECE7C8_60%,#DCD5B0_100%)]">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(8,122,122,0.35),transparent_55%)]" />
+              <Monogram className="absolute -end-10 -top-6 h-64 w-auto opacity-[0.12]" color="#162D54" />
               {photo ? (
                 <img src={PORTRAIT_SRC} alt={t(c.doctorName)} onError={() => setPhoto(false)} className="absolute inset-x-0 bottom-0 mx-auto h-[94%] w-auto object-contain object-bottom" />
               ) : (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-center">
-                  <Monogram className="h-24 w-24" color="#195A5F" />
-                  <span className="rounded-full border border-dashed border-[#195A5F]/40 px-4 py-1.5 text-xs text-[#195A5F]">
+                  <Monogram className="h-24 w-24" color="#162D54" />
+                  <span className="rounded-full border border-dashed border-[#162D54]/40 px-4 py-1.5 text-xs text-[#162D54]">
                     {ar ? '[صورة الدكتور بعد جلسة التصوير]' : '[Doctor portrait after the photo shoot]'}
                   </span>
                 </div>
               )}
-              <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-[#0f3e42]/85 p-4 text-[#F3EDE6] backdrop-blur-md">
+              <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-[#122648]/85 p-4 text-[#F7F4DC] backdrop-blur-md">
                 <Quote className="mb-2 h-5 w-5 text-[#D97F6C]" />
                 <p className="font-display text-lg leading-snug">{t(a.quote)}</p>
               </div>
@@ -130,9 +130,9 @@ export default function AboutDoctor() {
               {a.credentials.map((cr, i) => {
                 const Icon = credIcons[i % credIcons.length]
                 return (
-                  <SpotlightCard key={cr.id} spotlightColor="rgba(18,184,176,0.22)" className="ab-reveal rounded-[22px] p-5" style={spot}>
+                  <SpotlightCard key={cr.id} spotlightColor="rgba(8,122,122,0.22)" className="ab-reveal rounded-[22px] p-5" style={spot}>
                     <div className="flex items-start gap-4">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(140deg,#12B8B0,#195A5F)] text-white shadow-[0_10px_24px_-10px_rgba(18,184,176,0.7)]">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(140deg,#087A7A,#162D54)] text-white shadow-[0_10px_24px_-10px_rgba(8,122,122,0.7)]">
                         <Icon className="h-5 w-5" />
                       </span>
                       <div>
