@@ -6,19 +6,20 @@ import { gsap, getLenis, scrollToId } from '../lib/smooth'
 import { useLang, ui } from '../lib/i18n'
 import { useContent } from '../lib/store'
 
-type LogoVariant = 'name' | 'full' | 'mark'
-const LOGO_RATIO: Record<LogoVariant, string> = { name: '627 / 250', full: '627 / 522', mark: '140 / 113' }
+type LogoVariant = 'name' | 'full' | 'mark' | 'hname' | 'hfull'
+const LOGO_RATIO: Record<LogoVariant, string> = { name: '627 / 250', full: '627 / 522', mark: '140 / 113', hname: '1260 / 112', hfull: '1260 / 335' }
 
 /**
- * Official Dr. Amro Hassane logo (recoloured to the brand palette, Dec 2026).
- * The lettering follows `currentColor` (Deep Teal on light sections, Warm White on dark ones
- * via text-ivory), and the "DR." / bar / arc accents are Care Teal.
- *  - name: DR. AMRO HASSANE lockup   - full: lockup + credentials   - mark: DR. + bar
+ * Official Dr. Amro Hassane logo in its original colours (official palette, 15 Dec 2026).
+ * The lettering follows `currentColor` (white/cream on navy via text-ivory, navy on light),
+ * and the "DR." / bar / arc accents are Signature Red #E20505.
+ *  - name: stacked DR. AMRO / HASSANE   - full: stacked + credentials   - mark: DR. + bar
+ *  - hname: one-line DR. AMRO HASSANE   - hfull: one-line name + centred credentials
  */
 export function Logo({
   variant = 'name',
   className = '',
-  accent = '#12B8B0',
+  accent = '#E20505',
   label = 'Dr. Amro Hassane',
 }: {
   variant?: LogoVariant
@@ -39,7 +40,7 @@ export function Logo({
   )
 }
 
-export function Monogram({ className = '', color = '#12B8B0' }: { className?: string; color?: string }) {
+export function Monogram({ className = '', color = '#E20505' }: { className?: string; color?: string }) {
   // Compact logo mark ("DR." + bar from the official logo), used in small badges.
   return <Logo variant="mark" className={className} accent={color} />
 }
@@ -83,7 +84,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
           />
         </svg>
         <div className="pl-name text-ivory" lang={lang}>
-          <Logo className="h-20 md:h-24" label={t(content.doctorName)} />
+          <Logo variant="hfull" className="h-20 w-[301px] md:h-24 md:w-[361px]" label={t(content.doctorName)} />
         </div>
         <div className="pl-line hairline w-48 origin-center" />
       </div>
@@ -149,7 +150,7 @@ export function Nav() {
             }}
             className="flex items-center gap-3"
           >
-            <Logo className="h-10 text-ivory md:h-11" label={t(content.doctorName)} />
+            <Logo variant="hname" className="h-[18px] w-[203px] text-ivory md:h-[22px] md:w-[248px]" label={t(content.doctorName)} />
             <span className="hidden border-s border-fg/10 ps-3 text-[11px] leading-tight text-mist xl:block">
               {lang === 'ar' ? 'جراحة الأوعية والدوالي' : 'Vascular & Vein Surgery'}
             </span>
@@ -232,7 +233,7 @@ export function StickyCTA() {
   return (
     <button
       onClick={() => scrollToId('booking')}
-      className={`fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(110deg,#c4644f,#f7d9cf_45%,#D97F6C)] px-6 py-3.5 text-sm font-bold text-[#0a1d1f] shadow-[0_14px_40px_-10px_rgba(217,127,108,0.8)] transition-all duration-500 md:hidden ${
+      className={`fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(110deg,#c4644f,#f7d9cf_45%,#D97F6C)] px-6 py-3.5 text-sm font-bold text-[#162D54] shadow-[0_14px_40px_-10px_rgba(217,127,108,0.8)] transition-all duration-500 md:hidden ${
         show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-24 opacity-0'
       }`}
     >

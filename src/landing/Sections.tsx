@@ -115,7 +115,7 @@ export function Treatments() {
           <Eyebrow>{lang === 'ar' ? 'العلاجات' : 'Treatments'}</Eyebrow>
           <H2>
             {lang === 'ar' ? 'علاج على مقاس ' : 'Care tailored to '}
-            <GradientText colors={['#D97F6C', '#f7d9cf', '#5fd6cf', '#D97F6C']} animationSpeed={6} className="inline">
+            <GradientText colors={['#D97F6C', '#f7d9cf', '#A5E2E5', '#D97F6C']} animationSpeed={6} className="inline">
               {lang === 'ar' ? 'وريدك أنت' : 'your veins'}
             </GradientText>
           </H2>
@@ -164,7 +164,7 @@ export function Journey() {
         tl.fromTo('.jr-bar', { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: 4 }, 0)
         gsap.utils.toArray<HTMLElement>('.jr-step').forEach((el, i) => {
           tl.fromTo(el, { opacity: 0.25, y: 30 }, { opacity: 1, y: 0, duration: 0.6 }, i * 1)
-          tl.fromTo(el.querySelector('.jr-dot'), { scale: 0.6, backgroundColor: '#163a3d' }, { scale: 1, backgroundColor: '#D97F6C', duration: 0.4 }, i * 1)
+          tl.fromTo(el.querySelector('.jr-dot'), { scale: 0.6, backgroundColor: '#22406F' }, { scale: 1, backgroundColor: '#D97F6C', duration: 0.4 }, i * 1)
         })
       })
     },
@@ -296,7 +296,7 @@ export function Compare() {
       title: ar ? 'الحقن بالرغوة' : 'Foam injection',
       for: ar ? 'للأوردة الأصغر والشعيرات' : 'For smaller veins & threads',
       rows: ar ? ['من غير بنج', 'تحت توجيه الأشعة', 'جلسات قصيرة', 'نشاط طبيعي بعدها'] : ['No anaesthetic', 'Ultrasound guided', 'Short sessions', 'Normal activity after'],
-      accent: '#5fd6cf',
+      accent: '#A5E2E5',
     },
   ]
   return (
@@ -416,16 +416,16 @@ export function Location() {
             </div>
           </div>
         </div>
-        <div className="relative min-h-[300px] bg-[linear-gradient(135deg,#0f2729,#163a3d)]">
+        <div className="relative min-h-[300px] bg-[linear-gradient(135deg,#1B355F,#22406F)]">
           <svg className="absolute inset-0 h-full w-full opacity-30" aria-hidden="true">
             <defs>
               <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-                <path d="M32 0H0V32" fill="none" stroke="#a9c0be" strokeWidth="0.4" />
+                <path d="M32 0H0V32" fill="none" stroke="#A9B6C9" strokeWidth="0.4" />
               </pattern>
             </defs>
             <rect width="100%" height="100%" fill="url(#grid)" />
             <path d="M0 200 C 150 160, 250 260, 600 180" stroke="#D97F6C" strokeWidth="2" fill="none" opacity="0.6" />
-            <path d="M200 0 C 220 150, 180 300, 260 600" stroke="#5fd6cf" strokeWidth="1.5" fill="none" opacity="0.5" />
+            <path d="M200 0 C 220 150, 180 300, 260 600" stroke="#A5E2E5" strokeWidth="1.5" fill="none" opacity="0.5" />
           </svg>
           {/* Map of Eterna Healthcare City (a place search, so it needs no API key) */}
           <iframe
@@ -451,7 +451,7 @@ export function Footer() {
         <div className="flex items-center gap-3">
           <div className="flex flex-col gap-4">
             {/* explicit width + self-start: Safari stretches an aspect-ratio box in a flex column, which centred the masked logo */}
-            <Logo variant="full" className="h-32 w-[154px] self-start text-ivory md:h-36 md:w-[173px]" label={t(c.doctorName)} />
+            <Logo variant="hfull" className="h-20 w-[301px] self-start text-ivory md:h-24 md:w-[361px]" label={t(c.doctorName)} />
             <div className="text-xs text-mist">{lang === 'ar' ? 'جراحة الأوعية والدوالي' : 'Vascular & Vein Surgery'}</div>
             <div className="max-w-xs text-xs leading-6 text-mist/80">{t(c.address)}</div>
             <a href="https://dramrohassane.com" className="self-start text-xs text-mist hover:text-coral-2" dir="ltr">dramrohassane.com</a>

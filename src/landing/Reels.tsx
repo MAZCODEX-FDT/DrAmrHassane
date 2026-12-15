@@ -80,7 +80,7 @@ function ReelPlayer({ reel, onClose }: { reel: Reel; onClose: () => void }) {
         onClick={(e) => e.stopPropagation()}
       >
         <iframe src={embedUrl(reel.permalink)} title={reel.caption || 'Instagram reel'} className="min-h-0 w-full flex-1 border-0" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" />
-        <a href={reel.permalink} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-[#195A5F] py-3 text-sm font-medium text-white">
+        <a href={reel.permalink} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-[#162D54] py-3 text-sm font-medium text-white">
           <InstagramIcon className="h-4 w-4" />
           {ar ? 'افتح على إنستجرام' : 'Open on Instagram'}
         </a>
@@ -125,7 +125,7 @@ export function Reels() {
       <div className={`-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-4 scrollbar-thin md:mx-0 md:grid md:grid-cols-3 md:px-0`} data-lenis-prevent-horizontal>
         {feed
           ? feed.items.map((r) => (
-              <button key={r.id} onClick={() => setOpen(r)} className={`${cardBase} bg-[#0f2729] text-start`} aria-label={(ar ? 'شغّل: ' : 'Play: ') + (r.caption || 'reel')}>
+              <button key={r.id} onClick={() => setOpen(r)} className={`${cardBase} bg-[#1B355F] text-start`} aria-label={(ar ? 'شغّل: ' : 'Play: ') + (r.caption || 'reel')}>
                 <img src={`${base}${r.cover}`} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#071416]/90 via-[#071416]/15 to-transparent" />
                 <div className="absolute inset-0 flex items-center justify-center">
@@ -147,7 +147,7 @@ export function Reels() {
             ))
           : placeholders.map((r, i) => (
               <div key={r} className={`${cardBase} border border-fg/10 bg-gradient-to-b from-ink-3 to-ink`}>
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(18,184,176,0.25),transparent_60%)]" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(8,122,122,0.25),transparent_60%)]" />
                 <div className="absolute inset-0 flex items-center justify-center">
                   <span className="flex h-16 w-16 items-center justify-center rounded-full border border-fg/20 bg-fg/10 backdrop-blur">
                     <Play className="h-6 w-6 fill-ivory text-ivory" />

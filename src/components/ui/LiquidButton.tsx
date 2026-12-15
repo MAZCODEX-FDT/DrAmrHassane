@@ -11,9 +11,9 @@ export default function LiquidButton({
     'group relative isolate inline-flex items-center justify-center gap-3 overflow-hidden rounded-full px-7 py-4 text-[15px] font-semibold tracking-wide transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral'
   const look =
     variant === 'teal'
-      ? 'text-white bg-[linear-gradient(120deg,#195A5F,#12B8B0_120%)] shadow-[0_14px_40px_-12px_rgba(25,90,95,0.75),inset_0_1px_0_rgba(255,255,255,0.25)]'
+      ? 'text-white bg-[linear-gradient(120deg,#162D54,#087A7A_120%)] shadow-[0_14px_40px_-12px_rgba(22,45,84,0.75),inset_0_1px_0_rgba(255,255,255,0.25)]'
       : variant === 'gold'
-      ? 'text-[#0a1d1f] bg-[linear-gradient(110deg,#c4644f,#f7d9cf_40%,#D97F6C_60%,#a9513f)] shadow-[0_10px_40px_-10px_rgba(217,127,108,0.7),inset_0_1px_0_rgba(255,255,255,0.6)]'
+      ? 'text-[#162D54] bg-[linear-gradient(110deg,#c4644f,#f7d9cf_40%,#D97F6C_60%,#a9513f)] shadow-[0_10px_40px_-10px_rgba(217,127,108,0.7),inset_0_1px_0_rgba(255,255,255,0.6)]'
       : 'text-ivory border border-fg/15 shadow-[0_0_6px_rgba(0,0,0,0.03),0_2px_6px_rgba(0,0,0,0.08),inset_3px_3px_0.5px_-3px_rgba(255,255,255,0.5),inset_-3px_-3px_0.5px_-3px_rgba(255,255,255,0.4),inset_1px_1px_1px_-0.5px_rgba(255,255,255,0.4),inset_-1px_-1px_1px_-0.5px_rgba(255,255,255,0.4),inset_0_0_6px_6px_rgba(255,255,255,0.06),0_0_12px_rgba(0,0,0,0.15)]'
   return (
     <a className={`${base} ${look} ${className}`} {...rest}>
