@@ -35,5 +35,5 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
 }
 
 export const btn = 'inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-sm text-ivory transition hover:bg-white/[0.08]'
-export const btnPrimary = 'inline-flex items-center gap-2 rounded-xl bg-coral px-3.5 py-2 text-sm font-semibold text-ink transition hover:bg-coral-2'
-export const input = 'w-full rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-ivory outline-none placeholder:text-mist/50 focus:border-coral/50'
+export const btnPrimary = 'inline-flex items-center gap-2 rounded-xl bg-accent px-3.5 py-2 text-sm font-semibold text-ink transition hover:bg-white'
+export const input = 'w-full rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-ivory outline-none placeholder:text-mist/50 focus:border-accent/50'

@@ -30,9 +30,12 @@ export type About = {
   languages: Bi
 }
 
+export type SocialId = 'facebook' | 'instagram' | 'tiktok' | 'youtube'
+
 export type SiteContent = {
   whatsapp: string // international format without + (e.g. 2010xxxxxxxx). Empty = placeholder
   phoneDisplay: string
+  social: Record<SocialId, string> // full https:// links. Empty = the icon stays hidden
   doctorName: Bi
   doctorTitle: Bi
   doctorBio: Bi
@@ -50,7 +53,8 @@ export type SiteContent = {
 export const defaultContent: SiteContent = {
   whatsapp: '200000000000', // PLACEHOLDER: not a real number (Egyptian mobiles start with 1). Replace with the clinic WhatsApp, e.g. 2010xxxxxxxx
   phoneDisplay: '[رقم الحجز]',
-  doctorName: { ar: 'د. عمرو حسان', en: 'Dr. Amr Hassane' },
+  social: { facebook: 'https://www.facebook.com/share/1EfYkyqoCH/', instagram: 'https://www.instagram.com/dr.amro_hassane', tiktok: '', youtube: '' },
+  doctorName: { ar: 'د. عمرو حسان', en: 'Dr. Amro Hassane' },
   doctorTitle: {
     ar: 'استشاري جراحة الأوعية الدموية [اللقب بالصيغة اللي الدكتور يأكدها]',
     en: 'Vascular & Endovascular Surgeon [title to be confirmed]',

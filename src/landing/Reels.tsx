@@ -61,7 +61,7 @@ function ReelPlayer({ reel, onClose }: { reel: Reel; onClose: () => void }) {
   }, [onClose])
   return createPortal(
     <motion.div
-      className="fixed inset-0 z-[90] flex items-center justify-center bg-[#071416]/85 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[90] flex items-center justify-center bg-[#0E1E3D]/85 p-4 backdrop-blur-sm"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -114,7 +114,7 @@ export function Reels() {
           <H2>{ar ? 'إجابات في دقيقة' : 'Answers in a minute'}</H2>
         </div>
         {profile && (
-          <a href={profile} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-fg/15 px-5 py-3 text-sm text-ivory transition hover:border-coral hover:text-coral">
+          <a href={profile} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-fg/15 px-5 py-3 text-sm text-ivory transition hover:border-accent hover:text-accent">
             <InstagramIcon className="h-4 w-4" />
             <span dir="ltr">@{feed!.username}</span>
             <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
@@ -127,9 +127,9 @@ export function Reels() {
           ? feed.items.map((r) => (
               <button key={r.id} onClick={() => setOpen(r)} className={`${cardBase} bg-[#1B355F] text-start`} aria-label={(ar ? 'شغّل: ' : 'Play: ') + (r.caption || 'reel')}>
                 <img src={`${base}${r.cover}`} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#071416]/90 via-[#071416]/15 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0E1E3D]/90 via-[#0E1E3D]/15 to-transparent" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#D97F6C] shadow-lg shadow-black/30 transition group-hover:scale-110">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-teal shadow-lg shadow-black/30 transition group-hover:scale-110">
                     <Play className="h-6 w-6 translate-x-0.5 fill-white text-white" />
                   </span>
                 </div>
@@ -146,15 +146,14 @@ export function Reels() {
               </button>
             ))
           : placeholders.map((r, i) => (
-              <div key={r} className={`${cardBase} border border-fg/10 bg-gradient-to-b from-ink-3 to-ink`}>
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(8,122,122,0.25),transparent_60%)]" />
+              <div key={r} className={`${cardBase} theme-dark border border-fg/10 bg-ink`}>
                 <div className="absolute inset-0 flex items-center justify-center">
                   <span className="flex h-16 w-16 items-center justify-center rounded-full border border-fg/20 bg-fg/10 backdrop-blur">
                     <Play className="h-6 w-6 fill-ivory text-ivory" />
                   </span>
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-6">
-                  <div className="font-serif text-sm text-coral/80">Reel 0{i + 1}</div>
+                  <div className="font-latin text-sm text-accent/80">Reel 0{i + 1}</div>
                   <div className="mt-1 font-display text-xl text-ivory">{r}</div>
                   <div className="mt-2 text-xs text-mist/70">{ar ? '(الريلز هتظهر هنا تلقائي من إنستجرام)' : '(reels will appear here automatically from Instagram)'}</div>
                 </div>

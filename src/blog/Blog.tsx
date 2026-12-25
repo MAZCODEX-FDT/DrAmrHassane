@@ -36,7 +36,7 @@ function Card({ post }: { post: BlogPost }) {
   const { t } = useLang()
   const img = postImage(post)
   return (
-    <Link to={`/blog/${post.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border border-fg/10 bg-ink-2/40 transition hover:border-coral/40">
+    <Link to={`/blog/${post.slug}`} className="group flex flex-col overflow-hidden rounded-2xl border border-fg/10 bg-ink-2/40 transition hover:border-accent/40">
       {img && (
         <div className="aspect-[16/9] overflow-hidden bg-ink-2">
           <img src={img} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
@@ -46,7 +46,7 @@ function Card({ post }: { post: BlogPost }) {
       <div className="mb-3 flex items-center gap-3 text-xs text-mist">
         <span className="rounded-full bg-teal/10 px-2.5 py-1 text-teal">{t(post.category)}</span>
       </div>
-      <h2 className="font-display text-xl leading-snug text-ivory group-hover:text-coral">{t(post.title)}</h2>
+      <h2 className="font-display text-xl leading-snug text-ivory group-hover:text-accent">{t(post.title)}</h2>
       <p className="mt-3 text-sm leading-7 text-mist">{t(post.excerpt)}</p>
       </div>
     </Link>
@@ -57,7 +57,7 @@ export function BlogIndex() {
   const { lang } = useLang()
   const posts = useLivePosts()
   useMeta(
-    lang === 'ar' ? 'مقالات عن الدوالي والأوعية الدموية | د. عمرو حسان' : 'Vein & vascular articles | Dr. Amr Hassane',
+    lang === 'ar' ? 'مقالات عن الدوالي والأوعية الدموية | د. عمرو حسان' : 'Vein & vascular articles | Dr. Amro Hassane',
     lang === 'ar'
       ? 'مقالات بسيطة عن دوالي الساقين والشعيرات والقدم السكري وشرايين الرجل، وإزاي تعرف إمتى تحتاج كشف.'
       : 'Plain-language articles on varicose and spider veins, diabetic foot and leg arteries, and when to get checked.',
@@ -83,14 +83,14 @@ export function BlogArticle() {
   const { t, lang } = useLang()
   const posts = useLivePosts()
   const post = posts.find((p) => p.slug === slug)
-  useMeta(post ? `${t(post.title)} | ${lang === 'ar' ? 'د. عمرو حسان' : 'Dr. Amr Hassane'}` : lang === 'ar' ? 'المقال غير متاح' : 'Article not available', post ? t(post.excerpt) : '')
+  useMeta(post ? `${t(post.title)} | ${lang === 'ar' ? 'د. عمرو حسان' : 'Dr. Amro Hassane'}` : lang === 'ar' ? 'المقال غير متاح' : 'Article not available', post ? t(post.excerpt) : '')
   const Back = lang === 'ar' ? ArrowRight : ArrowLeft
 
   if (!post)
     return (
       <Shell>
         <h1 className="font-display text-3xl text-ivory">{lang === 'ar' ? 'المقال ده مش متاح' : 'This article is not available'}</h1>
-        <Link to="/blog" className="mt-6 inline-flex items-center gap-2 text-coral">
+        <Link to="/blog" className="mt-6 inline-flex items-center gap-2 text-accent">
           <Back className="h-4 w-4" /> {lang === 'ar' ? 'كل المقالات' : 'All articles'}
         </Link>
       </Shell>
@@ -101,7 +101,7 @@ export function BlogArticle() {
   return (
     <Shell>
       <article className="mx-auto max-w-3xl">
-        <Link to="/blog" className="mb-8 inline-flex items-center gap-2 text-sm text-mist hover:text-coral">
+        <Link to="/blog" className="mb-8 inline-flex items-center gap-2 text-sm text-mist hover:text-accent">
           <Back className="h-4 w-4" /> {lang === 'ar' ? 'كل المقالات' : 'All articles'}
         </Link>
         <div className="mb-4 flex items-center gap-3 text-xs text-mist">
@@ -119,7 +119,7 @@ export function BlogArticle() {
               </p>
             ))}
         </div>
-        <div className="mt-10 rounded-2xl border border-coral/20 bg-coral/[0.06] p-6">
+        <div className="mt-10 rounded-2xl border border-accent/20 bg-accent/[0.06] p-6">
           <p className="text-ivory">{lang === 'ar' ? 'عندك أعراض شبه دي؟ الكشف والدوبلر بيوضحوا الصورة.' : 'Have similar symptoms? An examination and duplex scan give a clear answer.'}</p>
           <Link to="/#booking" className="mt-4 inline-flex rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal">
             {lang === 'ar' ? 'احجز استشارة' : 'Book a consultation'}

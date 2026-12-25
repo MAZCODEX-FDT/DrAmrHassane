@@ -57,11 +57,10 @@ export default function Booking() {
   }
 
   const field =
-    'w-full rounded-2xl border border-fg/10 bg-fg/[0.03] px-4 py-3.5 text-ivory placeholder:text-mist/50 outline-none transition focus:border-coral/60 focus:bg-fg/[0.05]'
+    'w-full rounded-2xl border border-fg/10 bg-fg/[0.03] px-4 py-3.5 text-ivory placeholder:text-mist/50 outline-none transition focus:border-accent/60 focus:bg-fg/[0.05]'
 
   return (
     <section id="booking" className="relative mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
-      <div className="absolute inset-x-10 top-20 -z-10 h-80 rounded-full bg-coral/10 blur-[120px]" />
       <div className="grid gap-12 md:grid-cols-[1fr_1.1fr]">
         <div>
           <Eyebrow>{ar ? 'الحجز' : 'Booking'}</Eyebrow>
@@ -82,7 +81,7 @@ export default function Booking() {
             {!c.whatsapp && <span className="text-xs font-normal text-mist">{ar ? '[الرقم]' : '[number]'}</span>}
           </a>
           <div className="mt-10 flex items-center gap-3 text-sm text-mist">
-            <Lock className="h-4 w-4 text-coral" />
+            <Lock className="h-4 w-4 text-accent" />
             {ar ? 'بياناتك سرية ومش بتتشارك مع أي جهة.' : 'Your details are confidential and never shared.'}
           </div>
         </div>
@@ -93,7 +92,7 @@ export default function Booking() {
               <CheckCircle2 className="h-14 w-14 text-teal-2" />
               <h3 className="mt-6 font-display text-3xl text-ivory">{ar ? 'كمّل على واتساب' : 'Continue on WhatsApp'}</h3>
               <p className="mt-3 max-w-sm text-mist">{ar ? 'فتحنا واتساب ورسالتك جاهزة، دوس إرسال علشان توصل للعيادة ونأكد معاك الميعاد.' : 'WhatsApp is open with your message ready. Tap send so it reaches the clinic and we can confirm your appointment.'}</p>
-              <button onClick={() => { setSent(false); setForm({ ...form, name: '', phone: '', message: '' }) }} className="mt-8 text-sm text-coral underline-offset-4 hover:underline">
+              <button onClick={() => { setSent(false); setForm({ ...form, name: '', phone: '', message: '' }) }} className="mt-8 text-sm text-accent underline-offset-4 hover:underline">
                 {ar ? 'طلب جديد' : 'New request'}
               </button>
             </div>
@@ -128,7 +127,7 @@ export default function Booking() {
                         key={id}
                         onClick={() => setForm({ ...form, preferredDay: id })}
                         className={`rounded-2xl border px-2 py-3.5 text-sm transition ${
-                          form.preferredDay === id ? 'border-coral bg-coral/15 text-coral-2' : 'border-fg/10 text-ivory/80 hover:border-fg/25'
+                          form.preferredDay === id ? 'border-accent bg-accent/15 text-accent' : 'border-fg/10 text-ivory/80 hover:border-fg/25'
                         }`}
                       >
                         {label}
@@ -142,11 +141,11 @@ export default function Booking() {
                 <textarea value={form.message} onChange={set('message')} rows={3} className={field} />
               </label>
               {noNumber && (
-                <p className="rounded-2xl border border-coral/30 bg-coral/10 px-4 py-3 text-sm text-coral-2">
+                <p className="rounded-2xl border border-accent/30 bg-accent/10 px-4 py-3 text-sm text-accent">
                   {ar ? 'رقم واتساب العيادة لسه متضافش. جرّب تاني قريب.' : 'The clinic WhatsApp number has not been added yet. Please try again soon.'}
                 </p>
               )}
-              <button type="submit" className="mt-2 rounded-full bg-[linear-gradient(110deg,#c4644f,#f7d9cf_45%,#D97F6C)] px-6 py-4 font-bold text-ink shadow-[0_14px_40px_-12px_rgba(217,127,108,0.7)] transition hover:brightness-105">
+              <button type="submit" className="mt-2 rounded-full bg-accent px-6 py-4 font-bold text-navy transition hover:bg-ivory">
                 {t(c.hero.cta)}
               </button>
             </form>

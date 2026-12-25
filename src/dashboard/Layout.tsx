@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { NavLink, Outlet, Link, useLocation } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { PenSquare, Settings, Newspaper, ExternalLink, PanelRightClose, PanelLeftClose, LogOut, Menu, X } from 'lucide-react'
-import { Logo, Monogram } from '../landing/Chrome'
+import { Logo } from '../landing/Chrome'
 import { useLang } from '../lib/i18n'
 import { useL } from './shared'
 
@@ -35,8 +35,8 @@ export default function DashLayout({ onLogout }: { onLogout: () => void }) {
         >
           {({ isActive }) => (
             <>
-              {isActive && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-xl border border-coral/20 bg-coral/[0.08]" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
-              <it.icon className={`relative h-[18px] w-[18px] shrink-0 ${isActive ? 'text-coral-2' : ''}`} />
+              {isActive && <motion.span layoutId="nav-active" className="absolute inset-0 rounded-xl border border-accent/20 bg-accent/[0.08]" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
+              <it.icon className={`relative h-[18px] w-[18px] shrink-0 ${isActive ? 'text-accent' : ''}`} />
               {!collapsed && <span className="relative flex-1 truncate">{it.label}</span>}
             </>
           )}
@@ -73,10 +73,10 @@ export default function DashLayout({ onLogout }: { onLogout: () => void }) {
         <div className="mb-6 flex items-center justify-between gap-2 px-1 pt-2">
           <div className="flex items-center gap-3 overflow-hidden">
             {collapsed ? (
-              <Monogram className="h-9 w-9 shrink-0" />
+              <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="h-9 w-9 shrink-0" />
             ) : (
               <div className="leading-tight">
-                <Logo className="h-9 text-ivory" />
+                <Logo className="w-[170px] text-ivory" />
                 <div className="mt-1.5 text-[11px] text-mist">{L('لوحة التحكم', 'Clinic dashboard')}</div>
               </div>
             )}
@@ -92,7 +92,7 @@ export default function DashLayout({ onLogout }: { onLogout: () => void }) {
       {/* mobile top bar + drawer */}
       <div className="fixed inset-x-0 top-0 z-40 flex items-center justify-between border-b border-white/5 bg-ink/90 px-4 py-3 backdrop-blur md:hidden">
         <div className="flex items-center gap-2">
-          <Logo className="h-8 text-ivory" />
+          <Logo className="w-[170px] text-ivory" />
           <span className="border-s border-white/10 ps-2 font-display text-sm">{L('لوحة التحكم', 'Dashboard')}</span>
         </div>
         <button onClick={() => setMobile(true)} className="rounded-lg border border-white/10 p-2" aria-label="Menu">
@@ -113,8 +113,8 @@ export default function DashLayout({ onLogout }: { onLogout: () => void }) {
       )}
 
       <main className="min-w-0 flex-1 px-4 pb-10 pt-20 md:px-8 md:pt-8">
-        <div className="mb-6 flex items-center gap-2 rounded-xl border border-coral/20 bg-coral/[0.06] px-4 py-2.5 text-xs text-coral-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-coral" />
+        <div className="mb-6 flex items-center gap-2 rounded-xl border border-accent/20 bg-accent/[0.06] px-4 py-2.5 text-xs text-accent">
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           {L(
             'معاينة: التعديلات هنا بتتحفظ في المتصفح ده بس. علشان تظهر لكل الزوار لازم تتنشر على الموقع.',
             'Preview: edits here are saved in this browser only. To show them to every visitor they need to be published to the site.',

@@ -133,7 +133,7 @@ export default function BlogAdmin() {
 
       <div className="mb-4 flex flex-wrap gap-2">
         {(['all', 'live', 'draft'] as const).map((f) => (
-          <button key={f} onClick={() => setFilter(f)} className={`${btn} ${filter === f ? 'border-coral/40 text-coral-2' : ''}`}>
+          <button key={f} onClick={() => setFilter(f)} className={`${btn} ${filter === f ? 'border-accent/40 text-accent' : ''}`}>
             {f === 'all' ? `${L('الكل', 'All')} (${posts.length})` : `${label[f]} (${count(f)})`}
           </button>
         ))}

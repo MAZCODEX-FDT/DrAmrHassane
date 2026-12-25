@@ -48,7 +48,7 @@ export default function Landing() {
           <Journey />
           <PlanShowcase />
           <Compare />
-          <div className="theme-dark surface-teal">
+          <div className="theme-dark bg-ink">
             <Experience />
           </div>
           <Reels />

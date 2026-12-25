@@ -5,28 +5,28 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Plus, Check, Clock, MapPin, ShieldCheck, Sparkles, FileText, Stethoscope, Waves, MessageCircle, Building2 } from 'lucide-react'
 import SpotlightCard from '../components/reactbits/SpotlightCard'
 import FadeContent from '../components/reactbits/FadeContent'
-import GradientText from '../components/reactbits/GradientText'
 import ImageAccordion from '../components/ui/ImageAccordion'
 import ContainerScroll from '../components/ui/ContainerScroll'
-import { Logo, Monogram } from './Chrome'
+import { Logo } from './Chrome'
 import { gsap, scrollToId } from '../lib/smooth'
 import { useLang } from '../lib/i18n'
 import { useContent } from '../lib/store'
+import { socialNetworks } from './social'
 import type { Bi } from '../lib/content'
 
 const spot = { "--spotlight-card-surface": "var(--color-ink-2)" } as React.CSSProperties
 
 export function Eyebrow({ children, center }: { children: ReactNode; center?: boolean }) {
   return (
-    <div className={`mb-5 flex items-center gap-3 text-[13px] tracking-[0.18em] text-coral ${center ? 'justify-center' : ''}`}>
-      <span className="h-px w-8 bg-coral/60" />
+    <div className={`mb-5 flex items-center gap-3 text-[13px] tracking-[0.18em] text-accent ${center ? 'justify-center' : ''}`}>
+      <span className="h-px w-8 bg-accent/60" />
       <span className="uppercase">{children}</span>
     </div>
   )
 }
 
 export function H2({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <h2 className={`font-display text-[clamp(2.2rem,5vw,4rem)] leading-[1.1] text-ivory ${className}`}>{children}</h2>
+  return <h2 className={`font-display text-[clamp(2.1rem,4.4vw,3.4rem)] leading-[1.1] text-ivory ${className}`}>{children}</h2>
 }
 
 /* ---------------- Marquee (21st.dev "Logo Cloud" style) ---------------- */
@@ -43,7 +43,7 @@ export function Marquee() {
         {row.map((x, i) => (
           <span key={i} className="flex items-center gap-12 whitespace-nowrap font-display text-xl text-ivory/50">
             {x}
-            <span className="text-coral/60">✦</span>
+            <span className="text-accent/60">✦</span>
           </span>
         ))}
       </div>
@@ -71,9 +71,9 @@ export function Concern() {
     { scope: root, dependencies: [lang], revertOnUpdate: true },
   )
   return (
-    <section ref={root} className="relative mx-auto max-w-5xl px-5 py-28 md:px-8 md:py-40">
+    <section ref={root} className="relative mx-auto max-w-5xl px-5 py-20 md:px-8 md:py-28">
       <Eyebrow>{lang === 'ar' ? 'هل هي خطيرة؟' : 'Is it serious?'}</Eyebrow>
-      <p className="cr-text font-display text-[clamp(1.7rem,3.6vw,3rem)] leading-[1.45] text-ivory">
+      <p className="cr-text font-display font-medium text-[clamp(1.7rem,3.6vw,3rem)] leading-[1.45] text-ivory">
         {t(text)
           .split(' ')
           .map((w, i) => (
@@ -89,10 +89,10 @@ export function Concern() {
           { ar: 'وريد ناشف وبيوجع أو تورم مفاجئ', en: 'A hard, painful vein or sudden swelling' },
         ].map((x, i) => (
           <FadeContent key={i} blur duration={0.9} delay={i * 0.1}>
-            <div className="flex items-start gap-3 rounded-2xl border border-[#f2b46b]/25 bg-[#f2b46b]/[0.05] p-5">
-              <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#f2b46b]" />
+            <div className="flex items-start gap-3 rounded-2xl border border-red/25 bg-red/[0.04] p-5">
+              <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-red" />
               <p className="text-[15px] leading-7 text-ivory/90">
-                <span className="block text-xs text-[#f6cc94]">{lang === 'ar' ? 'لازم تتشاف لو:' : 'See a specialist if:'}</span>
+                <span className="block text-xs font-medium text-red">{lang === 'ar' ? 'لازم تتشاف لو:' : 'See a specialist if:'}</span>
                 {t(x)}
               </p>
             </div>
@@ -115,9 +115,7 @@ export function Treatments() {
           <Eyebrow>{lang === 'ar' ? 'العلاجات' : 'Treatments'}</Eyebrow>
           <H2>
             {lang === 'ar' ? 'علاج على مقاس ' : 'Care tailored to '}
-            <GradientText colors={['#D97F6C', '#f7d9cf', '#A5E2E5', '#D97F6C']} animationSpeed={6} className="inline">
-              {lang === 'ar' ? 'وريدك أنت' : 'your veins'}
-            </GradientText>
+            <span className="text-accent">{lang === 'ar' ? 'وريدك أنت' : 'your veins'}</span>
           </H2>
         </div>
         <p className="max-w-md text-mist">
@@ -134,7 +132,7 @@ export function Treatments() {
               e.stopPropagation()
               scrollToId('booking')
             }}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-ivory px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-coral-2"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-ivory px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-accent"
           >
             {lang === 'ar' ? 'احجز استشارة' : 'Book a consultation'}
           </span>
@@ -144,7 +142,7 @@ export function Treatments() {
   )
 }
 
-/* ---------------- Journey: pinned 4 steps ---------------- */
+/* ---------------- Journey: 4 steps ---------------- */
 export function Journey() {
   const { t, lang } = useLang()
   const root = useRef<HTMLElement>(null)
@@ -157,32 +155,33 @@ export function Journey() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
-      mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
+      mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+        // the steps light up while the section scrolls by, finishing before it reaches the middle of the screen
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: root.current, start: 'top top', end: '+=1800', pin: true, scrub: 0.8 },
+          scrollTrigger: { trigger: '.jr-steps', start: 'top 85%', end: 'top 40%', scrub: 0.8 },
         })
         tl.fromTo('.jr-bar', { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: 4 }, 0)
         gsap.utils.toArray<HTMLElement>('.jr-step').forEach((el, i) => {
-          tl.fromTo(el, { opacity: 0.25, y: 30 }, { opacity: 1, y: 0, duration: 0.6 }, i * 1)
-          tl.fromTo(el.querySelector('.jr-dot'), { scale: 0.6, backgroundColor: '#22406F' }, { scale: 1, backgroundColor: '#D97F6C', duration: 0.4 }, i * 1)
+          tl.fromTo(el, { opacity: 0.25, y: 30 }, { opacity: 1, y: 0, duration: 0.6 }, i)
+          tl.fromTo(el.querySelector('.jr-dot'), { scale: 0.6 }, { scale: 1, duration: 0.4 }, i)
         })
       })
     },
     { scope: root },
   )
   return (
-    <section id="journey" ref={root} className="relative flex min-h-[100svh] items-center overflow-hidden bg-ink-2/40 py-24">
-      <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
+    <section id="journey" ref={root} className="relative overflow-hidden bg-ink-2/40 py-20 md:py-24">
+      <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
         <Eyebrow>{lang === 'ar' ? 'رحلة الكشف' : 'Your visit'}</Eyebrow>
         <H2 className="max-w-3xl">{lang === 'ar' ? 'الكشف في ٤ خطوات، وتخرج بخطة واضحة' : 'Four steps, and you leave with a clear plan'}</H2>
-        <div className="relative mt-20">
+        <div className="jr-steps relative mt-12 md:mt-14">
           <div className="absolute inset-x-0 top-[22px] hidden h-px bg-fg/10 md:block" />
-          <div className="jr-bar absolute inset-x-0 top-[22px] hidden h-px origin-[var(--o)] bg-gradient-to-l from-coral to-teal-2 md:block" style={{ ['--o' as string]: lang === 'ar' ? 'right' : 'left' }} />
+          <div className="jr-bar absolute inset-x-0 top-[22px] hidden h-px origin-left bg-teal md:block rtl:origin-right" />
           <ol className="grid gap-10 md:grid-cols-4 md:gap-6">
             {steps.map((s, i) => (
               <li key={i} className="jr-step relative">
-                <div className="jr-dot relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-coral/40 bg-ink-3 text-ivory">{s.icon}</div>
-                <div className="mt-6 font-serif text-sm text-coral/80">0{i + 1}</div>
+                <div className="jr-dot relative z-10 flex h-11 w-11 items-center justify-center rounded-full bg-teal text-white">{s.icon}</div>
+                <div className="mt-6 font-latin text-sm text-accent/80">0{i + 1}</div>
                 <h3 className="mt-1 font-display text-2xl text-ivory">{t(s.title)}</h3>
                 <p className="mt-2 text-[15px] leading-7 text-mist">{t(s.body)}</p>
               </li>
@@ -208,7 +207,7 @@ export function PlanShowcase() {
             <H2>
               {ar ? 'مفيش مفاجآت.' : 'No surprises.'}
               <br />
-              <span className="text-coral-grad">{ar ? 'كل حاجة مكتوبة قدامك.' : 'Everything in writing.'}</span>
+              <span className="text-accent">{ar ? 'كل حاجة مكتوبة قدامك.' : 'Everything in writing.'}</span>
             </H2>
           </>
         }
@@ -217,10 +216,9 @@ export function PlanShowcase() {
           <div className="border-b border-fg/5 p-6 md:border-b-0 md:border-e md:p-10">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <Monogram className="h-10 w-10" />
                 <div>
-                  <div className="font-display text-lg text-ivory">{ar ? c.doctorName.ar : c.doctorName.en}</div>
-                  <div className="text-xs text-mist">{ar ? 'خطة علاج · نموذج توضيحي' : 'Treatment plan · Sample'}</div>
+                  <Logo className="w-[190px] text-ivory sm:w-[230px]" label={ar ? c.doctorName.ar : c.doctorName.en} />
+                  <div className="mt-2 text-xs text-mist">{ar ? 'خطة علاج · نموذج توضيحي' : 'Treatment plan · Sample'}</div>
                 </div>
               </div>
               <span className="rounded-full border border-teal-2/30 bg-teal/10 px-3 py-1 text-xs text-teal-2">{ar ? 'نموذج' : 'Sample'}</span>
@@ -239,8 +237,8 @@ export function PlanShowcase() {
                 </div>
               ))}
             </dl>
-            <div className="mt-8 rounded-2xl border border-coral/20 bg-coral/[0.06] p-5">
-              <div className="text-xs text-coral-2">{ar ? 'الاختيار المقترح' : 'Recommended option'}</div>
+            <div className="mt-8 rounded-2xl border border-accent/20 bg-accent/[0.06] p-5">
+              <div className="text-xs text-accent">{ar ? 'الاختيار المقترح' : 'Recommended option'}</div>
               <div className="mt-1 font-display text-2xl text-ivory">{ar ? 'ليزر للوريد الرئيسي + رغوة للفروع' : 'Laser for the main vein + foam for branches'}</div>
             </div>
           </div>
@@ -266,7 +264,7 @@ export function PlanShowcase() {
                 [ar ? 'التكلفة' : 'Cost', ar ? 'في الكشف' : 'At visit'],
               ].map(([k, v]) => (
                 <div key={k} className="rounded-xl border border-fg/5 bg-fg/[0.02] p-3">
-                  <div className="font-serif text-xl text-ivory">{v}</div>
+                  <div className="font-latin text-xl text-ivory">{v}</div>
                   <div className="mt-1 text-[11px] text-mist">{k}</div>
                 </div>
               ))}
@@ -290,13 +288,13 @@ export function Compare() {
       title: ar ? 'الليزر' : 'Laser',
       for: ar ? 'للوريد الرئيسي' : 'For the main vein',
       rows: ar ? ['بنج موضعي', 'من غير جرح جراحي', 'المرواح في نفس اليوم', 'جلسة واحدة غالباً'] : ['Local anaesthetic', 'No surgical incision', 'Home the same day', 'Usually one session'],
-      accent: '#D97F6C',
+      accent: '#087A7A',
     },
     {
       title: ar ? 'الحقن بالرغوة' : 'Foam injection',
       for: ar ? 'للأوردة الأصغر والشعيرات' : 'For smaller veins & threads',
       rows: ar ? ['من غير بنج', 'تحت توجيه الأشعة', 'جلسات قصيرة', 'نشاط طبيعي بعدها'] : ['No anaesthetic', 'Ultrasound guided', 'Short sessions', 'Normal activity after'],
-      accent: '#A5E2E5',
+      accent: '#162D54',
     },
   ]
   return (
@@ -345,8 +343,8 @@ export function Experience() {
       <H2 className="mb-12 max-w-3xl">{ar ? 'رعاية بمستوى يليق بحضرتك' : 'Care at the standard you expect'}</H2>
       <div className="grid gap-4 md:grid-cols-3">
         {items.map((it) => (
-          <SpotlightCard key={it.t} spotlightColor="rgba(217,127,108,0.22)" className={`rounded-[24px] p-7 ${it.span}`} style={spot}>
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-coral/25 bg-coral/10 text-coral-2">{it.icon}</div>
+          <SpotlightCard key={it.t} spotlightColor="rgba(165,226,229,0.22)" className={`rounded-[24px] p-7 ${it.span}`} style={spot}>
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-accent/25 bg-accent/10 text-accent">{it.icon}</div>
             <h3 className="mt-6 font-display text-2xl text-ivory">{it.t}</h3>
             <p className="mt-2 text-mist">{it.d}</p>
           </SpotlightCard>
@@ -375,7 +373,7 @@ export function Faq() {
             <div key={f.id}>
               <button onClick={() => setOpen(on ? null : f.id)} className="flex w-full items-center justify-between gap-6 py-6 text-start" aria-expanded={on}>
                 <span className="font-display text-xl text-ivory md:text-2xl">{t(f.q)}</span>
-                <Plus className={`h-5 w-5 shrink-0 text-coral transition-transform duration-500 ${on ? 'rotate-45' : ''}`} />
+                <Plus className={`h-5 w-5 shrink-0 text-accent transition-transform duration-500 ${on ? 'rotate-45' : ''}`} />
               </button>
               <AnimatePresence initial={false}>
                 {on && (
@@ -403,20 +401,20 @@ export function Location() {
           <Eyebrow>{lang === 'ar' ? 'العنوان والمواعيد' : 'Location & hours'}</Eyebrow>
           <div className="space-y-6">
             <div className="flex gap-4">
-              <MapPin className="mt-1 h-5 w-5 shrink-0 text-coral" />
+              <MapPin className="mt-1 h-5 w-5 shrink-0 text-accent" />
               <p className="text-lg text-ivory">{t(c.address)}</p>
             </div>
             <div className="flex gap-4">
-              <Clock className="mt-1 h-5 w-5 shrink-0 text-coral" />
+              <Clock className="mt-1 h-5 w-5 shrink-0 text-accent" />
               <p className="text-lg text-ivory">{t(c.hours)}</p>
             </div>
             <div className="flex gap-4">
-              <MessageCircle className="mt-1 h-5 w-5 shrink-0 text-coral" />
+              <MessageCircle className="mt-1 h-5 w-5 shrink-0 text-accent" />
               <p className="text-lg text-ivory" dir="ltr">{c.phoneDisplay}</p>
             </div>
           </div>
         </div>
-        <div className="relative min-h-[300px] bg-[linear-gradient(135deg,#1B355F,#22406F)]">
+        <div className="relative min-h-[300px] bg-navy">
           <svg className="absolute inset-0 h-full w-full opacity-30" aria-hidden="true">
             <defs>
               <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
@@ -424,7 +422,7 @@ export function Location() {
               </pattern>
             </defs>
             <rect width="100%" height="100%" fill="url(#grid)" />
-            <path d="M0 200 C 150 160, 250 260, 600 180" stroke="#D97F6C" strokeWidth="2" fill="none" opacity="0.6" />
+            <path d="M0 200 C 150 160, 250 260, 600 180" stroke="#E20505" strokeWidth="2" fill="none" opacity="0.6" />
             <path d="M200 0 C 220 150, 180 300, 260 600" stroke="#A5E2E5" strokeWidth="1.5" fill="none" opacity="0.5" />
           </svg>
           {/* Map of Eterna Healthcare City (a place search, so it needs no API key) */}
@@ -442,6 +440,24 @@ export function Location() {
   )
 }
 
+/** Linked icons for the accounts that have a URL in the site content; nothing shows until one is set. */
+function SocialLinks() {
+  const { social } = useContent()
+  const links = socialNetworks.filter((n) => /^https:\/\//.test(social[n.id]))
+  if (!links.length) return null
+  return (
+    <ul className="flex gap-2">
+      {links.map((n) => (
+        <li key={n.id}>
+          <a href={social[n.id]} target="_blank" rel="noopener noreferrer" aria-label={n.label} className="flex h-11 w-11 items-center justify-center rounded-full border border-fg/20 text-ivory transition hover:border-accent hover:bg-accent hover:text-ink">
+            <n.Icon className="h-5 w-5" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function Footer() {
   const { t, lang } = useLang()
   const c = useContent()
@@ -451,10 +467,10 @@ export function Footer() {
         <div className="flex items-center gap-3">
           <div className="flex flex-col gap-4">
             {/* explicit width + self-start: Safari stretches an aspect-ratio box in a flex column, which centred the masked logo */}
-            <Logo variant="hfull" className="h-20 w-[301px] self-start text-ivory md:h-24 md:w-[361px]" label={t(c.doctorName)} />
+            <Logo variant="hfull" className="w-[301px] self-start text-ivory md:w-[361px]" label={t(c.doctorName)} />
             <div className="text-xs text-mist">{lang === 'ar' ? 'جراحة الأوعية والدوالي' : 'Vascular & Vein Surgery'}</div>
             <div className="max-w-xs text-xs leading-6 text-mist/80">{t(c.address)}</div>
-            <a href="https://dramrohassane.com" className="self-start text-xs text-mist hover:text-coral-2" dir="ltr">dramrohassane.com</a>
+            <SocialLinks />
           </div>
         </div>
         <p className="max-w-md text-xs leading-6 text-mist/70">
@@ -463,12 +479,12 @@ export function Footer() {
             : 'Information on this site is educational and not a substitute for a consultation. Diagnosis and treatment are decided by the doctor after examination.'}
         </p>
         <div className="flex items-center gap-4 text-xs text-mist/50">
-          <Link to="/blog" className="text-mist hover:text-coral-2">{lang === 'ar' ? 'المقالات' : 'Articles'}</Link>
+          <Link to="/blog" className="text-mist hover:text-accent">{lang === 'ar' ? 'المقالات' : 'Articles'}</Link>
           <span>© {new Date().getFullYear()}</span>
         </div>
       </div>
       <div className="mx-auto mt-10 max-w-6xl border-t border-fg/5 pt-6 text-center text-xs text-mist/60" dir="ltr">
-        Developed by <a href="https://mazcodex.com" target="_blank" rel="noopener" className="font-semibold tracking-wide text-mist underline-offset-4 transition-colors hover:text-coral-2 hover:underline">MAZCODEX</a>
+        Developed by <a href="https://mazcodex.com" target="_blank" rel="noopener" className="font-semibold tracking-wide text-mist underline-offset-4 transition-colors hover:text-accent hover:underline">MAZCODEX</a>
       </div>
     </footer>
   )

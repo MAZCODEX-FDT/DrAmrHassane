@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=El+Messiri:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 @import 'tailwindcss';
 @import 'lenis/dist/lenis.css';
 
@@ -9,17 +9,20 @@
   --color-navy: #162D54;
   --color-teal: #087A7A;
   --color-teal-2: #A5E2E5;
-  --color-coral: #D97F6C;
+  --color-accent: #A5E2E5;
+  --color-red: #E20505;
+  --color-coral: #D97F6C; /* only in the treatments accordion artwork */
   --color-coral-2: #f0c2b6;
   --color-ivory: #F7F4DC;
   --color-mist: #A9B6C9;
   --color-line: rgb(255 255 255 / 0.08);
   --color-fg: #ffffff;
 
-  --font-sans: 'Tajawal', 'Manrope', system-ui, sans-serif;
-  --font-display: 'El Messiri', 'Cormorant Garamond', serif;
-  --font-latin: 'Manrope', 'Tajawal', system-ui, sans-serif;
-  --font-serif: 'Cormorant Garamond', 'El Messiri', serif;
+  /* Brand identity fonts: IBM Plex Sans Arabic and Helvetica Neue. Helvetica Neue is licensed,
+     so it is used where the device has it (Apple) and Inter stands in elsewhere. */
+  --font-sans: 'IBM Plex Sans Arabic', 'Helvetica Neue', 'Inter', system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --font-latin: 'Helvetica Neue', 'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif;
 }
 
 :root {
@@ -43,18 +46,25 @@ html[lang='en'] body {
   font-family: var(--font-latin);
 }
 
-html[lang='en'] .font-display {
-  font-family: var(--font-serif);
-  letter-spacing: -0.01em;
+@layer base {
+  .font-display {
+    font-weight: 600;
+  }
 }
 
-.font-serif {
-  font-variant-numeric: lining-nums;
+html[lang='en'] .font-display {
+  font-family: var(--font-latin);
+  letter-spacing: -0.02em;
+}
+
+/* letter-spacing breaks the joins between Arabic letters */
+html[lang='ar'] [class*='tracking-'] {
+  letter-spacing: 0;
 }
 
 ::selection {
-  background: var(--color-coral);
-  color: var(--color-ink);
+  background: #A5E2E5;
+  color: #162D54;
 }
 
 /* Subtle film grain over the whole landing page */
@@ -69,18 +79,8 @@ html[lang='en'] .font-display {
 }
 
 .hairline {
-  background: linear-gradient(90deg, transparent, rgb(217 127 108 / 0.5), transparent);
+  background: rgb(8 122 122 / 0.35);
   height: 1px;
-}
-
-.text-coral-grad {
-  background: var(--grad-coral);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 
 .glass {
@@ -95,7 +95,6 @@ html[lang='en'] .font-display {
    so a section can flip between the light and dark palette by class. */
 :root,
 .theme-dark {
-  --grad-coral: linear-gradient(100deg, #c4644f 0%, #f7d9cf 45%, #D97F6C 70%, #9c4a3a 100%);
   --glass-bg: rgb(22 45 84 / 0.6);
   --glass-border: rgb(255 255 255 / 0.08);
 }
@@ -104,8 +103,7 @@ html[lang='en'] .font-display {
   --color-ink-2: #1B355F;
   --color-ink-3: #22406F;
   --color-teal-2: #A5E2E5;
-  --color-coral: #D97F6C;
-  --color-coral-2: #f0c2b6;
+  --color-accent: #A5E2E5;
   --color-ivory: #F7F4DC;
   --color-mist: #A9B6C9;
   --color-fg: #ffffff;
@@ -117,28 +115,15 @@ html[lang='en'] .font-display {
   --color-ink-2: #F7F4DC;
   --color-ink-3: #ECE7C8;
   --color-teal-2: #087A7A;
-  --color-coral: #C56650;
-  --color-coral-2: #A9533F;
+  --color-accent: #087A7A;
   --color-ivory: #162D54;
   --color-mist: #55627A;
   --color-fg: #162D54;
-  --grad-coral: linear-gradient(100deg, #162D54 0%, #087A7A 45%, #D97F6C 85%);
-  --glass-bg: rgb(251 250 240 / 0.72);
+  --glass-bg: rgb(251 250 240 / 0.94);
   --glass-border: rgb(22 45 84 / 0.12);
   color: var(--color-ivory);
   color-scheme: light;
 }
-.theme-light ::selection {
-  color: #fff;
-}
-/* Navy brand surface for rich dark sections */
-.surface-teal {
-  background:
-    radial-gradient(1200px 600px at 85% -10%, rgb(8 122 122 / 0.32), transparent 60%),
-    radial-gradient(900px 500px at 0% 110%, rgb(217 127 108 / 0.14), transparent 60%),
-    linear-gradient(180deg, #1B355F 0%, #122648 100%);
-}
-
 /* Dashboard uses a lighter neutral surface system */
 .dash {
   color-scheme: dark;
