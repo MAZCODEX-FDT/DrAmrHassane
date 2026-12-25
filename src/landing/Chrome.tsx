@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { useGSAP } from '@gsap/react'
 import { Menu, X, MessageCircle } from 'lucide-react'
-import { gsap, getLenis, scrollToId } from '../lib/smooth'
+import { getLenis, scrollToId } from '../lib/smooth'
 import { useLang, ui } from '../lib/i18n'
 import { useContent } from '../lib/store'
 
@@ -43,53 +42,6 @@ export function Logo({
 export function Monogram({ className = '', color = '#E20505' }: { className?: string; color?: string }) {
   // Compact logo mark ("DR." + bar from the official logo), used in small badges.
   return <Logo variant="mark" className={className} accent={color} />
-}
-
-export function Preloader({ onDone }: { onDone: () => void }) {
-  const root = useRef<HTMLDivElement>(null)
-  const { t, lang } = useLang()
-  const content = useContent()
-
-  useGSAP(
-    () => {
-      getLenis()?.stop()
-      const tl = gsap.timeline({
-        defaults: { ease: 'power3.inOut' },
-        onComplete: () => {
-          getLenis()?.start()
-          onDone()
-        },
-      })
-      tl.fromTo('.pl-path', { strokeDashoffset: 600 }, { strokeDashoffset: 0, duration: 1.4 })
-        .fromTo('.pl-name', { opacity: 0, y: 16, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8 }, '-=0.6')
-        .fromTo('.pl-line', { scaleX: 0 }, { scaleX: 1, duration: 0.7 }, '-=0.4')
-        .to('.pl-inner', { opacity: 0, y: -20, duration: 0.5 }, '+=0.25')
-        .to(root.current, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, '-=0.1')
-    },
-    { scope: root },
-  )
-
-  return (
-    <div ref={root} className="fixed inset-0 z-[100] flex items-center justify-center bg-ink">
-      <div className="pl-inner flex flex-col items-center gap-6">
-        <svg viewBox="0 0 120 200" className="h-28 w-auto">
-          <path
-            className="pl-path"
-            d="M60 5 C 30 50, 90 80, 60 120 S 40 170, 60 195"
-            fill="none"
-            stroke="#D97F6C"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeDasharray="600"
-          />
-        </svg>
-        <div className="pl-name text-ivory" lang={lang}>
-          <Logo variant="hfull" className="h-20 w-[301px] md:h-24 md:w-[361px]" label={t(content.doctorName)} />
-        </div>
-        <div className="pl-line hairline w-48 origin-center" />
-      </div>
-    </div>
-  )
 }
 
 export function Nav() {
