@@ -186,7 +186,7 @@ export default function Hero({ ready }: { ready: boolean }) {
             <div
               key={ch.e}
               className={`h-chip glass absolute z-30 hidden items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-[13px] font-medium text-ivory opacity-0 shadow-[0_16px_40px_-16px_rgba(14,30,61,0.45)] sm:flex ${
-                i === 0 ? 'start-[-8%] top-[34%]' : i === 1 ? 'end-[-6%] top-[22%]' : 'end-[-8%] top-[58%]'
+                i === 0 ? 'start-[-8%] top-[34%]' : i === 1 ? 'end-[-2%] top-[22%]' : 'end-[-3%] top-[58%]'
               }`}
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal/15 text-navy">
