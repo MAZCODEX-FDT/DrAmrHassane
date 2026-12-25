@@ -43,7 +43,7 @@ export default function ImageAccordion({ items, cta }: { items: AccordionItem[];
               <p className="mt-3 max-w-md text-[15px] leading-7 text-mist">{it.body}</p>
               {cta && <div className="mt-5">{cta(it)}</div>}
             </div>
-            <span className="absolute end-5 top-5 font-serif text-sm text-coral/70">0{i + 1}</span>
+            <span className="absolute end-5 top-5 font-latin text-sm text-coral/70">0{i + 1}</span>
           </div>
         )
       })}

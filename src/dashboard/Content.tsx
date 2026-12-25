@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Eye, EyeOff, Plus, RotateCcw, Save, Trash2, Check } from 'lucide-react'
 import { contentStore, useContent } from '../lib/store'
 import type { Bi, SiteContent } from '../lib/content'
+import { socialNetworks } from '../landing/social'
 import { Card, PageHeader, btn, btnPrimary, input, useL } from './shared'
 
 function BiField({ label, value, onChange, area }: { label: string; value: Bi; onChange: (v: Bi) => void; area?: boolean }) {
@@ -72,6 +73,17 @@ export default function ContentPage() {
           <div className="mt-4 grid gap-4">
             <BiField label={L('العنوان', 'Address')} value={draft.address} onChange={(v) => up({ address: v })} />
             <BiField label={L('المواعيد', 'Hours')} value={draft.hours} onChange={(v) => up({ hours: v })} />
+          </div>
+        </Card>
+
+        <Card title={L('لينكات السوشيال ميديا', 'Social media links')}>
+          <div className="grid gap-4 md:grid-cols-2">
+            {socialNetworks.map((n) => (
+              <label key={n.id} className="grid gap-2">
+                <span className="text-xs text-mist">{n.label}</span>
+                <input dir="ltr" type="url" className={input} placeholder="https://" value={draft.social[n.id]} onChange={(e) => up({ social: { ...draft.social, [n.id]: e.target.value.trim() } })} />
+              </label>
+            ))}
           </div>
         </Card>
 
@@ -165,7 +177,7 @@ export default function ContentPage() {
               return (
                 <div key={tr.id} className={`grid gap-3 rounded-xl border p-4 ${tr.visible ? 'border-white/10' : 'border-white/5 opacity-60'}`}>
                   <div className="flex items-center justify-between">
-                    <span className="font-serif text-sm text-coral">0{i + 1}</span>
+                    <span className="font-latin text-sm text-accent">0{i + 1}</span>
                     <button className={btn} onClick={() => set({ visible: !tr.visible })}>
                       {tr.visible ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
                       {tr.visible ? L('ظاهر', 'Visible') : L('مخفي', 'Hidden')}

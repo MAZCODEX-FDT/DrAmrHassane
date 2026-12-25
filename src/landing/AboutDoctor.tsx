@@ -2,7 +2,6 @@ import { useRef, useState } from 'react'
 import { useGSAP } from '@gsap/react'
 import { Award, BadgeCheck, Building2, CalendarDays, GraduationCap, Languages, MapPin, Quote, ScrollText } from 'lucide-react'
 import SpotlightCard from '../components/reactbits/SpotlightCard'
-import { Monogram } from './Chrome'
 import { Eyebrow } from './Sections'
 import { gsap } from '../lib/smooth'
 import { useLang } from '../lib/i18n'
@@ -31,9 +30,16 @@ export default function AboutDoctor() {
         { opacity: 0.18 },
         { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: '.ab-lead', start: 'top 80%', end: 'bottom 45%', scrub: true } },
       )
-      gsap.fromTo('.ab-line', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.ab-timeline', start: 'top 75%', end: 'bottom 60%', scrub: true } })
+      // the career line grows down on phones and across on wider screens
+      const mm = gsap.matchMedia()
+      mm.add('(max-width: 767px)', () => {
+        gsap.fromTo('.ab-line', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.ab-timeline', start: 'top 75%', end: 'bottom 60%', scrub: true } })
+      })
+      mm.add('(min-width: 768px)', () => {
+        gsap.fromTo('.ab-line', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.ab-timeline', start: 'top 85%', end: 'top 45%', scrub: true } })
+      })
       gsap.utils.toArray<HTMLElement>('.ab-dot').forEach((el) => {
-        gsap.fromTo(el, { scale: 0.4, backgroundColor: '#22406F' }, { scale: 1, backgroundColor: '#D97F6C', duration: 0.5, scrollTrigger: { trigger: el, start: 'top 70%', toggleActions: 'play none none reverse' } })
+        gsap.fromTo(el, { scale: 0.4 }, { scale: 1, duration: 0.5, scrollTrigger: { trigger: el, start: 'top 80%', toggleActions: 'play none none reverse' } })
       })
       gsap.fromTo('.ab-portrait', { clipPath: 'inset(10% 10% 10% 10% round 36px)' }, {
         clipPath: 'inset(0% 0% 0% 0% round 36px)',
@@ -52,23 +58,23 @@ export default function AboutDoctor() {
   ]
 
   return (
-    <section id="doctor" ref={root} className="theme-dark surface-teal relative overflow-hidden">
+    <section id="doctor" ref={root} className="theme-dark relative bg-ink overflow-hidden">
       <div className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(rgb(255_255_255/.6)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/.6)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:linear-gradient(180deg,#000,transparent_70%)]" />
 
-      <div className="relative mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+      <div className="relative mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
         {/* -------- heading -------- */}
         <div className="ab-reveal mb-14 flex flex-col gap-6 md:mb-20 md:flex-row md:items-end md:justify-between">
           <div>
             <Eyebrow>{ar ? 'عن الدكتور' : 'About the doctor'}</Eyebrow>
             <h2 className="font-display text-[clamp(2.4rem,5.4vw,4.4rem)] font-semibold leading-[1.05] text-ivory">{t(c.doctorName)}</h2>
-            <div className="mt-3 text-[15px] text-coral-2">{t(c.doctorTitle)}</div>
+            <div className="mt-3 text-[15px] text-accent">{t(c.doctorTitle)}</div>
           </div>
           <div className="flex flex-wrap gap-2">
             {c.stats.slice(0, 3).map((s) => (
               <div key={s.id} className="rounded-2xl border border-fg/10 bg-fg/[0.04] px-4 py-3">
-                <div className="font-serif text-3xl text-ivory">
+                <div className="font-latin text-3xl text-ivory">
                   {s.value}
-                  <span className="text-coral">{t(s.suffix)}</span>
+                  <span className="text-accent">{t(s.suffix)}</span>
                 </div>
                 <div className="max-w-[9rem] text-[11.5px] leading-4 text-mist">{t(s.label)}</div>
               </div>
@@ -79,21 +85,20 @@ export default function AboutDoctor() {
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           {/* -------- portrait column -------- */}
           <aside className="lg:sticky lg:top-28 lg:self-start">
-            <div className="ab-portrait relative aspect-[4/5] overflow-hidden rounded-[36px] bg-[linear-gradient(160deg,#F7F4DC_0%,#ECE7C8_60%,#DCD5B0_100%)]">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(8,122,122,0.35),transparent_55%)]" />
-              <Monogram className="absolute -end-10 -top-6 h-64 w-auto opacity-[0.12]" color="#162D54" />
+            <div className="ab-portrait relative aspect-[4/5] overflow-hidden rounded-[36px] bg-[#F7F4DC]">
+              {/* red arc from the logo's S, as on the clinic sign */}
+              <div className="absolute -end-[22%] -top-[16%] aspect-square w-[74%] rounded-full border-[clamp(28px,3vw,44px)] border-red" />
               {photo ? (
                 <img src={PORTRAIT_SRC} alt={t(c.doctorName)} onError={() => setPhoto(false)} className="absolute inset-x-0 bottom-0 mx-auto h-[94%] w-auto object-contain object-bottom" />
               ) : (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-center">
-                  <Monogram className="h-24 w-24" color="#162D54" />
                   <span className="rounded-full border border-dashed border-[#162D54]/40 px-4 py-1.5 text-xs text-[#162D54]">
                     {ar ? '[صورة الدكتور بعد جلسة التصوير]' : '[Doctor portrait after the photo shoot]'}
                   </span>
                 </div>
               )}
-              <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-[#122648]/85 p-4 text-[#F7F4DC] backdrop-blur-md">
-                <Quote className="mb-2 h-5 w-5 text-[#D97F6C]" />
+              <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-navy p-4 text-[#F7F4DC]">
+                <Quote className="mb-2 h-5 w-5 text-accent" />
                 <p className="font-display text-lg leading-snug">{t(a.quote)}</p>
               </div>
             </div>
@@ -102,7 +107,7 @@ export default function AboutDoctor() {
               {facts.map((f) => (
                 <div key={f.label} className="rounded-2xl border border-fg/10 bg-fg/[0.03] p-4">
                   <dt className="flex items-center gap-2 text-[11.5px] uppercase tracking-wider text-mist">
-                    <f.icon className="h-3.5 w-3.5 text-coral" />
+                    <f.icon className="h-3.5 w-3.5 text-accent" />
                     {f.label}
                   </dt>
                   <dd className="mt-1.5 text-[14px] leading-5 text-ivory">{f.value}</dd>
@@ -113,7 +118,7 @@ export default function AboutDoctor() {
 
           {/* -------- story column -------- */}
           <div>
-            <p className="ab-lead font-display text-[clamp(1.6rem,3vw,2.35rem)] leading-[1.45] text-ivory">
+            <p className="ab-lead font-display font-medium text-[clamp(1.6rem,3vw,2.35rem)] leading-[1.45] text-ivory">
               {t(a.lead)
                 .split(' ')
                 .map((w, i) => (
@@ -125,14 +130,14 @@ export default function AboutDoctor() {
             <p className="ab-reveal mt-8 max-w-2xl text-[17px] leading-8 text-mist">{t(c.doctorBio)}</p>
 
             {/* credentials */}
-            <h3 className="ab-reveal mt-16 text-[13px] uppercase tracking-[0.18em] text-coral">{ar ? 'المؤهلات والعضويات' : 'Credentials & memberships'}</h3>
+            <h3 className="ab-reveal mt-16 text-[13px] uppercase tracking-[0.18em] text-accent">{ar ? 'المؤهلات والعضويات' : 'Credentials & memberships'}</h3>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {a.credentials.map((cr, i) => {
                 const Icon = credIcons[i % credIcons.length]
                 return (
                   <SpotlightCard key={cr.id} spotlightColor="rgba(8,122,122,0.22)" className="ab-reveal rounded-[22px] p-5" style={spot}>
                     <div className="flex items-start gap-4">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(140deg,#087A7A,#162D54)] text-white shadow-[0_10px_24px_-10px_rgba(8,122,122,0.7)]">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent text-navy">
                         <Icon className="h-5 w-5" />
                       </span>
                       <div>
@@ -145,20 +150,8 @@ export default function AboutDoctor() {
               })}
             </div>
 
-            {/* philosophy */}
-            <h3 className="ab-reveal mt-16 text-[13px] uppercase tracking-[0.18em] text-coral">{ar ? 'طريقته في العلاج' : 'How he practises'}</h3>
-            <div className="mt-5 grid gap-px overflow-hidden rounded-[26px] border border-fg/10 bg-fg/10 md:grid-cols-3">
-              {a.pillars.map((p, i) => (
-                <div key={p.id} className="ab-reveal bg-[#0d3437] p-6">
-                  <div className="font-serif text-5xl text-coral/80">0{i + 1}</div>
-                  <div className="mt-4 text-lg font-semibold text-ivory">{t(p.title)}</div>
-                  <p className="mt-2 text-[14.5px] leading-7 text-mist">{t(p.body)}</p>
-                </div>
-              ))}
-            </div>
-
             {/* expertise */}
-            <h3 className="ab-reveal mt-16 text-[13px] uppercase tracking-[0.18em] text-coral">{ar ? 'مجالات الخبرة' : 'Areas of expertise'}</h3>
+            <h3 className="ab-reveal mt-16 text-[13px] uppercase tracking-[0.18em] text-accent">{ar ? 'مجالات الخبرة' : 'Areas of expertise'}</h3>
             <div className="ab-reveal mt-5 flex flex-wrap gap-2.5">
               {a.expertise.map((e) => (
                 <span key={e.en} className="rounded-full border border-fg/15 bg-fg/[0.04] px-4 py-2 text-[14px] text-ivory/90 transition hover:border-teal-2/60 hover:bg-teal/10">
@@ -166,23 +159,35 @@ export default function AboutDoctor() {
                 </span>
               ))}
             </div>
-
-            {/* timeline */}
-            <h3 className="ab-reveal mt-16 text-[13px] uppercase tracking-[0.18em] text-coral">{ar ? 'المسيرة' : 'Training & career'}</h3>
-            <ol className="ab-timeline relative mt-6 ps-8">
-              <span className="absolute inset-y-2 start-[7px] w-px bg-fg/10" />
-              <span className="ab-line absolute inset-y-2 start-[7px] w-px origin-top bg-gradient-to-b from-coral via-coral to-teal-2" />
-              {a.timeline.map((m) => (
-                <li key={m.id} className="relative pb-9 last:pb-0">
-                  <span className="ab-dot absolute -start-8 top-1.5 h-[15px] w-[15px] rounded-full border-[3px] border-[#0d3437]" />
-                  <div className="font-serif text-sm tracking-wider text-coral-2">{m.year}</div>
-                  <div className="mt-1 text-lg font-semibold text-ivory">{t(m.title)}</div>
-                  <div className="text-[14px] text-mist">{t(m.detail)}</div>
-                </li>
-              ))}
-            </ol>
           </div>
         </div>
+
+        {/* -------- philosophy -------- */}
+        <h3 className="ab-reveal mt-16 text-[13px] uppercase tracking-[0.18em] text-accent md:mt-20">{ar ? 'طريقته في العلاج' : 'How he practises'}</h3>
+        <div className="mt-5 grid gap-px overflow-hidden rounded-[26px] bg-fg/25 md:grid-cols-3">
+          {a.pillars.map((p, i) => (
+            <div key={p.id} className="bg-teal p-6 md:p-8">
+              <div className="font-latin text-5xl font-medium text-accent">0{i + 1}</div>
+              <div className="mt-4 text-xl font-semibold text-white">{t(p.title)}</div>
+              <p className="mt-2 text-[15px] leading-7 text-white">{t(p.body)}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* -------- timeline: down the side on phones, across the page from md up -------- */}
+        <h3 className="ab-reveal mt-16 text-[13px] uppercase tracking-[0.18em] text-accent md:mt-20">{ar ? 'المسيرة' : 'Training & career'}</h3>
+        <ol className="ab-timeline relative mt-6 ps-8 md:mt-8 md:grid md:grid-cols-4 md:gap-8 md:ps-0">
+          <span aria-hidden="true" className="absolute inset-y-2 start-[7px] w-px bg-fg/15 md:inset-x-0 md:bottom-auto md:top-[7px] md:h-px md:w-auto" />
+          <span aria-hidden="true" className="ab-line absolute inset-y-2 start-[7px] w-px origin-top bg-accent md:inset-x-0 md:bottom-auto md:top-[7px] md:h-px md:w-auto md:origin-left md:rtl:origin-right" />
+          {a.timeline.map((m) => (
+            <li key={m.id} className="relative pb-9 last:pb-0 md:pb-0 md:pt-9">
+              <span className="ab-dot absolute -start-8 top-1.5 h-[15px] w-[15px] rounded-full bg-red ring-4 ring-ink md:start-0 md:top-0" />
+              <div className="font-latin text-sm tracking-wider text-accent">{m.year}</div>
+              <div className="mt-1 text-lg font-semibold leading-snug text-ivory">{t(m.title)}</div>
+              <div className="mt-1 text-[14px] text-mist">{t(m.detail)}</div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )

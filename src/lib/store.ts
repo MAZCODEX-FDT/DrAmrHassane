@@ -46,7 +46,12 @@ export function createStore<T>(key: string, initial: () => T, merge?: (saved: T,
 }
 
 // Merge saved content over defaults so fields added in later versions still exist.
-export const contentStore = createStore<SiteContent>('clinic.content.v1', () => structuredClone(defaultContent), (saved, fresh) => ({ ...fresh, ...saved }))
+export const contentStore = createStore<SiteContent>('clinic.content.v1', () => structuredClone(defaultContent), (saved, fresh) => {
+  const merged = { ...fresh, ...saved }
+  // Browsers that saved content before 25 Dec 2026 still hold the old misspelling of the doctor's name.
+  if (merged.doctorName.en === 'Dr. Amr Hassane') merged.doctorName = { ...merged.doctorName, en: fresh.doctorName.en }
+  return merged
+})
 
 // Bookings are no longer kept on the site: clear any old demo leads left in this browser.
 try {

@@ -1,7 +1,7 @@
-# Dr. Amr Hassane · Vascular & Vein Clinic
+# Dr. Amro Hassane · Vascular & Vein Clinic
 
 Premium, Arabic-first (RTL) landing page with an English toggle, plus a full clinic dashboard.
-Built for Dr. Amr Hassane's vascular clinic at Boutique Clinics, Eterna Healthcare City, 90 Avenue, Mivida (New Cairo). Domain: dramrohassane.com.
+Built for Dr. Amro Hassane's vascular clinic at Boutique Clinics, Eterna Healthcare City, 90 Avenue, Mivida (New Cairo). Domain: dramrohassane.com.
 
 ## Stack
 
@@ -9,7 +9,7 @@ Built for Dr. Amr Hassane's vascular clinic at Boutique Clinics, Eterna Healthca
 - Tailwind CSS v4
 - GSAP + ScrollTrigger (`@gsap/react` `useGSAP`) for scroll animation
 - Lenis smooth scroll, driven by the GSAP ticker
-- React Bits components (copied as source in `src/components/reactbits`): Aurora, BlurText, ShinyText, GradientText, CountUp, Magnet, SpotlightCard, FadeContent
+- React Bits components (copied as source in `src/components/reactbits`): BlurText, ShinyText, CountUp, Magnet, SpotlightCard, FadeContent
 - Components modelled on popular 21st.dev community patterns (`src/components/ui`): Container Scroll Animation, Interactive Image Accordion, Text Rotate, Liquid Glass Button, Logo marquee, collapsible Sidebar
 - Recharts for dashboard charts, Motion for UI transitions
 
@@ -26,11 +26,11 @@ npm run build    # production build in dist/
 
 ## Landing page sections
 
-Preloader · Hero (Aurora, rotating headline, count-up figures) · Treatments marquee · "Is it serious?" scroll-reveal ·
-Treatments accordion · Pinned 4-step visit journey · Written-plan 3D scroll showcase · Laser vs foam · The experience bento ·
+Preloader · Hero (rotating headline, count-up figures) · Treatments marquee · "Is it serious?" scroll-reveal ·
+Treatments accordion · 4-step visit journey · Written-plan 3D scroll showcase · Laser vs foam · The experience bento ·
 Doctor · Reels · FAQ · Booking form (sends the request to the clinic WhatsApp as a ready message; nothing is stored) · Location & hours.
 
-Arabic copy is reused from the WE5 landing page draft. Brand palette: Deep Teal `#195A5F`, Care Teal `#12B8B0`, Coral `#D97F6C`, Warm White `#F3EDE6`, with the teal cross logo mark.
+Arabic copy is reused from the WE5 landing page draft. Brand palette (doctor's identity file): Navy `#162D54` (hero colour), Teal `#087A7A`, Light Aqua `#A5E2E5`, Cream `#F7F4DC`, Red `#E20505` (small touches only). Solid colours, no gradients. Fonts: IBM Plex Sans Arabic, and Helvetica Neue with Inter as the fallback where the device lacks it. Use the full official logo (Arabic one on the Arabic site), never the red "DR." alone.
 
 ## Dashboard
 

@@ -1,14 +1,13 @@
 import { useRef, useState } from 'react'
 import { useGSAP } from '@gsap/react'
 import { ArrowDown, MessageCircle, ShieldCheck, Stethoscope, Sun } from 'lucide-react'
-import Aurora from '../components/reactbits/Aurora'
 import BlurText from '../components/reactbits/BlurText'
 import ShinyText from '../components/reactbits/ShinyText'
 import Magnet from '../components/reactbits/Magnet'
 import CountUp from '../components/reactbits/CountUp'
 import TextRotate from '../components/ui/TextRotate'
 import LiquidButton from '../components/ui/LiquidButton'
-import { Monogram } from './Chrome'
+import { Logo } from './Chrome'
 import { gsap, scrollToId } from '../lib/smooth'
 import { useLang } from '../lib/i18n'
 import { useContent } from '../lib/store'
@@ -41,7 +40,7 @@ function DoctorSilhouette({ label }: { label: string }) {
         <path d="M166 256 L 200 350 L 234 256 C 222 262, 178 262, 166 256 Z" fill="url(#scrub)" />
         <path d="M166 256 L 200 350 L 150 520 M234 256 L 200 350 L 250 520" stroke="#cfdcda" strokeWidth="3" fill="none" />
         <path d="M150 270 C 128 340, 132 392, 176 410 M250 270 C 272 340, 268 392, 224 410" stroke="#162D54" strokeWidth="6" fill="none" strokeLinecap="round" />
-        <circle cx="200" cy="414" r="14" fill="#D97F6C" stroke="#162D54" strokeWidth="5" />
+        <circle cx="200" cy="414" r="14" fill="#A5E2E5" stroke="#162D54" strokeWidth="5" />
         {/* pocket cross */}
         <g transform="translate(270 372) scale(0.22)">
           <path d="M57 60 V18 A10.5 10.5 0 0 1 78 18 V122 A11 11 0 0 0 100 122 V82 M25 60 H155 M5 82 H130" stroke="#087A7A" strokeWidth="11" fill="none" strokeLinecap="round" />
@@ -92,12 +91,9 @@ export default function Hero({ ready }: { ready: boolean }) {
 
   return (
     <section ref={root} id="top" className="theme-light relative overflow-hidden bg-ink">
-      {/* soft brand washes */}
-      <div className="pointer-events-none absolute -top-40 end-[-10%] h-[620px] w-[620px] rounded-full bg-[#087A7A]/15 blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-[-20%] start-[-10%] h-[520px] w-[520px] rounded-full bg-[#D97F6C]/15 blur-[120px]" />
       <div className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:radial-gradient(rgb(22_45_84/0.18)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:radial-gradient(ellipse_at_30%_40%,#000,transparent_70%)]" />
 
-      <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-32 md:px-8 lg:min-h-[100svh] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-6 lg:pb-10 lg:pt-28">
+      <div className="relative z-10 mx-auto grid max-w-[86rem] items-center gap-10 px-5 pb-14 pt-24 md:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10 lg:pb-14 lg:pt-20">
         {/* ---------- text ---------- */}
         <div className="h-text">
           <div className="h-fade mb-7 inline-flex w-fit items-center gap-3 rounded-full border border-fg/15 bg-white/70 px-4 py-2 opacity-0 shadow-sm backdrop-blur">
@@ -109,10 +105,10 @@ export default function Hero({ ready }: { ready: boolean }) {
           </div>
 
           {ready ? (
-            <h1 className="font-display text-[clamp(2.6rem,5.4vw,4.9rem)] font-bold leading-[1.08] text-ivory">
+            <h1 className="font-display text-[clamp(2.6rem,5.2vw,5.4rem)] leading-[1.08] text-ivory">
               <BlurText key={lang + t(c.hero.title)} text={t(c.hero.title)} animateBy="words" delay={120} trigger="load" className="justify-start" />
               <span className="block pb-2 text-[0.8em]">
-                <TextRotate textClassName="text-coral-grad" items={c.hero.rotating.map((r) => t(r))} />
+                <TextRotate textClassName="text-accent" items={c.hero.rotating.map((r) => t(r))} />
               </span>
             </h1>
           ) : (
@@ -123,7 +119,7 @@ export default function Hero({ ready }: { ready: boolean }) {
 
           <div className="h-fade mt-9 flex flex-wrap items-center gap-3 opacity-0">
             <Magnet padding={60} magnetStrength={4}>
-              <LiquidButton variant="teal" href="#booking" onClick={(e) => { e.preventDefault(); scrollToId('booking') }}>
+              <LiquidButton href="#booking" onClick={(e) => { e.preventDefault(); scrollToId('booking') }}>
                 <MessageCircle className="h-4 w-4" />
                 {t(c.hero.cta)}
               </LiquidButton>
@@ -138,9 +134,9 @@ export default function Hero({ ready }: { ready: boolean }) {
             {c.stats.map((s) => (
               <div key={s.id} className="h-stat opacity-0">
                 <dt className="sr-only">{t(s.label)}</dt>
-                <dd className="font-serif text-4xl font-medium text-navy">
+                <dd className="font-latin text-4xl font-medium text-navy">
                   <CountUp to={s.value} duration={2} trigger="view" />
-                  <span className="text-coral">{t(s.suffix)}</span>
+                  <span className="text-accent">{t(s.suffix)}</span>
                 </dd>
                 <dd className="mt-1 text-[12.5px] leading-5 text-mist">{t(s.label)}</dd>
               </div>
@@ -149,16 +145,11 @@ export default function Hero({ ready }: { ready: boolean }) {
         </div>
 
         {/* ---------- doctor ---------- */}
-        <div className="relative order-first mx-auto aspect-[4/5] w-full max-w-[340px] sm:max-w-[420px] lg:order-none lg:mt-10 lg:max-w-[520px]">
+        <div className="relative order-first mx-auto aspect-[4/5] w-full max-w-[340px] sm:max-w-[420px] lg:order-none lg:max-w-[min(600px,68svh)]">
           {/* arch */}
-          <div className="h-arch absolute inset-x-[6%] bottom-0 top-[12%] overflow-hidden rounded-t-[999px] rounded-b-[40px] bg-[linear-gradient(170deg,#1F3D6E_0%,#162D54_45%,#122648_100%)] shadow-[0_40px_80px_-30px_rgba(22,45,84,0.6)]">
-            <div className="absolute inset-0 opacity-70 mix-blend-screen">
-              <Aurora colorStops={['#162D54', '#087A7A', '#D97F6C']} amplitude={0.8} blend={0.7} speed={0.4} height={0.6} glow={0.6} brightness={0.9} />
-            </div>
-            <svg className="absolute inset-0 h-full w-full opacity-30" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M-20 380 C 80 320, 140 420, 220 360 S 360 300, 420 340" stroke="#F7F4DC" strokeWidth="1" fill="none" />
-              <path d="M-20 420 C 90 360, 150 460, 230 400 S 360 340, 420 380" stroke="#D97F6C" strokeWidth="1" fill="none" />
-            </svg>
+          <div className="h-arch absolute inset-x-[6%] bottom-0 top-[12%] overflow-hidden rounded-t-[999px] rounded-b-[40px] bg-navy shadow-[0_40px_80px_-30px_rgba(22,45,84,0.6)]">
+            {/* red arc from the logo's S, as on the clinic sign */}
+            <div className="absolute -end-[24%] top-[30%] aspect-square w-[78%] rounded-full border-[clamp(26px,3.4vw,52px)] border-red" />
           </div>
           {/* ring */}
           <div className="pointer-events-none absolute inset-x-[2%] bottom-[-2%] top-[8%] rounded-t-[999px] rounded-b-[48px] border border-fg/15" />
@@ -182,16 +173,11 @@ export default function Hero({ ready }: { ready: boolean }) {
               </div>
             )}
           </div>
-          <div className="pointer-events-none absolute inset-x-[6%] bottom-0 z-20 h-24 rounded-b-[40px] bg-gradient-to-t from-[#122648] to-transparent" />
-
           {/* name plate */}
           <div className="absolute bottom-5 left-1/2 z-30 w-[78%] -translate-x-1/2">
-            <div className="glass flex items-center gap-3 rounded-2xl px-4 py-3 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)]">
-              <Monogram className="h-8 w-8 shrink-0" />
-              <div className="min-w-0 leading-tight">
-                <div className="truncate font-display text-lg font-semibold text-ivory">{t(c.doctorName)}</div>
-                <div className="truncate text-[11.5px] text-mist">{ar ? 'استشاري جراحة الأوعية الدموية والدوالي' : 'Consultant Vascular & Vein Surgeon'}</div>
-              </div>
+            <div className="flex flex-col items-center gap-2 rounded-2xl bg-[#FBFAF0] px-5 py-4 text-center shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)]">
+              <Logo className="w-full max-w-[300px] text-ivory" label={t(c.doctorName)} />
+              <div className="text-[12px] leading-tight text-mist">{ar ? 'استشاري جراحة الأوعية الدموية والدوالي' : 'Consultant Vascular & Vein Surgeon'}</div>
             </div>
           </div>
 
@@ -200,7 +186,7 @@ export default function Hero({ ready }: { ready: boolean }) {
             <div
               key={ch.e}
               className={`h-chip glass absolute z-30 hidden items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-[13px] font-medium text-ivory opacity-0 shadow-[0_16px_40px_-16px_rgba(14,30,61,0.45)] sm:flex ${
-                i === 0 ? 'start-[-8%] top-[34%]' : i === 1 ? 'end-[-6%] top-[22%]' : 'end-[-8%] top-[58%]'
+                i === 0 ? 'start-[-8%] top-[34%]' : i === 1 ? 'end-[-2%] top-[22%]' : 'end-[-3%] top-[58%]'
               }`}
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal/15 text-navy">

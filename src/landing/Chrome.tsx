@@ -5,43 +5,34 @@ import { getLenis, scrollToId } from '../lib/smooth'
 import { useLang, ui } from '../lib/i18n'
 import { useContent } from '../lib/store'
 
-type LogoVariant = 'name' | 'full' | 'mark' | 'hname' | 'hfull'
-const LOGO_RATIO: Record<LogoVariant, string> = { name: '627 / 250', full: '627 / 522', mark: '140 / 113', hname: '1260 / 112', hfull: '1260 / 335' }
+type LogoVariant = 'hname' | 'hfull'
+// Official artwork per language: [file prefix, extension, width / height of each variant]
+const LOGO = {
+  en: { prefix: '', ext: 'svg', ratio: { hname: '1260 / 112', hfull: '1260 / 335' } },
+  ar: { prefix: 'ar-', ext: 'webp', ratio: { hname: '1085 / 139', hfull: '1085 / 348' } },
+} as const
 
 /**
- * Official Dr. Amro Hassane logo in its original colours (official palette, 15 Dec 2026).
- * The lettering follows `currentColor` (white/cream on navy via text-ivory, navy on light),
- * and the "DR." / bar / arc accents are Signature Red #E20505.
- *  - name: stacked DR. AMRO / HASSANE   - full: stacked + credentials   - mark: DR. + bar
- *  - hname: one-line DR. AMRO HASSANE   - hfull: one-line name + centred credentials
+ * Official Dr. Amro Hassane logo, in the language of the page.
+ * The lettering follows `currentColor` (cream on navy via text-ivory, navy on light),
+ * and the "DR." / «دكتور», bar and arc accents are Signature Red #E20505.
+ *  - hname: one-line name   - hfull: name + centred credentials
+ * Size it with a width class; the height follows from the artwork.
+ * The red "DR." is part of the lockup and must never be used alone.
  */
-export function Logo({
-  variant = 'name',
-  className = '',
-  accent = '#E20505',
-  label = 'Dr. Amro Hassane',
-}: {
-  variant?: LogoVariant
-  className?: string
-  accent?: string
-  label?: string
-}) {
-  const base = import.meta.env.BASE_URL
-  const mask = (file: string) => {
-    const v = `url(${base}logo/${file}) center / contain no-repeat`
+export function Logo({ variant = 'hname', className = '', label = 'Dr. Amro Hassane' }: { variant?: LogoVariant; className?: string; label?: string }) {
+  const { lang } = useLang()
+  const { prefix, ext, ratio } = LOGO[lang]
+  const mask = (part: 'text' | 'accent') => {
+    const v = `url(${import.meta.env.BASE_URL}logo/${prefix}${variant}-${part}.${ext}) center / contain no-repeat`
     return { WebkitMask: v, mask: v }
   }
   return (
-    <span role="img" aria-label={label} className={`relative inline-block shrink-0 ${className}`} style={{ aspectRatio: LOGO_RATIO[variant] }}>
-      {variant !== 'mark' && <span className="absolute inset-0" style={{ ...mask(`${variant}-text.svg`), backgroundColor: 'currentColor' }} />}
-      <span className="absolute inset-0" style={{ ...mask(`${variant}-accent.svg`), backgroundColor: accent }} />
+    <span role="img" aria-label={label} className={`relative inline-block shrink-0 ${className}`} style={{ aspectRatio: ratio[variant] }}>
+      <span className="absolute inset-0" style={{ ...mask('text'), backgroundColor: 'currentColor' }} />
+      <span className="absolute inset-0 bg-red" style={mask('accent')} />
     </span>
   )
-}
-
-export function Monogram({ className = '', color = '#E20505' }: { className?: string; color?: string }) {
-  // Compact logo mark ("DR." + bar from the official logo), used in small badges.
-  return <Logo variant="mark" className={className} accent={color} />
 }
 
 export function Nav() {
@@ -83,15 +74,15 @@ export function Nav() {
   return (
     <>
       {content.showAnnouncement && (
-        <div className="relative z-40 border-b border-fg/5 bg-ink-2/80 py-2 text-center text-xs tracking-wide text-coral-2/90">
+        <div className="relative z-40 border-b border-fg/5 bg-ink-2/80 py-2 text-center text-xs tracking-wide text-accent/90">
           {t(content.announcement)}
         </div>
       )}
-      <header className={`fixed inset-x-0 z-50 transition-all duration-500 ${scrolled ? 'top-3' : content.showAnnouncement ? 'top-12' : 'top-5'}`}>
+      <header className={`fixed inset-x-0 z-50 px-3 transition-all md:px-6 duration-500 ${scrolled ? 'top-3' : content.showAnnouncement ? 'top-12' : 'top-5'}`}>
         <nav
-          className={`mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full px-3 py-2 ps-5 transition-all duration-500 md:mx-6 lg:mx-auto ${
+          className={`mx-auto flex max-w-[86rem] items-center justify-between gap-4 rounded-full px-5 py-2.5 transition-all duration-500 md:px-8 lg:px-10 ${
             scrolled ? 'glass shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)]' : 'border border-transparent'
-          } mx-4`}
+          }`}
         >
           <a
             href="#top"
@@ -102,21 +93,21 @@ export function Nav() {
             }}
             className="flex items-center gap-3"
           >
-            <Logo variant="hname" className="h-[18px] w-[203px] text-ivory md:h-[22px] md:w-[248px]" label={t(content.doctorName)} />
-            <span className="hidden border-s border-fg/10 ps-3 text-[11px] leading-tight text-mist xl:block">
+            <Logo variant="hname" className="w-[190px] text-ivory md:w-[248px] lg:w-[205px] xl:w-[248px]" label={t(content.doctorName)} />
+            <span className="hidden whitespace-nowrap border-s border-fg/10 ps-3 text-[11px] leading-tight text-mist xl:block">
               {lang === 'ar' ? 'جراحة الأوعية والدوالي' : 'Vascular & Vein Surgery'}
             </span>
           </a>
           <ul className="hidden items-center gap-1 lg:flex">
             {links.map(([id, label]) => (
               <li key={id}>
-                <button onClick={() => go(id)} className="rounded-full px-4 py-2 text-sm text-ivory/75 transition hover:bg-fg/5 hover:text-ivory">
+                <button onClick={() => go(id)} className="whitespace-nowrap rounded-full px-3 py-2 text-sm text-ivory/75 xl:px-4 transition hover:bg-fg/5 hover:text-ivory">
                   {t(label)}
                 </button>
               </li>
             ))}
             <li>
-              <Link to="/blog" className="block rounded-full px-4 py-2 text-sm text-ivory/75 transition hover:bg-fg/5 hover:text-ivory">
+              <Link to="/blog" className="block whitespace-nowrap rounded-full px-3 py-2 text-sm text-ivory/75 xl:px-4 transition hover:bg-fg/5 hover:text-ivory">
                 {t(ui.nav.blog)}
               </Link>
             </li>
@@ -124,7 +115,7 @@ export function Nav() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
-              className="rounded-full border border-fg/10 px-3 py-2 text-xs font-semibold tracking-wider text-ivory/80 transition hover:border-coral/50 hover:text-coral-2"
+              className="rounded-full border border-fg/10 px-3 py-2 text-xs font-semibold tracking-wider text-ivory/80 transition hover:border-accent/50 hover:text-accent"
               aria-label="Switch language"
             >
               {lang === 'ar' ? 'EN' : 'عربي'}
@@ -185,7 +176,7 @@ export function StickyCTA() {
   return (
     <button
       onClick={() => scrollToId('booking')}
-      className={`fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-[linear-gradient(110deg,#c4644f,#f7d9cf_45%,#D97F6C)] px-6 py-3.5 text-sm font-bold text-[#162D54] shadow-[0_14px_40px_-10px_rgba(217,127,108,0.8)] transition-all duration-500 md:hidden ${
+      className={`fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-teal px-6 py-3.5 text-sm font-bold text-white shadow-[0_14px_40px_-10px_rgba(22,45,84,0.6)] transition-all duration-500 md:hidden ${
         show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-24 opacity-0'
       }`}
     >
