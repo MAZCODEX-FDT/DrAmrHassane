@@ -39,7 +39,7 @@ Arabic copy is reused from the WE5 landing page draft. Brand palette (doctor's i
 
 ## Before going live
 
-1. **Set the clinic WhatsApp number in `src/lib/content.ts` (`whatsapp`).** The booking form needs it, and dashboard edits only live in the editing browser.
+1. The clinic number is set in `src/lib/content.ts` (`whatsapp` and `phoneDisplay`) and in the structured data in `index.html`. Change it in both; dashboard edits only live in the editing browser.
 2. **The dashboard passcode is a demo gate, not security.** Replace with real authentication.
 3. Replace placeholders in `[brackets]`: doctor title, hours, map, photos, Reels.
 4. The logo mark (`Monogram` in `src/landing/Chrome.tsx`, `public/favicon.svg`) is redrawn from the brand board; swap in the official SVG when available.
