@@ -50,6 +50,9 @@ export const contentStore = createStore<SiteContent>('clinic.content.v1', () => 
   const merged = { ...fresh, ...saved }
   // Browsers that saved content before 25 Dec 2026 still hold the old misspelling of the doctor's name.
   if (merged.doctorName.en === 'Dr. Amr Hassane') merged.doctorName = { ...merged.doctorName, en: fresh.doctorName.en }
+  // Likewise for the placeholder numbers used until 26 Dec 2026.
+  if (merged.whatsapp === '200000000000') merged.whatsapp = fresh.whatsapp
+  if (merged.phoneDisplay === '[رقم الحجز]') merged.phoneDisplay = fresh.phoneDisplay
   return merged
 })
 
