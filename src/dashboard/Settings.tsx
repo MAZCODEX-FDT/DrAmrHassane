@@ -19,7 +19,7 @@ export default function Settings() {
             </li>
             <li className="flex gap-3">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-              {L('تأكيد الألقاب والمواعيد ورقم الحجز من الدكتور.', "Confirm the doctor's titles, hours and booking number.")}
+              {L('تأكيد الألقاب والمواعيد من الدكتور.', "Confirm the doctor's titles and hours.")}
             </li>
           </ul>
         </Card>

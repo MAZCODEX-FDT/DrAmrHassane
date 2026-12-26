@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { useRef, useState, type ReactNode } from 'react'
 import { useGSAP } from '@gsap/react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Plus, Check, Clock, MapPin, ShieldCheck, Sparkles, FileText, Stethoscope, Waves, MessageCircle, Building2 } from 'lucide-react'
+import { Plus, Check, Clock, MapPin, ShieldCheck, Sparkles, FileText, Stethoscope, Waves, MessageCircle, Building2, Phone } from 'lucide-react'
 import SpotlightCard from '../components/reactbits/SpotlightCard'
 import FadeContent from '../components/reactbits/FadeContent'
 import ImageAccordion from '../components/ui/ImageAccordion'
@@ -409,8 +409,8 @@ export function Location() {
               <p className="text-lg text-ivory">{t(c.hours)}</p>
             </div>
             <div className="flex gap-4">
-              <MessageCircle className="mt-1 h-5 w-5 shrink-0 text-accent" />
-              <p className="text-lg text-ivory" dir="ltr">{c.phoneDisplay}</p>
+              <Phone className="mt-1 h-5 w-5 shrink-0 text-accent" />
+              <a href={`tel:${c.phoneDisplay.replace(/[^\d+]/g, '')}`} className="text-lg text-ivory underline-offset-4 hover:text-accent hover:underline" dir="ltr">{c.phoneDisplay}</a>
             </div>
           </div>
         </div>
