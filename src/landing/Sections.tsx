@@ -34,7 +34,7 @@ export function Marquee() {
   const { lang } = useLang()
   const items =
     lang === 'ar'
-      ? ['أشعة دوبلكس', 'ليزر الدوالي', 'الحقن بالرغوة', 'الشعيرات الدموية', 'القدم السكري', 'شرايين الساق', 'بوتيك كلينكس · ايتيرنا', 'شارع التسعين · ميفيدا · التجمع الخامس']
+      ? ['أشعة دوبلكس', 'ليزر الدوالى', 'الحقن بالرغوة', 'الشعيرات الدموية', 'القدم السكرى', 'شرايين الساق', 'بوتيك كلينكس · ايتيرنا', 'شارع التسعين · ميفيدا · التجمع الخامس']
       : ['Duplex Ultrasound', 'Endovenous Laser', 'Foam Sclerotherapy', 'Spider Veins', 'Diabetic Foot', 'Leg Arteries', 'Boutique Clinics · Eterna Healthcare City', '90 Avenue · Mivida · New Cairo']
   const row = [...items, ...items]
   return (
@@ -57,7 +57,7 @@ export function Concern() {
   const { t, lang } = useLang()
   const root = useRef<HTMLElement>(null)
   const text: Bi = {
-    ar: 'دوالي الساقين في الأغلب مش خطيرة، وبتزيد ببطء على سنين. بس مش شكل وخلاص: الوجع والتقل والتورم والهرش رسائل من رجليك. والخبر الحلو إن علاجها النهارده بقى أبسط وأهدى من أي وقت.',
+    ar: 'دوالى الساقين فى الأغلب مش خطيرة، وبتزيد ببطء على سنين. بس مش شكل وخلاص: الوجع والتقل والتورم والهرش رسائل من رجليك. والخبر الحلو إن علاجها النهارده بقى أبسط وأهدى من أى وقت.',
     en: 'Varicose veins are usually not dangerous, and they progress slowly over years. But they are not only cosmetic: aching, heaviness, swelling and itching are your legs talking. The good news is that treatment today is simpler and gentler than ever.',
   }
   useGSAP(
@@ -72,7 +72,7 @@ export function Concern() {
   )
   return (
     <section ref={root} className="relative mx-auto max-w-5xl px-5 py-20 md:px-8 md:py-28">
-      <Eyebrow>{lang === 'ar' ? 'هل هي خطيرة؟' : 'Is it serious?'}</Eyebrow>
+      <Eyebrow>{lang === 'ar' ? 'هل هى خطيرة؟' : 'Is it serious?'}</Eyebrow>
       <p className="cr-text font-display font-medium text-[clamp(1.7rem,3.6vw,3rem)] leading-[1.45] text-ivory">
         {t(text)
           .split(' ')
@@ -85,7 +85,7 @@ export function Concern() {
       <div className="mt-14 grid gap-4 md:grid-cols-3">
         {[
           { ar: 'لون الجلد حوالين الكاحل اتغيّر', en: 'Skin colour change around the ankle' },
-          { ar: 'جرح في الرجل ماخفّش في أسبوعين', en: 'A leg wound not healed in two weeks' },
+          { ar: 'جرح فى الرجل ماخفّش فى أسبوعين', en: 'A leg wound not healed in two weeks' },
           { ar: 'وريد ناشف وبيوجع أو تورم مفاجئ', en: 'A hard, painful vein or sudden swelling' },
         ].map((x, i) => (
           <FadeContent key={i} blur duration={0.9} delay={i * 0.1}>
@@ -120,7 +120,7 @@ export function Treatments() {
         </div>
         <p className="max-w-md text-mist">
           {lang === 'ar'
-            ? 'كل وريد له علاجه، وأشعة الدوبلكس هي اللي بتحدد. ده اللي بنقدمه في العيادة:'
+            ? 'كل وريد له علاجه، وأشعة الدوبلكس هى اللى بتحدد. ده اللى بنقدمه فى العيادة:'
             : 'Every vein has its own answer, and the duplex ultrasound decides. What we offer at the clinic:'}
         </p>
       </div>
@@ -147,9 +147,9 @@ export function Journey() {
   const { t, lang } = useLang()
   const root = useRef<HTMLElement>(null)
   const steps: { icon: ReactNode; title: Bi; body: Bi }[] = [
-    { icon: <MessageCircle className="h-5 w-5" />, title: { ar: 'بنسمع منك', en: 'We listen' }, body: { ar: 'الشكوى بدأت إمتى، وإيه اللي بيضايقك فعلاً. من غير استعجال.', en: 'When it started and what truly bothers you. No rush.' } },
+    { icon: <MessageCircle className="h-5 w-5" />, title: { ar: 'بنسمع منك', en: 'We listen' }, body: { ar: 'الشكوى بدأت إمتى، وإيه اللى بيضايقك فعلاً. من غير استعجال.', en: 'When it started and what truly bothers you. No rush.' } },
     { icon: <Stethoscope className="h-5 w-5" />, title: { ar: 'فحص دقيق', en: 'Careful exam' }, body: { ar: 'الدكتور بنفسه بيفحص الرجلين واقف وقاعد.', en: 'The doctor personally examines both legs, standing and seated.' } },
-    { icon: <Waves className="h-5 w-5" />, title: { ar: 'أشعة دوبلكس', en: 'Duplex ultrasound' }, body: { ar: 'في نفس الزيارة، بتحدد درجة الدوالي ومصدرها بالظبط.', en: 'In the same visit, it maps the grade and exact source.' } },
+    { icon: <Waves className="h-5 w-5" />, title: { ar: 'أشعة دوبلكس', en: 'Duplex ultrasound' }, body: { ar: 'فى نفس الزيارة، بتحدد درجة الدوالى ومصدرها بالظبط.', en: 'In the same visit, it maps the grade and exact source.' } },
     { icon: <FileText className="h-5 w-5" />, title: { ar: 'خطة مكتوبة', en: 'Written plan' }, body: { ar: 'تخرج عارف الاختيارات والتكلفة والخطوة الجاية.', en: 'You leave knowing your options, cost and next step.' } },
   ]
   useGSAP(
@@ -173,7 +173,7 @@ export function Journey() {
     <section id="journey" ref={root} className="relative overflow-hidden bg-ink-2/40 py-20 md:py-24">
       <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
         <Eyebrow>{lang === 'ar' ? 'رحلة الكشف' : 'Your visit'}</Eyebrow>
-        <H2 className="max-w-3xl">{lang === 'ar' ? 'الكشف في ٤ خطوات، وتخرج بخطة واضحة' : 'Four steps, and you leave with a clear plan'}</H2>
+        <H2 className="max-w-3xl">{lang === 'ar' ? 'الكشف فى ٤ خطوات، وتخرج بخطة واضحة' : 'Four steps, and you leave with a clear plan'}</H2>
         <div className="jr-steps relative mt-12 md:mt-14">
           <div className="absolute inset-x-0 top-[22px] hidden h-px bg-fg/10 md:block" />
           <div className="jr-bar absolute inset-x-0 top-[22px] hidden h-px origin-left bg-teal md:block rtl:origin-right" />
@@ -218,7 +218,7 @@ export function PlanShowcase() {
               <div className="flex items-center gap-3">
                 <div>
                   <Logo className="w-[190px] text-ivory sm:w-[230px]" label={ar ? c.doctorName.ar : c.doctorName.en} />
-                  <div className="mt-2 text-xs text-mist">{ar ? 'خطة علاج · نموذج توضيحي' : 'Treatment plan · Sample'}</div>
+                  <div className="mt-2 text-xs text-mist">{ar ? 'خطة علاج · نموذج توضيحى' : 'Treatment plan · Sample'}</div>
                 </div>
               </div>
               <span className="rounded-full border border-teal-2/30 bg-teal/10 px-3 py-1 text-xs text-teal-2">{ar ? 'نموذج' : 'Sample'}</span>
@@ -226,7 +226,7 @@ export function PlanShowcase() {
             <div className="hairline my-6" />
             <dl className="grid grid-cols-2 gap-5 text-sm">
               {[
-                [ar ? 'التشخيص' : 'Diagnosis', ar ? 'دوالي الساق اليمين' : 'Right leg varicose veins'],
+                [ar ? 'التشخيص' : 'Diagnosis', ar ? 'دوالى الساق اليمين' : 'Right leg varicose veins'],
                 [ar ? 'الدرجة (CEAP)' : 'Grade (CEAP)', 'C2'],
                 [ar ? 'المصدر' : 'Source', ar ? 'الوريد الصافن الكبير' : 'Great saphenous vein'],
                 [ar ? 'الأشعة' : 'Imaging', ar ? 'دوبلكس · نفس الزيارة' : 'Duplex · same visit'],
@@ -239,14 +239,14 @@ export function PlanShowcase() {
             </dl>
             <div className="mt-8 rounded-2xl border border-accent/20 bg-accent/[0.06] p-5">
               <div className="text-xs text-accent">{ar ? 'الاختيار المقترح' : 'Recommended option'}</div>
-              <div className="mt-1 font-display text-2xl text-ivory">{ar ? 'ليزر للوريد الرئيسي + رغوة للفروع' : 'Laser for the main vein + foam for branches'}</div>
+              <div className="mt-1 font-display text-2xl text-ivory">{ar ? 'ليزر للوريد الرئيسى + رغوة للفروع' : 'Laser for the main vein + foam for branches'}</div>
             </div>
           </div>
           <div className="p-6 md:p-10">
             <div className="text-xs text-mist">{ar ? 'الخطوات' : 'Steps'}</div>
             <ul className="mt-4 space-y-4">
               {(ar
-                ? ['جلسة ليزر ببنج موضعي (حوالي ساعة)', 'المرواح في نفس اليوم مع شراب ضاغط', 'متابعة بعد أسبوع بالأشعة', 'جلسة رغوة للفروع لو محتاجة']
+                ? ['جلسة ليزر ببنج موضعى (حوالى ساعة)', 'المرواح فى نفس اليوم مع شراب ضاغط', 'متابعة بعد أسبوع بالأشعة', 'جلسة رغوة للفروع لو محتاجة']
                 : ['One laser session under local anaesthetic (about an hour)', 'Home the same day with compression stockings', 'Follow-up ultrasound after one week', 'Foam session for branches if needed']
               ).map((s, i) => (
                 <li key={i} className="flex items-start gap-3">
@@ -261,7 +261,7 @@ export function PlanShowcase() {
               {[
                 [ar ? 'جلسات' : 'Sessions', '1–2'],
                 [ar ? 'الرجوع للشغل' : 'Back to work', ar ? '١–٢ يوم' : '1–2 days'],
-                [ar ? 'التكلفة' : 'Cost', ar ? 'في الكشف' : 'At visit'],
+                [ar ? 'التكلفة' : 'Cost', ar ? 'فى الكشف' : 'At visit'],
               ].map(([k, v]) => (
                 <div key={k} className="rounded-xl border border-fg/5 bg-fg/[0.02] p-3">
                   <div className="font-latin text-xl text-ivory">{v}</div>
@@ -286,14 +286,14 @@ export function Compare() {
   const cards = [
     {
       title: ar ? 'الليزر' : 'Laser',
-      for: ar ? 'للوريد الرئيسي' : 'For the main vein',
-      rows: ar ? ['بنج موضعي', 'من غير جرح جراحي', 'المرواح في نفس اليوم', 'جلسة واحدة غالباً'] : ['Local anaesthetic', 'No surgical incision', 'Home the same day', 'Usually one session'],
+      for: ar ? 'للوريد الرئيسى' : 'For the main vein',
+      rows: ar ? ['بنج موضعى', 'من غير جرح جراحى', 'المرواح فى نفس اليوم', 'جلسة واحدة غالباً'] : ['Local anaesthetic', 'No surgical incision', 'Home the same day', 'Usually one session'],
       accent: '#087A7A',
     },
     {
       title: ar ? 'الحقن بالرغوة' : 'Foam injection',
       for: ar ? 'للأوردة الأصغر والشعيرات' : 'For smaller veins & threads',
-      rows: ar ? ['من غير بنج', 'تحت توجيه الأشعة', 'جلسات قصيرة', 'نشاط طبيعي بعدها'] : ['No anaesthetic', 'Ultrasound guided', 'Short sessions', 'Normal activity after'],
+      rows: ar ? ['من غير بنج', 'تحت توجيه الأشعة', 'جلسات قصيرة', 'نشاط طبيعى بعدها'] : ['No anaesthetic', 'Ultrasound guided', 'Short sessions', 'Normal activity after'],
       accent: '#162D54',
     },
   ]
@@ -302,7 +302,7 @@ export function Compare() {
       <div className="mb-14 text-center">
         <Eyebrow center>{ar ? 'الحقن ولا الليزر؟' : 'Injection or laser?'}</Eyebrow>
         <H2>{ar ? 'كل واحد له وريده' : 'Each has its vein'}</H2>
-        <p className="mx-auto mt-4 max-w-xl text-mist">{ar ? 'أشعة الدوبلكس هي اللي بتحدد، والدكتور بيشرح لحضرتك ليه.' : 'The duplex ultrasound decides, and the doctor explains why.'}</p>
+        <p className="mx-auto mt-4 max-w-xl text-mist">{ar ? 'أشعة الدوبلكس هى اللى بتحدد، والدكتور بيشرح لحضرتك ليه.' : 'The duplex ultrasound decides, and the doctor explains why.'}</p>
       </div>
       <div className="grid gap-5 md:grid-cols-2">
         {cards.map((cd) => (
@@ -331,11 +331,11 @@ export function Experience() {
   const { lang } = useLang()
   const ar = lang === 'ar'
   const items = [
-    { icon: <Clock className="h-5 w-5" />, t: ar ? 'موعدك في معاده' : 'On-time appointments', d: ar ? 'حجز بالساعة، ووقتك محترم.' : 'Booked to the hour; your time is respected.', span: 'md:col-span-2' },
-    { icon: <Sparkles className="h-5 w-5" />, t: ar ? 'كشف من غير استعجال' : 'An unhurried consultation', d: ar ? 'وقت كافي للأسئلة.' : 'Time for every question.', span: '' },
-    { icon: <ShieldCheck className="h-5 w-5" />, t: ar ? 'خصوصية تامة' : 'Complete discretion', d: ar ? 'بياناتك وزيارتك في سرية.' : 'Your details and visit stay private.', span: '' },
+    { icon: <Clock className="h-5 w-5" />, t: ar ? 'موعدك فى معاده' : 'On-time appointments', d: ar ? 'حجز بالساعة، ووقتك محترم.' : 'Booked to the hour; your time is respected.', span: 'md:col-span-2' },
+    { icon: <Sparkles className="h-5 w-5" />, t: ar ? 'كشف من غير استعجال' : 'An unhurried consultation', d: ar ? 'وقت كافى للأسئلة.' : 'Time for every question.', span: '' },
+    { icon: <ShieldCheck className="h-5 w-5" />, t: ar ? 'خصوصية تامة' : 'Complete discretion', d: ar ? 'بياناتك وزيارتك فى سرية.' : 'Your details and visit stay private.', span: '' },
     { icon: <MessageCircle className="h-5 w-5" />, t: ar ? 'متابعة مباشرة على واتساب' : 'Direct WhatsApp follow-up', d: ar ? 'سؤال بعد الإجراء؟ الرد قريب.' : 'A question after treatment? We are close.', span: 'md:col-span-2' },
-    { icon: <Building2 className="h-5 w-5" />, t: ar ? 'بوتيك كلينكس · ايتيرنا هيلث كير سيتي' : 'Boutique Clinics · Eterna Healthcare City', d: ar ? 'صرح طبي متكامل على شارع التسعين، ميفيدا، التجمع الخامس.' : 'An integrated medical destination on 90 Avenue, Mivida, New Cairo.', span: 'md:col-span-3' },
+    { icon: <Building2 className="h-5 w-5" />, t: ar ? 'بوتيك كلينكس · ايتيرنا هيلث كير سيتى' : 'Boutique Clinics · Eterna Healthcare City', d: ar ? 'صرح طبى متكامل على شارع التسعين، ميفيدا، التجمع الخامس.' : 'An integrated medical destination on 90 Avenue, Mivida, New Cairo.', span: 'md:col-span-3' },
   ]
   return (
     <section className="mx-auto max-w-6xl px-5 py-24 md:px-8">
@@ -468,14 +468,14 @@ export function Footer() {
           <div className="flex flex-col gap-4">
             {/* explicit width + self-start: Safari stretches an aspect-ratio box in a flex column, which centred the masked logo */}
             <Logo variant="hfull" className="w-[301px] self-start text-ivory md:w-[361px]" label={t(c.doctorName)} />
-            <div className="text-xs text-mist">{lang === 'ar' ? 'جراحة الأوعية والدوالي' : 'Vascular & Vein Surgery'}</div>
+            <div className="text-xs text-mist">{lang === 'ar' ? 'جراحة الأوعية والدوالى' : 'Vascular & Vein Surgery'}</div>
             <div className="max-w-xs text-xs leading-6 text-mist/80">{t(c.address)}</div>
             <SocialLinks />
           </div>
         </div>
         <p className="max-w-md text-xs leading-6 text-mist/70">
           {lang === 'ar'
-            ? 'المعلومات في الموقع للتوعية ومش بديل عن الكشف. التشخيص والعلاج بيحددهم الدكتور بعد الفحص.'
+            ? 'المعلومات فى الموقع للتوعية ومش بديل عن الكشف. التشخيص والعلاج بيحددهم الدكتور بعد الفحص.'
             : 'Information on this site is educational and not a substitute for a consultation. Diagnosis and treatment are decided by the doctor after examination.'}
         </p>
         <div className="flex items-center gap-4 text-xs text-mist/50">

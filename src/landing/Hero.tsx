@@ -84,9 +84,9 @@ export default function Hero({ ready }: { ready: boolean }) {
   )
 
   const chips = [
-    { icon: Stethoscope, a: 'دوبلكس في نفس الكشف', e: 'Duplex in the same visit' },
-    { icon: Sun, a: 'مرواح في نفس اليوم', e: 'Home the same day' },
-    { icon: ShieldCheck, a: 'خطة مكتوبة قبل أي إجراء', e: 'Written plan first' },
+    { icon: Stethoscope, a: 'دوبلكس فى نفس الكشف', e: 'Duplex in the same visit' },
+    { icon: Sun, a: 'مرواح فى نفس اليوم', e: 'Home the same day' },
+    { icon: ShieldCheck, a: 'خطة مكتوبة قبل أى إجراء', e: 'Written plan first' },
   ]
 
   return (
@@ -177,7 +177,7 @@ export default function Hero({ ready }: { ready: boolean }) {
           <div className="absolute bottom-5 left-1/2 z-30 w-[78%] -translate-x-1/2">
             <div className="flex flex-col items-center gap-2 rounded-2xl bg-[#FBFAF0] px-5 py-4 text-center shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)]">
               <Logo className="w-full max-w-[300px] text-ivory" label={t(c.doctorName)} />
-              <div className="text-[12px] leading-tight text-mist">{ar ? 'استشاري جراحة الأوعية الدموية والدوالي' : 'Consultant Vascular & Vein Surgeon'}</div>
+              <div className="text-[12px] leading-tight text-mist">{ar ? 'استشارى جراحة الأوعية الدموية والدوالى' : 'Consultant Vascular & Vein Surgeon'}</div>
             </div>
           </div>
 

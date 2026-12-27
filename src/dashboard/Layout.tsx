@@ -116,7 +116,7 @@ export default function DashLayout({ onLogout }: { onLogout: () => void }) {
         <div className="mb-6 flex items-center gap-2 rounded-xl border border-accent/20 bg-accent/[0.06] px-4 py-2.5 text-xs text-accent">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           {L(
-            'معاينة: التعديلات هنا بتتحفظ في المتصفح ده بس. علشان تظهر لكل الزوار لازم تتنشر على الموقع.',
+            'معاينة: التعديلات هنا بتتحفظ فى المتصفح ده بس. علشان تظهر لكل الزوار لازم تتنشر على الموقع.',
             'Preview: edits here are saved in this browser only. To show them to every visitor they need to be published to the site.',
           )}
         </div>

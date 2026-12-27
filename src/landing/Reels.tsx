@@ -103,7 +103,7 @@ export function Reels() {
   const [open, setOpen] = useState<Reel | null>(null)
   const profile = feed?.username ? `https://www.instagram.com/${feed.username}/` : null
   const placeholders = ar
-    ? ['هل دوالي الساقين خطيرة؟', 'الحقن ولا الليزر؟', 'الكشف فيه إيه؟']
+    ? ['هل دوالى الساقين خطيرة؟', 'الحقن ولا الليزر؟', 'الكشف فيه إيه؟']
     : ['Are varicose veins dangerous?', 'Injection or laser?', 'What happens at the visit?']
 
   return (
@@ -111,7 +111,7 @@ export function Reels() {
       <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
         <div>
           <Eyebrow>{ar ? 'من الدكتور على إنستجرام' : 'From the doctor on Instagram'}</Eyebrow>
-          <H2>{ar ? 'إجابات في دقيقة' : 'Answers in a minute'}</H2>
+          <H2>{ar ? 'إجابات فى دقيقة' : 'Answers in a minute'}</H2>
         </div>
         {profile && (
           <a href={profile} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-fg/15 px-5 py-3 text-sm text-ivory transition hover:border-accent hover:text-accent">
@@ -155,7 +155,7 @@ export function Reels() {
                 <div className="absolute inset-x-0 bottom-0 p-6">
                   <div className="font-latin text-sm text-accent/80">Reel 0{i + 1}</div>
                   <div className="mt-1 font-display text-xl text-ivory">{r}</div>
-                  <div className="mt-2 text-xs text-mist/70">{ar ? '(الريلز هتظهر هنا تلقائي من إنستجرام)' : '(reels will appear here automatically from Instagram)'}</div>
+                  <div className="mt-2 text-xs text-mist/70">{ar ? '(الريلز هتظهر هنا تلقائى من إنستجرام)' : '(reels will appear here automatically from Instagram)'}</div>
                 </div>
               </div>
             ))}

@@ -11,11 +11,11 @@ export default function Settings() {
           <ul className="space-y-3 text-sm text-mist">
             <li className="flex gap-3">
               <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-              {L('طلبات الحجز بتروح مباشرة لواتساب العيادة، ومش بتتسجل في لوحة التحكم.', 'Booking requests go straight to the clinic WhatsApp and are not stored in the dashboard.')}
+              {L('طلبات الحجز بتروح مباشرة لواتساب العيادة، ومش بتتسجل فى لوحة التحكم.', 'Booking requests go straight to the clinic WhatsApp and are not stored in the dashboard.')}
             </li>
             <li className="flex gap-3">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-              {L('تسجيل دخول حقيقي للوحة التحكم بدل الرمز التجريبي.', 'Real sign-in for the dashboard instead of the demo passcode.')}
+              {L('تسجيل دخول حقيقى للوحة التحكم بدل الرمز التجريبى.', 'Real sign-in for the dashboard instead of the demo passcode.')}
             </li>
             <li className="flex gap-3">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-accent" />

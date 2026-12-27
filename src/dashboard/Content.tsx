@@ -39,11 +39,11 @@ export default function ContentPage() {
     <div>
       <PageHeader
         title={L('محتوى الموقع', 'Site content')}
-        subtitle={L('عدّل النصوص بالعربي والإنجليزي، والتغيير يظهر في الموقع فوراً بعد الحفظ.', 'Edit Arabic and English copy. Changes appear on the site as soon as you save.')}
+        subtitle={L('عدّل النصوص بالعربى والإنجليزى، والتغيير يظهر فى الموقع فوراً بعد الحفظ.', 'Edit Arabic and English copy. Changes appear on the site as soon as you save.')}
         actions={
           <>
             <button className={btn} onClick={() => contentStore.reset()}>
-              <RotateCcw className="h-4 w-4" /> {L('الافتراضي', 'Defaults')}
+              <RotateCcw className="h-4 w-4" /> {L('الافتراضى', 'Defaults')}
             </button>
             <button className={`${btnPrimary} ${dirty ? '' : 'opacity-50'}`} disabled={!dirty} onClick={save}>
               {flash ? <Check className="h-4 w-4" /> : <Save className="h-4 w-4" />} {flash ? L('اتحفظ', 'Saved') : L('حفظ', 'Save')}
@@ -66,7 +66,7 @@ export default function ContentPage() {
               <input dir="ltr" className={input} placeholder="2010xxxxxxxx" value={draft.whatsapp} onChange={(e) => up({ whatsapp: e.target.value.replace(/[^\d]/g, '') })} />
             </label>
             <label className="grid gap-2">
-              <span className="text-xs text-mist">{L('الرقم زي ما يظهر في الموقع', 'Phone as displayed')}</span>
+              <span className="text-xs text-mist">{L('الرقم زى ما يظهر فى الموقع', 'Phone as displayed')}</span>
               <input dir="ltr" className={input} value={draft.phoneDisplay} onChange={(e) => up({ phoneDisplay: e.target.value })} />
             </label>
           </div>
@@ -92,7 +92,7 @@ export default function ContentPage() {
           action={
             <button className={btn} onClick={() => up({ showAnnouncement: !draft.showAnnouncement })}>
               {draft.showAnnouncement ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-              {draft.showAnnouncement ? L('ظاهر', 'Visible') : L('مخفي', 'Hidden')}
+              {draft.showAnnouncement ? L('ظاهر', 'Visible') : L('مخفى', 'Hidden')}
             </button>
           }
         >
@@ -180,7 +180,7 @@ export default function ContentPage() {
                     <span className="font-latin text-sm text-accent">0{i + 1}</span>
                     <button className={btn} onClick={() => set({ visible: !tr.visible })}>
                       {tr.visible ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-                      {tr.visible ? L('ظاهر', 'Visible') : L('مخفي', 'Hidden')}
+                      {tr.visible ? L('ظاهر', 'Visible') : L('مخفى', 'Hidden')}
                     </button>
                   </div>
                   <BiField label={L('الاسم', 'Title')} value={tr.title} onChange={(v) => set({ title: v })} />
