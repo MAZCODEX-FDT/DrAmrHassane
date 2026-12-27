@@ -51,7 +51,7 @@ export default function AboutDoctor() {
   )
 
   const facts = [
-    { icon: Building2, label: ar ? 'العيادة' : 'Clinic', value: ar ? 'بوتيك كلينكس · ايتيرنا هيلث كير سيتي' : 'Boutique Clinics · Eterna Healthcare City' },
+    { icon: Building2, label: ar ? 'العيادة' : 'Clinic', value: ar ? 'بوتيك كلينكس · ايتيرنا هيلث كير سيتى' : 'Boutique Clinics · Eterna Healthcare City' },
     { icon: MapPin, label: ar ? 'المكان' : 'Location', value: ar ? 'شارع التسعين، ميفيدا، التجمع الخامس' : '90 Avenue, Mivida, 5th Settlement, New Cairo' },
     { icon: CalendarDays, label: ar ? 'المواعيد' : 'Hours', value: t(c.hours) },
     { icon: Languages, label: ar ? 'اللغات' : 'Languages', value: t(a.languages) },
@@ -163,7 +163,7 @@ export default function AboutDoctor() {
         </div>
 
         {/* -------- philosophy -------- */}
-        <h3 className="ab-reveal mt-16 text-[13px] uppercase tracking-[0.18em] text-accent md:mt-20">{ar ? 'طريقته في العلاج' : 'How he practises'}</h3>
+        <h3 className="ab-reveal mt-16 text-[13px] uppercase tracking-[0.18em] text-accent md:mt-20">{ar ? 'طريقته فى العلاج' : 'How he practises'}</h3>
         <div className="mt-5 grid gap-px overflow-hidden rounded-[26px] bg-fg/25 md:grid-cols-3">
           {a.pillars.map((p, i) => (
             <div key={p.id} className="bg-teal p-6 md:p-8">

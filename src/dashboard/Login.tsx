@@ -32,7 +32,7 @@ export default function Login({ onLogin }: { onLogin: () => void }) {
         <button className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3 font-semibold text-ink">
           <Lock className="h-4 w-4" /> {L('دخول', 'Sign in')}
         </button>
-        <p className="mt-4 text-center text-[11px] text-mist/60">{L('نسخة تجريبية. الرمز في ملف README.', 'Demo build. Passcode is in the README.')}</p>
+        <p className="mt-4 text-center text-[11px] text-mist/60">{L('نسخة تجريبية. الرمز فى ملف README.', 'Demo build. Passcode is in the README.')}</p>
       </form>
     </div>
   )

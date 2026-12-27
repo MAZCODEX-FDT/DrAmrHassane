@@ -95,7 +95,7 @@ export function Nav() {
           >
             <Logo variant="hname" className="w-[190px] text-ivory md:w-[248px] lg:w-[205px] xl:w-[248px]" label={t(content.doctorName)} />
             <span className="hidden whitespace-nowrap border-s border-fg/10 ps-3 text-[11px] leading-tight text-mist xl:block">
-              {lang === 'ar' ? 'جراحة الأوعية والدوالي' : 'Vascular & Vein Surgery'}
+              {lang === 'ar' ? 'جراحة الأوعية والدوالى' : 'Vascular & Vein Surgery'}
             </span>
           </a>
           <ul className="hidden items-center gap-1 lg:flex">
@@ -118,7 +118,7 @@ export function Nav() {
               className="rounded-full border border-fg/10 px-3 py-2 text-xs font-semibold tracking-wider text-ivory/80 transition hover:border-accent/50 hover:text-accent"
               aria-label="Switch language"
             >
-              {lang === 'ar' ? 'EN' : 'عربي'}
+              {lang === 'ar' ? 'EN' : 'عربى'}
             </button>
             <button
               onClick={() => go('booking')}

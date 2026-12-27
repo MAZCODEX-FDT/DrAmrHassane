@@ -57,9 +57,9 @@ export function BlogIndex() {
   const { lang } = useLang()
   const posts = useLivePosts()
   useMeta(
-    lang === 'ar' ? 'مقالات عن الدوالي والأوعية الدموية | د. عمرو حسان' : 'Vein & vascular articles | Dr. Amro Hassane',
+    lang === 'ar' ? 'مقالات عن الدوالى والأوعية الدموية | د. عمرو حسان' : 'Vein & vascular articles | Dr. Amro Hassane',
     lang === 'ar'
-      ? 'مقالات بسيطة عن دوالي الساقين والشعيرات والقدم السكري وشرايين الرجل، وإزاي تعرف إمتى تحتاج كشف.'
+      ? 'مقالات بسيطة عن دوالى الساقين والشعيرات والقدم السكرى وشرايين الرجل، وإزاى تعرف إمتى تحتاج كشف.'
       : 'Plain-language articles on varicose and spider veins, diabetic foot and leg arteries, and when to get checked.',
   )
   return (
@@ -120,7 +120,7 @@ export function BlogArticle() {
             ))}
         </div>
         <div className="mt-10 rounded-2xl border border-accent/20 bg-accent/[0.06] p-6">
-          <p className="text-ivory">{lang === 'ar' ? 'عندك أعراض شبه دي؟ الكشف والدوبلر بيوضحوا الصورة.' : 'Have similar symptoms? An examination and duplex scan give a clear answer.'}</p>
+          <p className="text-ivory">{lang === 'ar' ? 'عندك أعراض شبه دى؟ الكشف والدوبلر بيوضحوا الصورة.' : 'Have similar symptoms? An examination and duplex scan give a clear answer.'}</p>
           <Link to="/#booking" className="mt-4 inline-flex rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal">
             {lang === 'ar' ? 'احجز استشارة' : 'Book a consultation'}
           </Link>

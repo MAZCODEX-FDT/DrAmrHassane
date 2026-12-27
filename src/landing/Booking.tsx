@@ -67,7 +67,7 @@ export default function Booking() {
           <H2>{ar ? 'استشارتك الخاصة تبدأ برسالة' : 'Your private consultation starts with a message'}</H2>
           <p className="mt-5 text-lg leading-8 text-mist">
             {ar
-              ? 'املا بياناتك وهتتبعت للعيادة على واتساب في رسالة جاهزة، وفريقنا يأكد معاك الميعاد.'
+              ? 'املا بياناتك وهتتبعت للعيادة على واتساب فى رسالة جاهزة، وفريقنا يأكد معاك الميعاد.'
               : 'Fill in your details and they go to the clinic on WhatsApp as a ready message. Our team will confirm your appointment.'}
           </p>
           <a
@@ -82,7 +82,7 @@ export default function Booking() {
           </a>
           <div className="mt-10 flex items-center gap-3 text-sm text-mist">
             <Lock className="h-4 w-4 text-accent" />
-            {ar ? 'بياناتك سرية ومش بتتشارك مع أي جهة.' : 'Your details are confidential and never shared.'}
+            {ar ? 'بياناتك سرية ومش بتتشارك مع أى جهة.' : 'Your details are confidential and never shared.'}
           </div>
         </div>
 
@@ -137,12 +137,12 @@ export default function Booking() {
                 </div>
               </div>
               <label className="grid gap-2">
-                <span className="text-sm text-mist">{ar ? 'ملاحظة (اختياري)' : 'Note (optional)'}</span>
+                <span className="text-sm text-mist">{ar ? 'ملاحظة (اختيارى)' : 'Note (optional)'}</span>
                 <textarea value={form.message} onChange={set('message')} rows={3} className={field} />
               </label>
               {noNumber && (
                 <p className="rounded-2xl border border-accent/30 bg-accent/10 px-4 py-3 text-sm text-accent">
-                  {ar ? 'رقم واتساب العيادة لسه متضافش. جرّب تاني قريب.' : 'The clinic WhatsApp number has not been added yet. Please try again soon.'}
+                  {ar ? 'رقم واتساب العيادة لسه متضافش. جرّب تانى قريب.' : 'The clinic WhatsApp number has not been added yet. Please try again soon.'}
                 </p>
               )}
               <button type="submit" className="mt-2 rounded-full bg-accent px-6 py-4 font-bold text-navy transition hover:bg-ivory">

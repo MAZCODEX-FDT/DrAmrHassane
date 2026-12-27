@@ -67,13 +67,13 @@ function Editor({ post, original, onClose, taken }: { post: BlogPost; original?:
           </label>
         </div>
         <label className="grid gap-2">
-          <span className="text-xs text-mist">{L('صورة المقال (رابط https أو مسار زي blog/slug.webp)', 'Cover image (https link or a path like blog/slug.webp)')}</span>
+          <span className="text-xs text-mist">{L('صورة المقال (رابط https أو مسار زى blog/slug.webp)', 'Cover image (https link or a path like blog/slug.webp)')}</span>
           <input dir="ltr" className={input} value={d.image ?? ''} placeholder="blog/my-post.webp" onChange={(e) => up({ image: e.target.value.trim() || undefined })} />
         </label>
         <BiInput label={L('القسم', 'Category')} value={d.category} onChange={(v) => up({ category: v })} />
         <BiInput label={L('العنوان', 'Title')} value={d.title} onChange={(v) => up({ title: v })} />
-        <BiInput label={L('الملخص (بيظهر في جوجل وفي القائمة)', 'Summary (shown in Google and the list)')} value={d.excerpt} onChange={(v) => up({ excerpt: v })} rows={2} />
-        <BiInput label={L('النص (سطر فاضي بين كل فقرة)', 'Body (blank line between paragraphs)')} value={d.body} onChange={(v) => up({ body: v })} rows={12} />
+        <BiInput label={L('الملخص (بيظهر فى جوجل وفى القائمة)', 'Summary (shown in Google and the list)')} value={d.excerpt} onChange={(v) => up({ excerpt: v })} rows={2} />
+        <BiInput label={L('النص (سطر فاضى بين كل فقرة)', 'Body (blank line between paragraphs)')} value={d.body} onChange={(v) => up({ body: v })} rows={12} />
         <div className="flex justify-end gap-2">
           <button className={btn} onClick={onClose}>
             {L('إلغاء', 'Cancel')}
@@ -110,7 +110,7 @@ export default function BlogAdmin() {
       <PageHeader
         title={L('المقالات', 'Blog')}
         subtitle={L(
-          'أي مقال منشور بيظهر في الموقع على طول. التاريخ بيرتب المقالات بس (الأحدث الأول) ومش بيظهر للزوار.',
+          'أى مقال منشور بيظهر فى الموقع على طول. التاريخ بيرتب المقالات بس (الأحدث الأول) ومش بيظهر للزوار.',
           'Every published post shows on the site right away. The date only sets the order (newest first) and is not shown to visitors.',
         )}
         actions={
