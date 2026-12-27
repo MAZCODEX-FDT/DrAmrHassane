@@ -1,6 +1,8 @@
 # Used when the site is hosted on Bluehost (Apache). GitHub Pages ignores this file.
 Options -Indexes
 RewriteEngine On
+# /blog is a page of the app and also a folder of pictures: do not add a slash to it
+DirectorySlash Off
 
 # Always open the site on https, without www
 RewriteCond %{HTTP_HOST} ^(www\.)?dramrohassane\.com$ [NC]
@@ -10,6 +12,7 @@ RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://dramrohassane.com%{REQUEST_URI} [R=301,L]
 
 # Pages such as /blog and /admin are drawn by the app, so send them to index.html
+RewriteRule ^blog/?$ index.html [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule !^(assets|logo|reels|\.well-known)/ index.html [L]
