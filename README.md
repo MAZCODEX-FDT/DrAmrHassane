@@ -51,9 +51,9 @@ Arabic copy is reused from the WE5 landing page draft. Brand palette (doctor's i
 
 ## Deploy (Bluehost, dramrohassane.com)
 
-`npm run build` with no `BASE_PATH`, then upload everything inside `dist/` (including the hidden `.htaccess`)
-to the domain's folder. The site is static: no database. Unlike GitHub Pages this is not automatic, so upload
-a new build after each change on `main`.
+The "Bluehost package" workflow builds the site for its own domain on every push to `main` and keeps it as the
+run's `site` artifact (with the hidden `.htaccess`). Unzip it into the domain's folder on the server
+(`~/dramrohassane.com`). The site is static: no database. Unlike GitHub Pages this last step is not automatic.
 
 ## Analytics
 
