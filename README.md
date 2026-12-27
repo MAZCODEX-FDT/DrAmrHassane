@@ -49,6 +49,12 @@ Arabic copy is reused from the WE5 landing page draft. Brand palette (doctor's i
 `.github/workflows/deploy.yml` builds the site on every push to `main` and publishes it to GitHub Pages
 (`https://mazcodex-fdt.github.io/DrAmrHassane/`). In the repo's **Settings → Pages**, the source must be **GitHub Actions**.
 
+## Deploy (Bluehost, dramrohassane.com)
+
+`npm run build` with no `BASE_PATH`, then upload everything inside `dist/` (including the hidden `.htaccess`)
+to the domain's folder. The site is static: no database. Unlike GitHub Pages this is not automatic, so upload
+a new build after each change on `main`.
+
 ## Analytics
 
 Google Analytics 4 and the Meta Pixel load only when their IDs are set at build time:
