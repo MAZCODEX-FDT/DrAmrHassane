@@ -1,13 +1,14 @@
 /**
- * Google Analytics 4 and Meta (Facebook) Pixel, loaded only when their IDs are set at build
- * time: VITE_GA4_ID=G-XXXXXXXXXX and VITE_META_PIXEL_ID=123456789012345 (in .env.local, or as
- * repository variables for the GitHub build). Empty = nothing is loaded and every call here
- * does nothing. Start it from the public site only, never from the dashboard.
+ * Google Analytics 4 and Meta (Facebook) Pixel. GA4 loads only when VITE_GA4_ID=G-XXXXXXXXXX is
+ * set at build time (in .env.local, or as a repository variable for the GitHub build). The Pixel
+ * is the clinic's own one unless VITE_META_PIXEL_ID replaces it. Start it from the public site
+ * only, never from the dashboard.
  *
- * WhatsApp and phone clicks are reported as leads automatically; forms call trackLead().
+ * The Pixel gets page views and nothing else (patient privacy). WhatsApp and phone clicks and
+ * forms (trackLead()) are reported to Google only.
  */
 const GA4_ID = (import.meta.env.VITE_GA4_ID ?? '').trim()
-const PIXEL_ID = (import.meta.env.VITE_META_PIXEL_ID ?? '').trim()
+const PIXEL_ID = (import.meta.env.VITE_META_PIXEL_ID || '1189695963473602').trim()
 
 type Fn = (...args: unknown[]) => void
 declare global {
@@ -56,6 +57,7 @@ export function startAnalytics() {
     window.fbq = fbq
     window._fbq = fbq
     addScript('https://connect.facebook.net/en_US/fbevents.js')
+    fbq('set', 'autoConfig', false, PIXEL_ID)
     fbq('init', PIXEL_ID)
     fbq('track', 'PageView')
   }
@@ -71,5 +73,4 @@ export function startAnalytics() {
 /** A lead: a WhatsApp or phone click, or a submitted form ('booking_form', 'contact_form', …) */
 export function trackLead(method: string) {
   window.gtag?.('event', 'generate_lead', { method })
-  window.fbq?.('track', method.endsWith('_form') ? 'Lead' : 'Contact', { method })
 }
