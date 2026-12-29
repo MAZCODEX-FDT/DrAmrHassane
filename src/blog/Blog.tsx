@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useLang } from '../lib/i18n'
+import { startAnalytics } from '../lib/analytics'
 import { postImage, useLivePosts, type BlogPost } from '../lib/blog'
 import { Nav } from '../landing/Chrome'
 import { Footer } from '../landing/Sections'
@@ -21,6 +22,7 @@ function useMeta(title: string, description: string) {
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
+  useEffect(() => startAnalytics(), [])
   return (
     <div className="theme-light min-h-screen bg-ink">
       <Nav />

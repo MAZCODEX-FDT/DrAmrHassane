@@ -57,7 +57,8 @@ run's `site` artifact (with the hidden `.htaccess`). Unzip it into the domain's 
 
 ## Analytics
 
-Google Analytics 4 and the Meta Pixel load only when their IDs are set at build time:
-`VITE_GA4_ID` and `VITE_META_PIXEL_ID` (copy `.env.example` to `.env.local`, or add them as
-repository variables for the GitHub build). Empty means off. WhatsApp and phone clicks and the
-booking form are reported as leads. The dashboard (`/admin`) never loads them.
+Google Analytics 4 loads only when `VITE_GA4_ID` is set at build time (copy `.env.example` to
+`.env.local`, or add it as a repository variable for the GitHub build). The Meta Pixel is the
+clinic's own one, built in; `VITE_META_PIXEL_ID` replaces it. The Pixel sends page views and
+nothing else. WhatsApp and phone clicks and the booking form are reported to Google only. The
+dashboard (`/admin`) never loads either.
